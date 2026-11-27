@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   Audio,
   Img,
+  OffthreadVideo,
   Sequence,
   interpolate,
   spring,
@@ -169,8 +170,24 @@ export const MainShort: React.FC<MainShortProps> = ({ captions, scene }) => {
         })
       )}
 
-      {/* Layer 1: Full-Screen 2.5D/3D Multi-Actor Cinematic World */}
-      <Stage3D activeShot={activeShot} />
+      {/* Layer 1: Full-Screen 2.5D/3D World or Optional Lemo Mixed-Media B-Roll Clip */}
+      {activeShot.mediaClip ? (
+        <Sequence
+          key={`clip-${activeShot.id}`}
+          from={activeShot.startFrame}
+          durationInFrames={Math.max(1, activeShot.endFrame - activeShot.startFrame)}
+        >
+          <AbsoluteFill style={{ zIndex: 1 }}>
+            <OffthreadVideo
+              src={staticFile(activeShot.mediaClip)}
+              muted
+              style={{ width: "100%", height: "100%", objectFit: "cover" }}
+            />
+          </AbsoluteFill>
+        </Sequence>
+      ) : (
+        <Stage3D activeShot={activeShot} />
+      )}
 
       {/* Layer 2: Optional Diegetic Stat Callout (Hero Reveal Only) */}
       {callout && !showThumbnailOverlay ? (

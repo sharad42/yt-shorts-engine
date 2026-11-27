@@ -189,6 +189,7 @@ export const ShotSchema = z
     crowds: z.array(CrowdSpecSchema).optional(),
     fx: z.array(FxSpecSchema).optional(),
     sfx: z.array(SfxCueSchema).optional(),
+    mediaClip: z.string().min(1).optional(),
     callout: z
       .object({
         text: z.string().min(1),

@@ -279,6 +279,7 @@ SCENE_JSON_SCHEMA = {
                             "color": {"type": "string", "enum": ["gold", "emerald", "crimson"]},
                         },
                     },
+                    "mediaClip": {"type": "string", "minLength": 1},
                 },
             },
         },

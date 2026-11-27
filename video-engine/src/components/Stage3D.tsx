@@ -7,6 +7,7 @@ import { SceneShot } from "../types/scene";
 import { Actor3D } from "./Actor3D";
 import { Crowd3D } from "./Crowd3D";
 import { Environments3D } from "./Environments3D";
+import { PostFX3D } from "./PostFX3D";
 
 interface Stage3DProps {
   activeShot: SceneShot;
@@ -107,6 +108,8 @@ export const Stage3D: React.FC<Stage3DProps> = ({ activeShot }) => {
               shotEndFrame={activeShot.endFrame}
             />
           ))}
+
+        <PostFX3D />
       </ThreeCanvas>
     </div>
   );

@@ -118,6 +118,33 @@ def main() -> int:
         default=None,
         help="Optional path to custom 9:16 thumbnail PNG (requires --append-thumbnail).",
     )
+    parser.add_argument(
+        "--frames",
+        default=None,
+        help="Optional Remotion frame range (e.g. '0-299' for a 10s sample).",
+    )
+    parser.add_argument(
+        "--concurrency",
+        type=int,
+        default=None,
+        help="Optional Remotion browser tab concurrency (use 1 or 2 on low-memory systems).",
+    )
+    parser.add_argument(
+        "--asr-gate",
+        action="store_true",
+        help="Verify narration audio pronunciation against script via Whisper before rendering.",
+    )
+    parser.add_argument(
+        "--master",
+        action="store_true",
+        help="Apply Lemo-style 2-pass -14 LUFS loudness mastering & subtle film grain after render.",
+    )
+    parser.add_argument(
+        "--grain",
+        type=int,
+        default=2,
+        help="Temporal film grain strength when --master is enabled (default: 2).",
+    )
     args = parser.parse_args()
 
     t0 = time.perf_counter()
@@ -163,6 +190,19 @@ def main() -> int:
             label="Step 2/4: Running WhisperX Word Alignment",
         )
 
+    if args.asr_gate:
+        run_step(
+            [
+                py_exe,
+                str(REPO_ROOT / "scripts" / "asr_gate.py"),
+                "--audio",
+                str(DEFAULT_VOICE_OUT),
+                "--script",
+                str(script_path),
+            ],
+            label="Pre-Render Gate: Verifying TTS Pronunciation via Whisper",
+        )
+
     if scene_path != DEFAULT_PUBLIC_SCENE.resolve():
         if not scene_path.exists():
             print(f"[ERROR] Scene file not found: {scene_path}", file=sys.stderr)
@@ -200,19 +240,40 @@ def main() -> int:
         return 0
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    render_cmd = [
+        npx_cmd,
+        "remotion",
+        "render",
+        "MainShort",
+        str(out_path),
+        "--codec=h264",
+        f"--gl={gl_backend}",
+    ]
+    if args.frames:
+        render_cmd.append(f"--frames={args.frames}")
+    if args.concurrency:
+        render_cmd.append(f"--concurrency={args.concurrency}")
+
     run_step(
-        [
-            npx_cmd,
-            "remotion",
-            "render",
-            "MainShort",
-            str(out_path),
-            "--codec=h264",
-            f"--gl={gl_backend}",
-        ],
+        render_cmd,
         cwd=VIDEO_ENGINE_DIR,
         label=f"Step 4/4: Rendering MP4 (--gl={gl_backend})",
     )
+
+    if args.master:
+        run_step(
+            [
+                py_exe,
+                str(REPO_ROOT / "scripts" / "master_mux.py"),
+                "--in",
+                str(out_path),
+                "--out",
+                str(out_path),
+                "--grain",
+                str(args.grain),
+            ],
+            label="Post-Process: -14 LUFS Loudness Mastering & Film Grain",
+        )
 
     stats = probe_mp4(out_path)
     sheet_path: Path | None = None
@@ -224,7 +285,7 @@ def main() -> int:
             frames_dir,
             contact_sheet_path=sheet_path,
             num_frames=12,
-            scene_path=DEFAULT_PUBLIC_SCENE,
+            scene_path=None if args.frames else DEFAULT_PUBLIC_SCENE,
         )
 
     elapsed = time.perf_counter() - t0
