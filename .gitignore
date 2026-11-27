@@ -1,0 +1,12 @@
+.venv/
+node_modules/
+video-engine/node_modules/
+out/*.mp4
+out/verify_frames/
+out/audit_frames/
+video-engine/public/audio/*.wav
+.env
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

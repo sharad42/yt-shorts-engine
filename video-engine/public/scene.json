@@ -1,0 +1,686 @@
+{
+  "fps": 30,
+  "bgmTrack": "naval_suspense_bgm.wav",
+  "bgmVolume": 0.14,
+  "ambientBedTrack": "ocean_tension_bed.wav",
+  "ambientBedVolume": 0.22,
+  "appendThumbnailFrames": true,
+  "thumbnailFile": "thumbnail.png",
+  "shots": [
+    {
+      "id": "shot-01-java-sea-trapped",
+      "startFrame": 0,
+      "endFrame": 130,
+      "environment": "java_sea_trapped",
+      "lighting": {
+        "skyTop": "#091534",
+        "skyBottom": "#1E3A8A",
+        "fogColor": "#1E3A5F",
+        "fogDensity": 0.011,
+        "moonVisible": true,
+        "sunriseProgress": 0
+      },
+      "camera": {
+        "from": [-4.4, 5.1, 8.4],
+        "to": [3.0, 4.3, 8.8],
+        "lookAtFrom": [0, 1.3, -1.4],
+        "lookAtTo": [0, 1.25, -1.8],
+        "fov": 54
+      },
+      "actors": [
+        {
+          "id": "captain-s1",
+          "role": "dutch_captain",
+          "mood": "thinking",
+          "action": "idle_breathe",
+          "startPos": [0.05, 2.2, -0.75],
+          "endPos": [0.05, 2.2, -0.75],
+          "rotationY": 0.25,
+          "heldProp": "binoculars",
+          "scale": 0.72
+        },
+        {
+          "id": "sailor-bow-s1",
+          "role": "dutch_sailor",
+          "mood": "shocked",
+          "action": "grip_railing",
+          "startPos": [0.45, 1.26, 0.9],
+          "endPos": [0.45, 1.26, 0.9],
+          "rotationY": 0.4,
+          "scale": 0.72
+        }
+      ],
+      "fx": [
+        { "type": "signal_flares", "count": 9 },
+        { "type": "floating_fog", "intensity": 0.4 }
+      ],
+      "sfx": [
+        { "frameOffset": 0, "file": "teaser_snap_riser.wav", "volume": 0.62, "durationFrames": 14 },
+        { "frameOffset": 4, "file": "foghorn_drone.wav", "volume": 0.68, "durationFrames": 88 },
+        { "frameOffset": 14, "file": "river_fog_ambience.wav", "volume": 0.3, "durationFrames": 110 }
+      ]
+    },
+    {
+      "id": "shot-02-enemy-patrol-strait",
+      "startFrame": 130,
+      "endFrame": 239,
+      "environment": "enemy_patrol_strait",
+      "lighting": {
+        "skyTop": "#050712",
+        "skyBottom": "#1E293B",
+        "fogColor": "#334155",
+        "fogDensity": 0.011,
+        "moonVisible": true,
+        "sunriseProgress": 0
+      },
+      "camera": {
+        "from": [-1.8, 1.4, 5.2],
+        "to": [1.5, 1.55, 3.8],
+        "lookAtFrom": [0.0, 2.25, -9.5],
+        "lookAtTo": [0.0, 2.35, -10.5],
+        "fov": 56,
+        "shakeIntensity": 0.08
+      },
+      "actors": [],
+      "fx": [
+        { "type": "searchlights", "intensity": 0.5 },
+        { "type": "floating_fog", "intensity": 0.4 }
+      ],
+      "sfx": [
+        { "frameOffset": 0, "file": "propeller_hum.wav", "volume": 0.65, "durationFrames": 82 },
+        { "frameOffset": 20, "file": "sonar_ping.wav", "volume": 0.68, "durationFrames": 94 }
+      ]
+    },
+    {
+      "id": "shot-03-aft-deck-sailors",
+      "startFrame": 239,
+      "endFrame": 331,
+      "environment": "minesweeper_aft_deck",
+      "lighting": {
+        "skyTop": "#1E293B",
+        "skyBottom": "#64748B",
+        "fogColor": "#475569",
+        "fogDensity": 0.014,
+        "moonVisible": false,
+        "sunriseProgress": 0.1
+      },
+      "camera": {
+        "from": [1.2, 2.5, 6.8],
+        "to": [-0.95, 2.35, 6.1],
+        "lookAtFrom": [0, 1.25, -0.5],
+        "lookAtTo": [0, 1.2, -0.8],
+        "fov": 54,
+        "shakeIntensity": 0.06
+      },
+      "actors": [
+        {
+          "id": "sailor-rail-l-s3",
+          "role": "dutch_sailor",
+          "mood": "shocked",
+          "action": "grip_railing",
+          "startPos": [-1.15, 0.02, 1.55],
+          "endPos": [-1.15, 0.02, 1.55],
+          "rotationY": 0.45
+        },
+        {
+          "id": "sailor-rail-r-s3",
+          "role": "dutch_sailor",
+          "mood": "shocked",
+          "action": "grip_railing",
+          "startPos": [1.15, 0.02, 1.5],
+          "endPos": [1.15, 0.02, 1.5],
+          "rotationY": -0.45
+        },
+        {
+          "id": "sailor-gun-l-s3",
+          "role": "dutch_sailor",
+          "mood": "thinking",
+          "action": "grip_railing",
+          "startPos": [-0.72, 0.02, 0.35],
+          "endPos": [-0.72, 0.02, 0.35],
+          "rotationY": 0.15
+        },
+        {
+          "id": "sailor-gun-r-s3",
+          "role": "dutch_sailor",
+          "mood": "shocked",
+          "action": "grip_railing",
+          "startPos": [0.72, 0.02, 0.3],
+          "endPos": [0.72, 0.02, 0.3],
+          "rotationY": -0.15
+        },
+        {
+          "id": "sailor-spot-s3",
+          "role": "dutch_sailor",
+          "mood": "angry",
+          "action": "idle_breathe",
+          "startPos": [-0.28, 0.02, -0.6],
+          "endPos": [-0.28, 0.02, -0.6],
+          "rotationY": 0.05,
+          "heldProp": "binoculars"
+        }
+      ],
+      "crowds": [
+        {
+          "id": "crew-40-s3",
+          "type": "dutch_sailors",
+          "count": 40,
+          "origin": [0, 0.02, -3.3],
+          "spread": [3.5, 4.2],
+          "facingY": 0
+        }
+      ],
+      "fx": [
+        { "type": "floating_fog", "intensity": 0.35 }
+      ],
+      "sfx": [
+        { "frameOffset": 0, "file": "hull_creak_wind.wav", "volume": 0.7, "durationFrames": 96 }
+      ]
+    },
+    {
+      "id": "shot-04-bridge-map-plan",
+      "startFrame": 331,
+      "endFrame": 419,
+      "environment": "ship_bridge_interior",
+      "lighting": {
+        "skyTop": "#09152B",
+        "skyBottom": "#1E3A5F",
+        "fogColor": "#0F172A",
+        "fogDensity": 0.008,
+        "moonVisible": true,
+        "sunriseProgress": 0
+      },
+      "camera": {
+        "from": [1.15, 2.3, 4.2],
+        "to": [-0.35, 2.15, 3.75],
+        "lookAtFrom": [-0.15, 1.15, -0.4],
+        "lookAtTo": [-0.1, 1.15, -0.6],
+        "fov": 52
+      },
+      "actors": [
+        {
+          "id": "captain-s4",
+          "role": "dutch_captain",
+          "mood": "smug",
+          "action": "captain_map_plan",
+          "startPos": [-0.08, 0, -0.15],
+          "endPos": [-0.08, 0, -0.15],
+          "rotationY": 0.1,
+          "scale": 1.05,
+          "talking": true
+        },
+        {
+          "id": "helmsman-s4",
+          "role": "dutch_sailor",
+          "mood": "shocked",
+          "action": "idle_breathe",
+          "startPos": [-0.86, 0, -0.75],
+          "endPos": [-0.86, 0, -0.75],
+          "rotationY": 0.55
+        }
+      ],
+      "sfx": [
+        { "frameOffset": 14, "file": "map_slap.wav", "volume": 0.78, "durationFrames": 24 },
+        { "frameOffset": 24, "file": "riser.wav", "volume": 0.55, "durationFrames": 68 }
+      ]
+    },
+    {
+      "id": "shot-05-midnight-cove-axes",
+      "startFrame": 419,
+      "endFrame": 514,
+      "environment": "jungle_cove_midnight",
+      "lighting": {
+        "skyTop": "#040816",
+        "skyBottom": "#172554",
+        "fogColor": "#0F172A",
+        "fogDensity": 0.013,
+        "moonVisible": true,
+        "sunriseProgress": 0
+      },
+      "camera": {
+        "from": [-0.7, 2.25, 5.75],
+        "to": [0.85, 1.95, 4.7],
+        "lookAtFrom": [-0.15, 1.25, -1.1],
+        "lookAtTo": [0.3, 1.25, -1.1],
+        "fov": 54
+      },
+      "actors": [
+        {
+          "id": "sailor-chop-s5",
+          "role": "dutch_sailor",
+          "mood": "angry",
+          "action": "chop_axe",
+          "startPos": [0.55, 0.05, -0.25],
+          "endPos": [0.55, 0.05, -0.25],
+          "rotationY": 0.95,
+          "heldProp": "axe"
+        },
+        {
+          "id": "sailor-surf-s5",
+          "role": "dutch_sailor",
+          "mood": "neutral",
+          "action": "walk",
+          "startPos": [-0.85, 0.05, 0.65],
+          "endPos": [-0.25, 0.05, 0.35],
+          "rotationY": 0.8,
+          "heldProp": "axe"
+        },
+        {
+          "id": "sailor-rope-s5",
+          "role": "dutch_sailor",
+          "mood": "thinking",
+          "action": "walk",
+          "startPos": [-0.18, 0.05, -0.85],
+          "endPos": [0.15, 0.05, -0.45],
+          "rotationY": 0.25,
+          "heldProp": "rope_coil"
+        },
+        {
+          "id": "captain-cove-s5",
+          "role": "dutch_captain",
+          "mood": "smug",
+          "action": "command_point",
+          "startPos": [-0.95, 0.05, -1.35],
+          "endPos": [-0.95, 0.05, -1.35],
+          "rotationY": 0.45,
+          "heldProp": "lantern"
+        }
+      ],
+      "sfx": [
+        { "frameOffset": 2, "file": "anchor_splash.wav", "volume": 0.74, "durationFrames": 60 },
+        { "frameOffset": 36, "file": "axe_chop.wav", "volume": 0.72, "durationFrames": 65 }
+      ]
+    },
+    {
+      "id": "shot-06-camouflage-deck-montage",
+      "startFrame": 514,
+      "endFrame": 609,
+      "environment": "camouflage_deck_montage",
+      "lighting": {
+        "skyTop": "#050918",
+        "skyBottom": "#1E293B",
+        "fogColor": "#0F172A",
+        "fogDensity": 0.014,
+        "moonVisible": true,
+        "sunriseProgress": 0
+      },
+      "camera": {
+        "from": [-2.3, 2.45, 5.4],
+        "to": [0.4, 2.25, 4.3],
+        "lookAtFrom": [-0.2, 1.35, 0.2],
+        "lookAtTo": [0.75, 1.5, -0.95],
+        "fov": 54,
+        "shakeIntensity": 0.06
+      },
+      "actors": [
+        {
+          "id": "sailor-haul-1-s6",
+          "role": "dutch_sailor",
+          "mood": "angry",
+          "action": "carry_branch",
+          "startPos": [-1.4, 0.42, 0.75],
+          "endPos": [-0.05, 0.84, 0.15],
+          "rotationY": 1.1,
+          "heldProp": "palm_branch"
+        },
+        {
+          "id": "sailor-haul-2-s6",
+          "role": "dutch_sailor",
+          "mood": "neutral",
+          "action": "carry_branch",
+          "startPos": [-2.05, 0.42, 1.5],
+          "endPos": [-0.95, 0.62, 0.88],
+          "rotationY": 1.0,
+          "heldProp": "palm_branch"
+        },
+        {
+          "id": "sailor-chop-3-s6",
+          "role": "dutch_sailor",
+          "mood": "angry",
+          "action": "chop_axe",
+          "startPos": [-2.2, 0.42, 0.15],
+          "endPos": [-2.2, 0.42, 0.15],
+          "rotationY": 2.2,
+          "heldProp": "axe"
+        },
+        {
+          "id": "sailor-deck-4-s6",
+          "role": "dutch_sailor",
+          "mood": "thinking",
+          "action": "talk_gesticulate",
+          "startPos": [0.85, 0.92, -0.5],
+          "endPos": [0.85, 0.92, -0.5],
+          "rotationY": -0.35,
+          "heldProp": "lantern"
+        }
+      ],
+      "fx": [
+        { "type": "falling_leaves", "count": 48 }
+      ],
+      "sfx": [
+        { "frameOffset": 0, "file": "axe_chop.wav", "volume": 0.65, "durationFrames": 65 },
+        { "frameOffset": 24, "file": "foliage_rustle_snap.wav", "volume": 0.74, "durationFrames": 76 }
+      ]
+    },
+    {
+      "id": "shot-07-paint-hull-cliffs",
+      "startFrame": 609,
+      "endFrame": 680,
+      "environment": "hull_painting_closeup",
+      "lighting": {
+        "skyTop": "#060B1D",
+        "skyBottom": "#1E293B",
+        "fogColor": "#0F172A",
+        "fogDensity": 0.011,
+        "moonVisible": true,
+        "sunriseProgress": 0
+      },
+      "camera": {
+        "from": [-0.35, 1.88, 5.1],
+        "to": [-0.05, 1.78, 4.35],
+        "lookAtFrom": [0.85, 1.5, -0.25],
+        "lookAtTo": [0.9, 1.48, -0.55],
+        "fov": 54
+      },
+      "actors": [
+        {
+          "id": "painter-1-s7",
+          "role": "dutch_sailor",
+          "mood": "thinking",
+          "action": "paint_hull",
+          "startPos": [0.68, 0.91, 0.65],
+          "endPos": [0.68, 0.91, 0.65],
+          "rotationY": 0.68,
+          "heldProp": "paint_brush"
+        },
+        {
+          "id": "painter-2-s7",
+          "role": "dutch_sailor",
+          "mood": "neutral",
+          "action": "paint_hull",
+          "startPos": [0.88, 0.91, -0.85],
+          "endPos": [0.88, 0.91, -0.85],
+          "rotationY": 0.68,
+          "heldProp": "paint_brush"
+        }
+      ],
+      "sfx": [
+        { "frameOffset": 0, "file": "wet_brush_slosh.wav", "volume": 0.78, "durationFrames": 77 }
+      ]
+    },
+    {
+      "id": "shot-08-sunrise-scout-flyby",
+      "startFrame": 680,
+      "endFrame": 795,
+      "environment": "sunrise_volcanic_shore",
+      "lighting": {
+        "skyTop": "#1E3A8A",
+        "skyBottom": "#FB923C",
+        "fogColor": "#FDBA74",
+        "fogDensity": 0.007,
+        "moonVisible": false,
+        "sunriseProgress": 0.82
+      },
+      "camera": {
+        "from": [-3.6, 7.2, 8.2],
+        "to": [2.2, 5.8, 7.2],
+        "lookAtFrom": [0.3, 1.6, -2.0],
+        "lookAtTo": [0.1, 1.5, -1.6],
+        "fov": 54,
+        "shakeIntensity": 0.1
+      },
+      "actors": [
+        {
+          "id": "hidden-sailor-a-s8",
+          "role": "dutch_sailor",
+          "mood": "shocked",
+          "action": "crouch_freeze",
+          "startPos": [-0.95, 1.15, -0.4],
+          "endPos": [-0.95, 1.15, -0.4],
+          "rotationY": 0.2,
+          "scale": 0.65
+        },
+        {
+          "id": "hidden-sailor-b-s8",
+          "role": "dutch_sailor",
+          "mood": "thinking",
+          "action": "crouch_freeze",
+          "startPos": [-0.65, 1.15, -1.4],
+          "endPos": [-0.65, 1.15, -1.4],
+          "rotationY": -0.2,
+          "scale": 0.65
+        }
+      ],
+      "sfx": [
+        { "frameOffset": 0, "file": "plane_flyby_doppler.wav", "volume": 0.76, "durationFrames": 84 }
+      ]
+    },
+    {
+      "id": "shot-09-kill-engines-freeze",
+      "startFrame": 795,
+      "endFrame": 881,
+      "environment": "engine_canopy_hideout",
+      "lighting": {
+        "skyTop": "#051910",
+        "skyBottom": "#0D3320",
+        "fogColor": "#062114",
+        "fogDensity": 0.024,
+        "moonVisible": false,
+        "sunriseProgress": 0
+      },
+      "camera": {
+        "from": [0.65, 1.9, 5.0],
+        "to": [0.1, 1.72, 4.25],
+        "lookAtFrom": [-0.05, 1.18, 0.25],
+        "lookAtTo": [0.0, 1.12, 0.0],
+        "fov": 52
+      },
+      "actors": [
+        {
+          "id": "engineer-s9",
+          "role": "dutch_sailor",
+          "mood": "shocked",
+          "action": "pull_throttle",
+          "startPos": [-0.45, 0, 1.38],
+          "endPos": [-0.45, 0, 1.38],
+          "rotationY": 0.55
+        },
+        {
+          "id": "freeze-1-s9",
+          "role": "dutch_sailor",
+          "mood": "shocked",
+          "action": "crouch_freeze",
+          "startPos": [0.85, 0, 0.05],
+          "endPos": [0.85, 0, 0.05],
+          "rotationY": -0.15
+        },
+        {
+          "id": "freeze-2-s9",
+          "role": "dutch_sailor",
+          "mood": "thinking",
+          "action": "crouch_freeze",
+          "startPos": [-0.95, 0, -0.15],
+          "endPos": [-0.95, 0, -0.15],
+          "rotationY": 0.25
+        },
+        {
+          "id": "captain-freeze-s9",
+          "role": "dutch_captain",
+          "mood": "thinking",
+          "action": "crouch_freeze",
+          "startPos": [0.05, 0, -0.65],
+          "endPos": [0.05, 0, -0.65],
+          "rotationY": 0.05
+        }
+      ],
+      "sfx": [
+        { "frameOffset": 0, "file": "engine_wind_down.wav", "volume": 0.74, "durationFrames": 58 },
+        { "frameOffset": 26, "file": "heartbeat.wav", "volume": 0.78, "durationFrames": 65 }
+      ]
+    },
+    {
+      "id": "shot-10-pilot-cockpit-bank",
+      "startFrame": 881,
+      "endFrame": 958,
+      "environment": "cockpit_pov_islands",
+      "lighting": {
+        "skyTop": "#1E3A8A",
+        "skyBottom": "#FB923C",
+        "fogColor": "#FDBA74",
+        "fogDensity": 0.007,
+        "moonVisible": false,
+        "sunriseProgress": 0.82
+      },
+      "camera": {
+        "from": [0.95, 1.72, 2.78],
+        "to": [0.78, 1.62, 2.48],
+        "lookAtFrom": [-0.08, 0.72, -1.8],
+        "lookAtTo": [-0.15, 0.65, -2.2],
+        "fov": 64
+      },
+      "actors": [
+        {
+          "id": "enemy-pilot-s10",
+          "role": "japanese_pilot",
+          "mood": "thinking",
+          "action": "pilot_steer",
+          "startPos": [-0.1, 0.18, 0.46],
+          "endPos": [-0.1, 0.18, 0.46],
+          "rotationY": 1.85
+        }
+      ],
+      "sfx": [
+        { "frameOffset": 0, "file": "cockpit_hum_static.wav", "volume": 0.72, "durationFrames": 74 },
+        { "frameOffset": 36, "file": "whoosh.wav", "volume": 0.58, "durationFrames": 42 },
+        { "frameOffset": 58, "file": "cockpit_hum_static.wav", "volume": 0.62, "durationFrames": 30 }
+      ]
+    },
+    {
+      "id": "shot-11-night-island-steaming",
+      "startFrame": 958,
+      "endFrame": 1041,
+      "environment": "night_island_steaming",
+      "lighting": {
+        "skyTop": "#030712",
+        "skyBottom": "#0F172A",
+        "fogColor": "#090D16",
+        "fogDensity": 0.011,
+        "moonVisible": true,
+        "sunriseProgress": 0
+      },
+      "camera": {
+        "from": [5.4, 3.6, 6.8],
+        "to": [4.6, 3.2, 9.5],
+        "lookAtFrom": [0, 1.4, -1.6],
+        "lookAtTo": [0, 1.3, 1.4],
+        "fov": 54
+      },
+      "actors": [
+        {
+          "id": "captain-steam-s11",
+          "role": "dutch_captain",
+          "mood": "smug",
+          "action": "idle_breathe",
+          "startPos": [0.0, 2.25, -2.5],
+          "endPos": [0.0, 2.25, 1.3],
+          "rotationY": 0.28,
+          "scale": 0.75
+        }
+      ],
+      "sfx": [
+        { "frameOffset": 0, "file": "diesel_wake.wav", "volume": 0.74, "durationFrames": 88 }
+      ]
+    },
+    {
+      "id": "shot-12-australia-harbor-victory",
+      "startFrame": 1041,
+      "endFrame": 1146,
+      "environment": "australian_harbor_arrival",
+      "lighting": {
+        "skyTop": "#0284C7",
+        "skyBottom": "#FDE68A",
+        "fogColor": "#BAE6FD",
+        "fogDensity": 0.004,
+        "moonVisible": false,
+        "sunriseProgress": 1.0
+      },
+      "camera": {
+        "from": [0.45, 3.35, 9.8],
+        "to": [-0.25, 3.65, 8.4],
+        "lookAtFrom": [0.15, 1.5, -0.5],
+        "lookAtTo": [0.05, 1.5, 0.2],
+        "fov": 54
+      },
+      "actors": [
+        {
+          "id": "dockworker-1-s12",
+          "role": "dockworker",
+          "mood": "celebrating",
+          "action": "cheer_jump",
+          "startPos": [0.85, 0.77, 2.2],
+          "endPos": [0.85, 0.77, 2.2],
+          "rotationY": -0.65
+        },
+        {
+          "id": "dockworker-2-s12",
+          "role": "dockworker",
+          "mood": "shocked",
+          "action": "talk_gesticulate",
+          "startPos": [1.35, 0.77, 1.0],
+          "endPos": [1.35, 0.77, 1.0],
+          "rotationY": -0.75
+        },
+        {
+          "id": "dockworker-3-s12",
+          "role": "dockworker",
+          "mood": "celebrating",
+          "action": "cheer_jump",
+          "startPos": [0.65, 0.77, -0.4],
+          "endPos": [0.65, 0.77, -0.4],
+          "rotationY": -0.5
+        },
+        {
+          "id": "captain-aus-s12",
+          "role": "dutch_captain",
+          "mood": "celebrating",
+          "action": "salute_cheer",
+          "startPos": [-1.15, 1.28, 0.4],
+          "endPos": [-1.15, 1.28, 2.3],
+          "rotationY": 0.35,
+          "scale": 0.95,
+          "talking": true
+        },
+        {
+          "id": "sailor-aus-s12",
+          "role": "dutch_sailor",
+          "mood": "celebrating",
+          "action": "cheer_jump",
+          "startPos": [-1.65, 1.26, -0.2],
+          "endPos": [-1.65, 1.26, 1.7],
+          "rotationY": 0.2,
+          "scale": 0.92
+        }
+      ],
+      "crowds": [
+        {
+          "id": "pier-crowd-s12",
+          "type": "dockworkers",
+          "count": 18,
+          "origin": [2.2, 0.77, -2.5],
+          "spread": [2.0, 5.5],
+          "facingY": -0.6
+        }
+      ],
+      "sfx": [
+        { "frameOffset": 0, "file": "victory_horn.wav", "volume": 0.62, "durationFrames": 60 },
+        { "frameOffset": 14, "file": "harbor_bell_cheer.wav", "volume": 0.72, "durationFrames": 94 },
+        { "frameOffset": 28, "file": "harbor_bell_cheer.wav", "volume": 0.45, "durationFrames": 80 }
+      ],
+      "callout": {
+        "text": "8 DAYS AT SEA",
+        "subtext": "ZERO SCRATCHES",
+        "color": "gold"
+      }
+    }
+  ]
+}

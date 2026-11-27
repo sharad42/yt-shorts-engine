@@ -1,0 +1,847 @@
+{
+  "fps": 30,
+  "durationSeconds": 38.199,
+  "durationInFrames": 1146,
+  "words": [
+    {
+      "word": "In",
+      "start": 0.191,
+      "end": 0.491,
+      "startFrame": 6,
+      "endFrame": 15
+    },
+    {
+      "word": "1942,",
+      "start": 0.611,
+      "end": 0.971,
+      "startFrame": 18,
+      "endFrame": 29
+    },
+    {
+      "word": "a",
+      "start": 1.371,
+      "end": 1.411,
+      "startFrame": 41,
+      "endFrame": 42
+    },
+    {
+      "word": "lone",
+      "start": 1.451,
+      "end": 1.691,
+      "startFrame": 44,
+      "endFrame": 51
+    },
+    {
+      "word": "Dutch",
+      "start": 1.731,
+      "end": 1.912,
+      "startFrame": 52,
+      "endFrame": 57
+    },
+    {
+      "word": "warship",
+      "start": 1.952,
+      "end": 2.352,
+      "startFrame": 59,
+      "endFrame": 71
+    },
+    {
+      "word": "sits",
+      "start": 2.412,
+      "end": 2.592,
+      "startFrame": 72,
+      "endFrame": 78
+    },
+    {
+      "word": "trapped",
+      "start": 2.652,
+      "end": 2.912,
+      "startFrame": 80,
+      "endFrame": 87
+    },
+    {
+      "word": "behind",
+      "start": 2.952,
+      "end": 3.272,
+      "startFrame": 89,
+      "endFrame": 98
+    },
+    {
+      "word": "Japanese",
+      "start": 3.312,
+      "end": 3.812,
+      "startFrame": 99,
+      "endFrame": 114
+    },
+    {
+      "word": "lines.",
+      "start": 3.872,
+      "end": 4.212,
+      "startFrame": 116,
+      "endFrame": 126
+    },
+    {
+      "word": "Enemy",
+      "start": 4.452,
+      "end": 4.692,
+      "startFrame": 134,
+      "endFrame": 141
+    },
+    {
+      "word": "cruisers",
+      "start": 4.752,
+      "end": 5.132,
+      "startFrame": 143,
+      "endFrame": 154
+    },
+    {
+      "word": "patrol",
+      "start": 5.193,
+      "end": 5.513,
+      "startFrame": 156,
+      "endFrame": 165
+    },
+    {
+      "word": "the",
+      "start": 5.533,
+      "end": 5.613,
+      "startFrame": 166,
+      "endFrame": 168
+    },
+    {
+      "word": "sea",
+      "start": 5.673,
+      "end": 5.873,
+      "startFrame": 170,
+      "endFrame": 176
+    },
+    {
+      "word": "while",
+      "start": 6.073,
+      "end": 6.253,
+      "startFrame": 182,
+      "endFrame": 188
+    },
+    {
+      "word": "fighter",
+      "start": 6.333,
+      "end": 6.613,
+      "startFrame": 190,
+      "endFrame": 198
+    },
+    {
+      "word": "planes",
+      "start": 6.653,
+      "end": 7.013,
+      "startFrame": 200,
+      "endFrame": 210
+    },
+    {
+      "word": "hunt",
+      "start": 7.053,
+      "end": 7.193,
+      "startFrame": 212,
+      "endFrame": 216
+    },
+    {
+      "word": "above.",
+      "start": 7.233,
+      "end": 7.913,
+      "startFrame": 217,
+      "endFrame": 237
+    },
+    {
+      "word": "45",
+      "start": 8.073,
+      "end": 8.213,
+      "startFrame": 242,
+      "endFrame": 246
+    },
+    {
+      "word": "sailors",
+      "start": 8.273,
+      "end": 8.674,
+      "startFrame": 248,
+      "endFrame": 260
+    },
+    {
+      "word": "face",
+      "start": 8.734,
+      "end": 8.974,
+      "startFrame": 262,
+      "endFrame": 269
+    },
+    {
+      "word": "total",
+      "start": 9.014,
+      "end": 9.254,
+      "startFrame": 270,
+      "endFrame": 278
+    },
+    {
+      "word": "destruction",
+      "start": 9.274,
+      "end": 9.714,
+      "startFrame": 278,
+      "endFrame": 291
+    },
+    {
+      "word": "on",
+      "start": 9.754,
+      "end": 9.834,
+      "startFrame": 293,
+      "endFrame": 295
+    },
+    {
+      "word": "one",
+      "start": 9.914,
+      "end": 10.034,
+      "startFrame": 297,
+      "endFrame": 301
+    },
+    {
+      "word": "slow",
+      "start": 10.094,
+      "end": 10.354,
+      "startFrame": 303,
+      "endFrame": 311
+    },
+    {
+      "word": "minesweeper.",
+      "start": 10.414,
+      "end": 10.954,
+      "startFrame": 312,
+      "endFrame": 329
+    },
+    {
+      "word": "So",
+      "start": 11.094,
+      "end": 11.194,
+      "startFrame": 333,
+      "endFrame": 336
+    },
+    {
+      "word": "their",
+      "start": 11.214,
+      "end": 11.334,
+      "startFrame": 336,
+      "endFrame": 340
+    },
+    {
+      "word": "captain",
+      "start": 11.374,
+      "end": 11.734,
+      "startFrame": 341,
+      "endFrame": 352
+    },
+    {
+      "word": "turns",
+      "start": 11.794,
+      "end": 12.075,
+      "startFrame": 354,
+      "endFrame": 362
+    },
+    {
+      "word": "the",
+      "start": 12.115,
+      "end": 12.195,
+      "startFrame": 363,
+      "endFrame": 366
+    },
+    {
+      "word": "steel",
+      "start": 12.235,
+      "end": 12.495,
+      "startFrame": 367,
+      "endFrame": 375
+    },
+    {
+      "word": "ship",
+      "start": 12.535,
+      "end": 12.755,
+      "startFrame": 376,
+      "endFrame": 383
+    },
+    {
+      "word": "into",
+      "start": 12.815,
+      "end": 12.975,
+      "startFrame": 384,
+      "endFrame": 389
+    },
+    {
+      "word": "a",
+      "start": 12.995,
+      "end": 13.035,
+      "startFrame": 390,
+      "endFrame": 391
+    },
+    {
+      "word": "tropical",
+      "start": 13.075,
+      "end": 13.475,
+      "startFrame": 392,
+      "endFrame": 404
+    },
+    {
+      "word": "island.",
+      "start": 13.595,
+      "end": 13.855,
+      "startFrame": 408,
+      "endFrame": 416
+    },
+    {
+      "word": "At",
+      "start": 14.055,
+      "end": 14.115,
+      "startFrame": 422,
+      "endFrame": 423
+    },
+    {
+      "word": "midnight,",
+      "start": 14.155,
+      "end": 14.535,
+      "startFrame": 425,
+      "endFrame": 436
+    },
+    {
+      "word": "the",
+      "start": 14.595,
+      "end": 14.675,
+      "startFrame": 438,
+      "endFrame": 440
+    },
+    {
+      "word": "crew",
+      "start": 14.715,
+      "end": 14.895,
+      "startFrame": 441,
+      "endFrame": 447
+    },
+    {
+      "word": "anchors",
+      "start": 14.975,
+      "end": 15.235,
+      "startFrame": 449,
+      "endFrame": 457
+    },
+    {
+      "word": "beside",
+      "start": 15.295,
+      "end": 15.616,
+      "startFrame": 459,
+      "endFrame": 468
+    },
+    {
+      "word": "a",
+      "start": 15.636,
+      "end": 15.676,
+      "startFrame": 469,
+      "endFrame": 470
+    },
+    {
+      "word": "jungle",
+      "start": 15.736,
+      "end": 16.056,
+      "startFrame": 472,
+      "endFrame": 482
+    },
+    {
+      "word": "and",
+      "start": 16.116,
+      "end": 16.196,
+      "startFrame": 483,
+      "endFrame": 486
+    },
+    {
+      "word": "grabs",
+      "start": 16.256,
+      "end": 16.596,
+      "startFrame": 488,
+      "endFrame": 498
+    },
+    {
+      "word": "hatchets.",
+      "start": 16.636,
+      "end": 17.036,
+      "startFrame": 499,
+      "endFrame": 511
+    },
+    {
+      "word": "They",
+      "start": 17.216,
+      "end": 17.336,
+      "startFrame": 516,
+      "endFrame": 520
+    },
+    {
+      "word": "chop",
+      "start": 17.376,
+      "end": 17.617,
+      "startFrame": 521,
+      "endFrame": 529
+    },
+    {
+      "word": "down",
+      "start": 17.657,
+      "end": 17.857,
+      "startFrame": 530,
+      "endFrame": 536
+    },
+    {
+      "word": "palm",
+      "start": 17.918,
+      "end": 18.218,
+      "startFrame": 538,
+      "endFrame": 547
+    },
+    {
+      "word": "trees",
+      "start": 18.298,
+      "end": 18.639,
+      "startFrame": 549,
+      "endFrame": 559
+    },
+    {
+      "word": "and",
+      "start": 18.879,
+      "end": 18.98,
+      "startFrame": 566,
+      "endFrame": 569
+    },
+    {
+      "word": "bury",
+      "start": 19.02,
+      "end": 19.26,
+      "startFrame": 571,
+      "endFrame": 578
+    },
+    {
+      "word": "the",
+      "start": 19.28,
+      "end": 19.36,
+      "startFrame": 578,
+      "endFrame": 581
+    },
+    {
+      "word": "deck",
+      "start": 19.401,
+      "end": 19.561,
+      "startFrame": 582,
+      "endFrame": 587
+    },
+    {
+      "word": "in",
+      "start": 19.601,
+      "end": 19.681,
+      "startFrame": 588,
+      "endFrame": 590
+    },
+    {
+      "word": "branches.",
+      "start": 19.721,
+      "end": 20.182,
+      "startFrame": 592,
+      "endFrame": 605
+    },
+    {
+      "word": "Sailors",
+      "start": 20.443,
+      "end": 20.803,
+      "startFrame": 613,
+      "endFrame": 624
+    },
+    {
+      "word": "paint",
+      "start": 20.864,
+      "end": 21.044,
+      "startFrame": 626,
+      "endFrame": 631
+    },
+    {
+      "word": "the",
+      "start": 21.064,
+      "end": 21.144,
+      "startFrame": 632,
+      "endFrame": 634
+    },
+    {
+      "word": "gray",
+      "start": 21.184,
+      "end": 21.385,
+      "startFrame": 636,
+      "endFrame": 642
+    },
+    {
+      "word": "hull",
+      "start": 21.425,
+      "end": 21.645,
+      "startFrame": 643,
+      "endFrame": 649
+    },
+    {
+      "word": "like",
+      "start": 21.685,
+      "end": 21.846,
+      "startFrame": 651,
+      "endFrame": 655
+    },
+    {
+      "word": "rocky",
+      "start": 21.926,
+      "end": 22.206,
+      "startFrame": 658,
+      "endFrame": 666
+    },
+    {
+      "word": "cliffs.",
+      "start": 22.266,
+      "end": 22.547,
+      "startFrame": 668,
+      "endFrame": 676
+    },
+    {
+      "word": "At",
+      "start": 22.787,
+      "end": 22.868,
+      "startFrame": 684,
+      "endFrame": 686
+    },
+    {
+      "word": "sunrise,",
+      "start": 22.928,
+      "end": 23.429,
+      "startFrame": 688,
+      "endFrame": 703
+    },
+    {
+      "word": "enemy",
+      "start": 23.669,
+      "end": 23.93,
+      "startFrame": 710,
+      "endFrame": 718
+    },
+    {
+      "word": "scout",
+      "start": 23.95,
+      "end": 24.23,
+      "startFrame": 718,
+      "endFrame": 727
+    },
+    {
+      "word": "planes",
+      "start": 24.27,
+      "end": 24.571,
+      "startFrame": 728,
+      "endFrame": 737
+    },
+    {
+      "word": "roar",
+      "start": 24.631,
+      "end": 24.872,
+      "startFrame": 739,
+      "endFrame": 746
+    },
+    {
+      "word": "directly",
+      "start": 24.892,
+      "end": 25.333,
+      "startFrame": 747,
+      "endFrame": 760
+    },
+    {
+      "word": "over",
+      "start": 25.393,
+      "end": 25.513,
+      "startFrame": 762,
+      "endFrame": 765
+    },
+    {
+      "word": "the",
+      "start": 25.533,
+      "end": 25.613,
+      "startFrame": 766,
+      "endFrame": 768
+    },
+    {
+      "word": "floating",
+      "start": 25.633,
+      "end": 25.954,
+      "startFrame": 769,
+      "endFrame": 779
+    },
+    {
+      "word": "forest.",
+      "start": 26.034,
+      "end": 26.415,
+      "startFrame": 781,
+      "endFrame": 792
+    },
+    {
+      "word": "The",
+      "start": 26.595,
+      "end": 26.675,
+      "startFrame": 798,
+      "endFrame": 800
+    },
+    {
+      "word": "crew",
+      "start": 26.715,
+      "end": 26.896,
+      "startFrame": 801,
+      "endFrame": 807
+    },
+    {
+      "word": "kills",
+      "start": 26.936,
+      "end": 27.217,
+      "startFrame": 808,
+      "endFrame": 817
+    },
+    {
+      "word": "the",
+      "start": 27.257,
+      "end": 27.357,
+      "startFrame": 818,
+      "endFrame": 821
+    },
+    {
+      "word": "engines",
+      "start": 27.457,
+      "end": 27.798,
+      "startFrame": 824,
+      "endFrame": 834
+    },
+    {
+      "word": "and",
+      "start": 27.938,
+      "end": 28.038,
+      "startFrame": 838,
+      "endFrame": 841
+    },
+    {
+      "word": "freezes",
+      "start": 28.098,
+      "end": 28.479,
+      "startFrame": 843,
+      "endFrame": 854
+    },
+    {
+      "word": "beneath",
+      "start": 28.539,
+      "end": 28.78,
+      "startFrame": 856,
+      "endFrame": 863
+    },
+    {
+      "word": "the",
+      "start": 28.82,
+      "end": 28.9,
+      "startFrame": 865,
+      "endFrame": 867
+    },
+    {
+      "word": "leaves.",
+      "start": 28.96,
+      "end": 29.281,
+      "startFrame": 869,
+      "endFrame": 878
+    },
+    {
+      "word": "Pilots",
+      "start": 29.481,
+      "end": 29.782,
+      "startFrame": 884,
+      "endFrame": 893
+    },
+    {
+      "word": "see",
+      "start": 29.802,
+      "end": 29.942,
+      "startFrame": 894,
+      "endFrame": 898
+    },
+    {
+      "word": "another",
+      "start": 29.962,
+      "end": 30.243,
+      "startFrame": 899,
+      "endFrame": 907
+    },
+    {
+      "word": "untouched",
+      "start": 30.343,
+      "end": 30.704,
+      "startFrame": 910,
+      "endFrame": 921
+    },
+    {
+      "word": "island",
+      "start": 30.864,
+      "end": 31.104,
+      "startFrame": 926,
+      "endFrame": 933
+    },
+    {
+      "word": "and",
+      "start": 31.145,
+      "end": 31.225,
+      "startFrame": 934,
+      "endFrame": 937
+    },
+    {
+      "word": "bank",
+      "start": 31.265,
+      "end": 31.505,
+      "startFrame": 938,
+      "endFrame": 945
+    },
+    {
+      "word": "away.",
+      "start": 31.545,
+      "end": 31.826,
+      "startFrame": 946,
+      "endFrame": 955
+    },
+    {
+      "word": "Each",
+      "start": 32.026,
+      "end": 32.167,
+      "startFrame": 961,
+      "endFrame": 965
+    },
+    {
+      "word": "night,",
+      "start": 32.247,
+      "end": 32.447,
+      "startFrame": 967,
+      "endFrame": 973
+    },
+    {
+      "word": "the",
+      "start": 32.507,
+      "end": 32.608,
+      "startFrame": 975,
+      "endFrame": 978
+    },
+    {
+      "word": "island",
+      "start": 32.708,
+      "end": 32.948,
+      "startFrame": 981,
+      "endFrame": 988
+    },
+    {
+      "word": "steams",
+      "start": 32.968,
+      "end": 33.249,
+      "startFrame": 989,
+      "endFrame": 997
+    },
+    {
+      "word": "south",
+      "start": 33.309,
+      "end": 33.549,
+      "startFrame": 999,
+      "endFrame": 1006
+    },
+    {
+      "word": "through",
+      "start": 33.59,
+      "end": 33.79,
+      "startFrame": 1008,
+      "endFrame": 1014
+    },
+    {
+      "word": "open",
+      "start": 33.87,
+      "end": 34.111,
+      "startFrame": 1016,
+      "endFrame": 1023
+    },
+    {
+      "word": "darkness.",
+      "start": 34.151,
+      "end": 34.592,
+      "startFrame": 1025,
+      "endFrame": 1038
+    },
+    {
+      "word": "Eight",
+      "start": 34.812,
+      "end": 34.932,
+      "startFrame": 1044,
+      "endFrame": 1048
+    },
+    {
+      "word": "days",
+      "start": 34.972,
+      "end": 35.153,
+      "startFrame": 1049,
+      "endFrame": 1055
+    },
+    {
+      "word": "later,",
+      "start": 35.193,
+      "end": 35.473,
+      "startFrame": 1056,
+      "endFrame": 1064
+    },
+    {
+      "word": "the",
+      "start": 35.674,
+      "end": 35.754,
+      "startFrame": 1070,
+      "endFrame": 1073
+    },
+    {
+      "word": "leafy",
+      "start": 35.794,
+      "end": 36.055,
+      "startFrame": 1074,
+      "endFrame": 1082
+    },
+    {
+      "word": "warship",
+      "start": 36.095,
+      "end": 36.475,
+      "startFrame": 1083,
+      "endFrame": 1094
+    },
+    {
+      "word": "reaches",
+      "start": 36.556,
+      "end": 36.856,
+      "startFrame": 1097,
+      "endFrame": 1106
+    },
+    {
+      "word": "Australia",
+      "start": 36.936,
+      "end": 37.417,
+      "startFrame": 1108,
+      "endFrame": 1123
+    },
+    {
+      "word": "without",
+      "start": 37.477,
+      "end": 37.718,
+      "startFrame": 1124,
+      "endFrame": 1132
+    },
+    {
+      "word": "a",
+      "start": 37.738,
+      "end": 37.778,
+      "startFrame": 1132,
+      "endFrame": 1133
+    },
+    {
+      "word": "scratch.",
+      "start": 37.818,
+      "end": 38.159,
+      "startFrame": 1135,
+      "endFrame": 1145
+    }
+  ]
+}
