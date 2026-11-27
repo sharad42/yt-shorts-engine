@@ -1,6 +1,7 @@
 import React from "react";
 import { CalculateMetadataFunction, Composition, staticFile } from "remotion";
 import { MainShort, MainShortProps } from "./MainShort";
+import { Stage3DOnly } from "./Stage3DOnly";
 import { CaptionsSchema, SceneData, SceneSchema } from "./types/scene";
 
 const DEFAULT_CAPTIONS = {
@@ -86,6 +87,19 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="MainShort"
         component={MainShort}
+        durationInFrames={900}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          captions: DEFAULT_CAPTIONS,
+          scene: DEFAULT_SCENE,
+        }}
+        calculateMetadata={calculateMetadata}
+      />
+      <Composition
+        id="Stage3DOnly"
+        component={Stage3DOnly}
         durationInFrames={900}
         fps={30}
         width={1080}

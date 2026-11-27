@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end Path B (Lemo-Opuscar + HyperFrames) 10s Balsa 3D pilot runner."""
+"""End-to-end Path B Fixed (Stage3DOnly + Lemo CRT Radar + HyperFrames) 10s Balsa 3D runner."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from pathlib import Path
 
 V2_ROOT = Path(__file__).resolve().parent.parent
 REPO_ROOT = V2_ROOT.parent
-DEFAULT_OUT = REPO_ROOT / "out" / "sample_path_b_10s.mp4"
+DEFAULT_OUT = REPO_ROOT / "out" / "sample_path_b_fixed_10s.mp4"
 
 
 def resolve_lemo_home() -> Path:
@@ -127,9 +127,10 @@ def master_audio_copy_video(mp4_path: Path) -> dict[str, str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build & master the Path B 10s HyperFrames+Lemo pilot.")
+    parser = argparse.ArgumentParser(description="Build & master Path B (Stage3DOnly + Lemo + HyperFrames).")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
-    parser.add_argument("--skip-lemo", action="store_true", help="Reuse pre-rendered Lemo MP4 clips.")
+    parser.add_argument("--skip-clips", action="store_true", help="Reuse exported v1 Stage3DOnly & Lemo MP4 clips.")
+    parser.add_argument("--skip-asr", action="store_true", help="Skip Whisper ASR pre-check.")
     parser.add_argument("--master-only", action="store_true", help="Only apply -14 LUFS audio master to --out.")
     args = parser.parse_args()
 
@@ -138,32 +139,43 @@ def main() -> int:
         master_audio_copy_video(out_mp4)
         return 0
 
-    if not args.skip_lemo:
-        lemo_home = resolve_lemo_home()
-        for folder, out_name in [
-            ("shot_01_diorama", "lemo_shot01_diorama.mp4"),
-            ("shot_02_radar", "lemo_shot02_radar.mp4"),
-        ]:
-            subprocess.run(
-                [
-                    "node",
-                    "core/render/video.mjs",
-                    str(V2_ROOT / "lemo_scenes" / folder),
-                    "--size",
-                    "1080x1920",
-                    "--fps",
-                    "30",
-                    "--workers",
-                    "1",
-                    "--out",
-                    str(V2_ASSETS_VIDEO := V2_ROOT / "assets" / "video" / out_name),
-                ],
-                cwd=str(lemo_home),
-                check=True,
-            )
-
     py_win = REPO_ROOT / ".venv" / "Scripts" / "python.exe"
     py_exe = str(py_win if py_win.exists() else Path("python3"))
+
+    if not args.skip_asr:
+        subprocess.run(
+            [
+                py_exe,
+                str(V2_ROOT / "scripts" / "asr_check.py"),
+                "--audio",
+                str(REPO_ROOT / "video-engine" / "public" / "audio" / "voice.wav"),
+                "--script",
+                str(REPO_ROOT / "input" / "script.txt"),
+            ],
+            check=True,
+        )
+
+    if not args.skip_clips:
+        subprocess.run([py_exe, str(V2_ROOT / "scripts" / "export_v1_3d_clips.py"), "--concurrency", "2"], check=True)
+        lemo_home = resolve_lemo_home()
+        subprocess.run(
+            [
+                "node",
+                "core/render/video.mjs",
+                str(V2_ROOT / "lemo_scenes" / "shot_02_radar"),
+                "--size",
+                "1080x1920",
+                "--fps",
+                "30",
+                "--workers",
+                "1",
+                "--out",
+                str(V2_ROOT / "assets" / "video" / "lemo_shot02_radar.mp4"),
+            ],
+            cwd=str(lemo_home),
+            check=True,
+        )
+
     subprocess.run([py_exe, str(V2_ROOT / "scripts" / "prepare_v2_pilot.py")], check=True)
 
     npx_cmd = "npx.cmd" if os.name == "nt" else "npx"

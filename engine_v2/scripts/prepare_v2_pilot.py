@@ -69,8 +69,8 @@ def slice_audio_clip(src: Path, dst: Path, start: float, dur: float) -> None:
     )
 
 
-def build_ambient_bed(dst: Path, dur: float = 10.0) -> None:
-    """Loop/mix v1 ocean_tension_bed + naval_suspense_bgm cleanly into a 10s ducked bed."""
+def build_ambient_bed(voice_clip: Path, dst: Path, dur: float = 10.0) -> None:
+    """Loop/mix v1 ocean_tension_bed + naval_suspense_bgm and sidechain-duck under narration."""
     bed_src = V1_PUBLIC / "sfx" / "ocean_tension_bed.wav"
     bgm_src = V1_PUBLIC / "sfx" / "naval_suspense_bgm.wav"
     dst.parent.mkdir(parents=True, exist_ok=True)
@@ -89,8 +89,16 @@ def build_ambient_bed(dst: Path, dur: float = 10.0) -> None:
             "-1",
             "-i",
             str(bgm_src),
+            "-i",
+            str(voice_clip),
             "-filter_complex",
-            f"[0:a]volume=0.55[a0];[1:a]volume=0.45[a1];[a0][a1]amix=inputs=2:duration=first,atrim=0:{dur:.3f},afade=t=in:st=0:d=0.1,afade=t=out:st={dur-0.2:.3f}:d=0.2",
+            (
+                f"[0:a]volume=0.58[a0];[1:a]volume=0.44[a1];"
+                f"[a0][a1]amix=inputs=2:duration=first,atrim=0:{dur:.3f}[bed];"
+                f"[2:a]atrim=0:{dur:.3f}[sc];"
+                f"[bed][sc]sidechaincompress=threshold=0.015:ratio=4.5:attack=25:release=220,"
+                f"afade=t=in:st=0:d=0.08,afade=t=out:st={dur-0.18:.3f}:d=0.18"
+            ),
             "-ar",
             "48000",
             "-ac",
@@ -225,8 +233,9 @@ def main() -> int:
     print(f"[V2 PREP] Built {len(pages)} strict sentence-boundary caption pages (0 violations)")
 
     generate_captions_html(pages, V2_COMPS / "captions.html")
-    slice_audio_clip(V1_PUBLIC / "audio" / "voice.wav", V2_AUDIO / "voice_10s.wav", 0.0, 10.0)
-    build_ambient_bed(V2_AUDIO / "bed_bgm_10s.wav", 10.0)
+    voice_out = V2_AUDIO / "voice_10s.wav"
+    slice_audio_clip(V1_PUBLIC / "audio" / "voice.wav", voice_out, 0.0, 10.0)
+    build_ambient_bed(voice_out, V2_AUDIO / "bed_bgm_10s.wav", 10.0)
 
     for src_name, dst_name, dur in [
         ("teaser_snap_riser.wav", "sfx_riser.wav", 0.38),

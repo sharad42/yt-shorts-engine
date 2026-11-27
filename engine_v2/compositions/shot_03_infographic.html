@@ -5,79 +5,101 @@
     #root {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 35%, #132d46 0%, #071324 62%, #040914 100%);
+      background: transparent;
+      pointer-events: none;
       font-family: 'Montserrat', sans-serif;
       color: #f8fafc;
       overflow: hidden;
     }
-    .grid-bg {
+    /* Grounding top scrim over upper 3D night sky + bottom contrast scrim behind captions */
+    .top-scrim {
       position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(56, 189, 248, 0.08) 2px, transparent 2px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.08) 2px, transparent 2px);
-      background-size: 90px 90px;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 850px;
+      background: linear-gradient(
+        180deg,
+        rgba(4, 11, 22, 0.92) 0%,
+        rgba(4, 11, 22, 0.80) 64%,
+        rgba(4, 11, 22, 0.0) 100%
+      );
     }
+    .bottom-scrim {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 860px;
+      background: linear-gradient(
+        0deg,
+        rgba(4, 11, 22, 0.72) 0%,
+        rgba(4, 11, 22, 0.36) 55%,
+        rgba(4, 11, 22, 0.0) 100%
+      );
+    }
+    /* Glassmorphic editorial card anchored in upper sky above the 3D sailor crowd */
     .scene-stage {
       position: absolute;
-      top: 295px;
+      top: 280px;
       left: 120px;
       right: 200px;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 14px;
+    }
+    .glass-card {
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: rgba(7, 20, 38, 0.86);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(250, 204, 21, 0.72);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
     .badge {
       align-self: flex-start;
-      padding: 12px 22px;
-      border-radius: 10px;
+      padding: 8px 16px;
+      border-radius: 8px;
       background: rgba(239, 68, 68, 0.28);
       border: 2px solid #ef4444;
       font-family: 'JetBrains Mono', monospace;
       font-size: 28px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: #fecaca;
-    }
-    .hero-card {
-      padding: 26px 28px;
-      border-radius: 18px;
-      background: rgba(11, 27, 48, 0.94);
-      border: 2px solid rgba(250, 204, 21, 0.55);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
     .counter-row {
       display: flex;
       align-items: baseline;
-      gap: 18px;
+      gap: 16px;
     }
     .big-num {
-      font-size: 112px;
+      font-size: 86px;
       font-weight: 900;
-      line-height: 0.95;
+      line-height: 0.92;
       color: #facc15;
     }
     .big-label {
-      font-size: 38px;
+      font-size: 32px;
       font-weight: 900;
       line-height: 1.05;
       color: #f8fafc;
     }
     .sub-stat {
-      margin-top: 12px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 28px;
       font-weight: 700;
       color: #93c5fd;
     }
-    .bars-card {
-      padding: 22px 26px;
-      border-radius: 18px;
-      background: rgba(9, 21, 38, 0.94);
-      border: 2px solid rgba(56, 189, 248, 0.35);
+    .bars-wrap {
+      padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.28);
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 12px;
     }
     .bar-head {
       display: flex;
@@ -86,14 +108,14 @@
       font-size: 28px;
       font-weight: 700;
       color: #e2e8f0;
-      margin-bottom: 8px;
+      margin-bottom: 5px;
     }
     .bar-track {
       width: 100%;
-      height: 26px;
-      border-radius: 13px;
+      height: 20px;
+      border-radius: 10px;
       background: rgba(15, 23, 42, 0.95);
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      border: 1px solid rgba(148, 163, 184, 0.3);
       overflow: hidden;
     }
     .bar-fill-dutch {
@@ -101,44 +123,45 @@
       width: 100%;
       transform-origin: left center;
       background: linear-gradient(90deg, #2563eb, #38bdf8);
-      border-radius: 13px;
+      border-radius: 10px;
     }
     .bar-fill-enemy {
       height: 100%;
       width: 100%;
       transform-origin: left center;
       background: linear-gradient(90deg, #dc2626, #f59e0b);
-      border-radius: 13px;
+      border-radius: 10px;
     }
   </style>
   <div id="root" data-composition-id="shot_03_infographic" data-width="1080" data-height="1920">
-    <div class="grid-bg" data-layout-ignore></div>
+    <div class="top-scrim" data-layout-ignore></div>
+    <div class="bottom-scrim" data-layout-ignore></div>
     <div id="shot03-stage" class="scene-stage clip" data-start="0" data-duration="2.034" data-track-index="0">
-      <div id="s3-badge" class="badge">IMPOSSIBLE ODDS // NO ESCAPE</div>
-      <div id="s3-hero" class="hero-card">
+      <div id="s3-glass" class="glass-card">
+        <div id="s3-badge" class="badge">IMPOSSIBLE ODDS // NO ESCAPE</div>
         <div class="counter-row">
           <div id="s3-num" class="big-num">0</div>
           <div class="big-label">SAILORS<br />TRAPPED</div>
         </div>
         <div class="sub-stat" data-var-text="shipName">1 SLOW MINESWEEPER • MAX 15 KTS</div>
-      </div>
-      <div id="s3-bars" class="bars-card">
-        <div>
-          <div class="bar-head">
-            <span>DUTCH FIREPOWER</span>
-            <span>1 DECK GUN</span>
+        <div class="bars-wrap">
+          <div>
+            <div class="bar-head">
+              <span>DUTCH SHIP</span>
+              <span>1 GUN</span>
+            </div>
+            <div class="bar-track">
+              <div id="s3-bar-dutch" class="bar-fill-dutch"></div>
+            </div>
           </div>
-          <div class="bar-track">
-            <div id="s3-bar-dutch" class="bar-fill-dutch"></div>
-          </div>
-        </div>
-        <div>
-          <div class="bar-head">
-            <span>JAPANESE PATROL</span>
-            <span>CRUISERS + AIR</span>
-          </div>
-          <div class="bar-track">
-            <div id="s3-bar-enemy" class="bar-fill-enemy"></div>
+          <div>
+            <div class="bar-head">
+              <span>ENEMY PATROL</span>
+              <span>CRUISERS + AIR</span>
+            </div>
+            <div class="bar-track">
+              <div id="s3-bar-enemy" class="bar-fill-enemy"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -150,9 +173,12 @@
     const countObj = { val: 0 };
     const numEl = document.getElementById("s3-num");
 
-    tl.fromTo("#s3-badge", { opacity: 0.85, y: -10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 0);
-    tl.fromTo("#s3-hero", { opacity: 0.85, y: 12, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "power3.out" }, 0);
-    tl.fromTo("#s3-bars", { opacity: 0.85, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 0);
+    tl.fromTo(
+      "#s3-glass",
+      { opacity: 0.9, y: -14, scale: 0.97 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "power3.out" },
+      0
+    );
 
     tl.to(
       countObj,

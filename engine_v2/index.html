@@ -40,14 +40,14 @@
       data-width="1080"
       data-height="1920"
     >
-      <!-- Track 0: Mixed-Media Visual Spine (Lemo 3D Diorama -> Lemo CRT Radar -> HyperFrames GSAP Chart) -->
+      <!-- Track 0: Mixed-Media Base Visuals (Real v1 3D -> Lemo CRT Radar -> Real v1 3D Crowd) -->
       <video
         id="shot-01-video"
         class="clip"
         data-start="0"
         data-duration="4.333"
         data-track-index="0"
-        src="assets/video/lemo_shot01_diorama.mp4"
+        src="assets/video/v1_shot01_warship.mp4"
         muted
         playsinline
         style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1;"
@@ -65,26 +65,25 @@
         style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 2;"
       ></video>
 
-      <div
-        id="shot_03_infographic"
-        data-composition-id="shot_03_infographic"
-        data-composition-src="compositions/shot_03_infographic.html"
+      <video
+        id="shot-03-video"
+        class="clip"
         data-start="7.966"
         data-duration="2.034"
         data-track-index="0"
-        data-track-kind="graphics"
-        data-width="1080"
-        data-height="1920"
-        style="z-index: 3;"
-      ></div>
+        src="assets/video/v1_shot03_aftdeck.mp4"
+        muted
+        playsinline
+        style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 3;"
+      ></video>
 
-      <!-- Track 1: Modular GSAP Telemetry HUD Overlays -->
+      <!-- Track 1: Modular GSAP Telemetry HUDs & Frosted Stat Overlay (Zero Empty Grid Voids) -->
       <div
         id="shot_01_hud"
         data-composition-id="shot_01_hud"
         data-composition-src="compositions/shot_01_hud.html"
         data-start="0.33"
-        data-duration="3.9"
+        data-duration="3.95"
         data-track-index="1"
         data-track-kind="graphics"
         data-width="1080"
@@ -105,7 +104,20 @@
         style="z-index: 16;"
       ></div>
 
-      <!-- Track 2: Shorts Safe-Zone Karaoke Captions (Derived from v1 captions.json) -->
+      <div
+        id="shot_03_infographic"
+        data-composition-id="shot_03_infographic"
+        data-composition-src="compositions/shot_03_infographic.html"
+        data-start="7.966"
+        data-duration="2.034"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 17;"
+      ></div>
+
+      <!-- Track 2: Shorts Safe-Zone Karaoke Captions (Derived cleanly from v1 captions.json) -->
       <div
         id="captions_track"
         data-composition-id="captions_track"
@@ -119,7 +131,7 @@
         style="z-index: 30;"
       ></div>
 
-      <!-- Audio Stems (Narration + Ocean/BGM Bed + Non-Overlapping Shot SFX) -->
+      <!-- Audio Stems (Narration + Sidechain-Ducked Bed + Cut-Bridged SFX) -->
       <audio
         id="audio-voice"
         data-start="0"
@@ -134,9 +146,9 @@
         data-start="0"
         data-duration="10"
         data-track-index="4"
-        data-volume="0.18"
-        data-fade-in="0.1"
-        data-fade-out="0.2"
+        data-volume="0.22"
+        data-fade-in="0.08"
+        data-fade-out="0.18"
         src="assets/audio/bed_bgm_10s.wav"
       ></audio>
 
@@ -145,7 +157,7 @@
         data-start="0"
         data-duration="0.38"
         data-track-index="5"
-        data-volume="0.45"
+        data-volume="0.48"
         data-fade-out="0.06"
         src="assets/audio/sfx_riser.wav"
       ></audio>
@@ -179,14 +191,14 @@
         data-track-index="5"
         data-volume="0.38"
         data-fade-in="0.06"
-        data-fade-out="0.12"
+        data-fade-out="0.14"
         src="assets/audio/sfx_sonar.wav"
       ></audio>
 
       <audio
         id="sfx-creak"
         data-start="7.97"
-        data-duration="1.9"
+        data-duration="1.90"
         data-track-index="5"
         data-volume="0.34"
         data-fade-in="0.1"
