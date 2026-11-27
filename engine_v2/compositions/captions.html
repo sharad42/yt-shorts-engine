@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .cap-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 690px;
+      padding: 0 205px 0 165px;
+      overflow: visible;
+      text-align: center;
+    }
+    .cap-group {
+      position: absolute;
+      left: 165px;
+      right: 205px;
+      bottom: 0;
+      visibility: hidden;
+      opacity: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px 22px;
+      overflow: visible;
+    }
+    .cap-word {
+      display: inline-block;
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1.15;
+      color: #ffffff;
+      -webkit-text-stroke: 8px #000000;
+      paint-order: stroke fill;
+      text-shadow: 0 5px 0 #000000, 0 10px 22px rgba(0, 0, 0, 0.92);
+    }
+  </style>
+  <div id="root" data-composition-id="captions_track" data-width="1080" data-height="1920">
+    <div id="captions-layer" class="cap-layer clip" data-start="0" data-duration="10" data-track-index="0">
+    <div id="cap-g-0" class="cap-group"><span id="cap-w-0-0" class="cap-word">IN</span><span id="cap-w-0-1" class="cap-word">1942,</span><span id="cap-w-0-2" class="cap-word">A</span></div>
+    <div id="cap-g-1" class="cap-group"><span id="cap-w-1-0" class="cap-word">LONE</span><span id="cap-w-1-1" class="cap-word">DUTCH</span></div>
+    <div id="cap-g-2" class="cap-group"><span id="cap-w-2-0" class="cap-word">WARSHIP</span><span id="cap-w-2-1" class="cap-word">SITS</span></div>
+    <div id="cap-g-3" class="cap-group"><span id="cap-w-3-0" class="cap-word">TRAPPED</span><span id="cap-w-3-1" class="cap-word">BEHIND</span></div>
+    <div id="cap-g-4" class="cap-group"><span id="cap-w-4-0" class="cap-word">JAPANESE</span><span id="cap-w-4-1" class="cap-word">LINES.</span></div>
+    <div id="cap-g-5" class="cap-group"><span id="cap-w-5-0" class="cap-word">ENEMY</span><span id="cap-w-5-1" class="cap-word">CRUISERS</span></div>
+    <div id="cap-g-6" class="cap-group"><span id="cap-w-6-0" class="cap-word">PATROL</span><span id="cap-w-6-1" class="cap-word">THE</span><span id="cap-w-6-2" class="cap-word">SEA</span></div>
+    <div id="cap-g-7" class="cap-group"><span id="cap-w-7-0" class="cap-word">WHILE</span><span id="cap-w-7-1" class="cap-word">FIGHTER</span></div>
+    <div id="cap-g-8" class="cap-group"><span id="cap-w-8-0" class="cap-word">PLANES</span><span id="cap-w-8-1" class="cap-word">HUNT</span></div>
+    <div id="cap-g-9" class="cap-group"><span id="cap-w-9-0" class="cap-word">ABOVE.</span></div>
+    <div id="cap-g-10" class="cap-group"><span id="cap-w-10-0" class="cap-word">45</span><span id="cap-w-10-1" class="cap-word">SAILORS</span></div>
+    <div id="cap-g-11" class="cap-group"><span id="cap-w-11-0" class="cap-word">FACE</span><span id="cap-w-11-1" class="cap-word">TOTAL</span></div>
+    <div id="cap-g-12" class="cap-group"><span id="cap-w-12-0" class="cap-word">DESTRUCTION</span><span id="cap-w-12-1" class="cap-word">ON</span></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#cap-w-0-0", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 0.191);
+    tl.to("#cap-w-0-0", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 0.491);
+    tl.to("#cap-w-0-1", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 0.611);
+    tl.to("#cap-w-0-1", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 0.971);
+    tl.set("#cap-g-0", { visibility: "visible", opacity: 0 }, 0.171);
+    tl.fromTo("#cap-g-0", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.080, ease: "power2.out" }, 0.191);
+    tl.to("#cap-g-0", { opacity: 0, duration: 0.080, ease: "power2.in" }, 1.401);
+    tl.set("#cap-g-0", { opacity: 0, visibility: "hidden" }, 1.491);
+    tl.to("#cap-w-1-0", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 1.451);
+    tl.to("#cap-w-1-0", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 1.691);
+    tl.to("#cap-w-1-1", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 1.731);
+    tl.to("#cap-w-1-1", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 1.832);
+    tl.set("#cap-g-1", { visibility: "visible", opacity: 0 }, 1.431);
+    tl.fromTo("#cap-g-1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.080, ease: "power2.out" }, 1.451);
+    tl.to("#cap-g-1", { opacity: 0, duration: 0.080, ease: "power2.in" }, 1.902);
+    tl.set("#cap-g-1", { opacity: 0, visibility: "hidden" }, 1.992);
+    tl.to("#cap-w-2-0", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 1.952);
+    tl.to("#cap-w-2-0", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 2.352);
+    tl.to("#cap-w-2-1", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 2.412);
+    tl.to("#cap-w-2-1", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 2.512);
+    tl.set("#cap-g-2", { visibility: "visible", opacity: 0 }, 1.932);
+    tl.fromTo("#cap-g-2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.080, ease: "power2.out" }, 1.952);
+    tl.to("#cap-g-2", { opacity: 0, duration: 0.080, ease: "power2.in" }, 2.582);
+    tl.set("#cap-g-2", { opacity: 0, visibility: "hidden" }, 2.672);
+    tl.to("#cap-w-3-0", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 2.652);
+    tl.to("#cap-w-3-0", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 2.912);
+    tl.to("#cap-w-3-1", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 2.952);
+    tl.to("#cap-w-3-1", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 3.192);
+    tl.set("#cap-g-3", { visibility: "visible", opacity: 0 }, 2.632);
+    tl.fromTo("#cap-g-3", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.080, ease: "power2.out" }, 2.652);
+    tl.to("#cap-g-3", { opacity: 0, duration: 0.080, ease: "power2.in" }, 3.262);
+    tl.set("#cap-g-3", { opacity: 0, visibility: "hidden" }, 3.352);
+    tl.to("#cap-w-4-0", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 3.312);
+    tl.to("#cap-w-4-0", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 3.812);
+    tl.to("#cap-w-4-1", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 3.872);
+    tl.to("#cap-w-4-1", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 4.132);
+    tl.set("#cap-g-4", { visibility: "visible", opacity: 0 }, 3.292);
+    tl.fromTo("#cap-g-4", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.080, ease: "power2.out" }, 3.312);
+    tl.to("#cap-g-4", { opacity: 0, duration: 0.080, ease: "power2.in" }, 4.202);
+    tl.set("#cap-g-4", { opacity: 0, visibility: "hidden" }, 4.292);
+    tl.to("#cap-w-5-0", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 4.452);
+    tl.to("#cap-w-5-0", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 4.692);
+    tl.to("#cap-w-5-1", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 4.752);
+    tl.to("#cap-w-5-1", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 5.052);
+    tl.set("#cap-g-5", { visibility: "visible", opacity: 0 }, 4.432);
+    tl.fromTo("#cap-g-5", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.080, ease: "power2.out" }, 4.452);
+    tl.to("#cap-g-5", { opacity: 0, duration: 0.080, ease: "power2.in" }, 5.122);
+    tl.set("#cap-g-5", { opacity: 0, visibility: "hidden" }, 5.212);
+    tl.to("#cap-w-6-0", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 5.193);
+    tl.to("#cap-w-6-0", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 5.513);
+    tl.to("#cap-w-6-1", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 5.533);
+    tl.to("#cap-w-6-1", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 5.613);
+    tl.to("#cap-w-6-2", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 5.673);
+    tl.to("#cap-w-6-2", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 5.793);
+    tl.set("#cap-g-6", { visibility: "visible", opacity: 0 }, 5.173);
+    tl.fromTo("#cap-g-6", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.080, ease: "power2.out" }, 5.193);
+    tl.to("#cap-g-6", { opacity: 0, duration: 0.080, ease: "power2.in" }, 5.863);
+    tl.set("#cap-g-6", { opacity: 0, visibility: "hidden" }, 5.953);
+    tl.to("#cap-w-7-0", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 6.073);
+    tl.to("#cap-w-7-0", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 6.253);
+    tl.to("#cap-w-7-1", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 6.333);
+    tl.to("#cap-w-7-1", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 6.533);
+    tl.set("#cap-g-7", { visibility: "visible", opacity: 0 }, 6.053);
+    tl.fromTo("#cap-g-7", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.080, ease: "power2.out" }, 6.073);
+    tl.to("#cap-g-7", { opacity: 0, duration: 0.080, ease: "power2.in" }, 6.603);
+    tl.set("#cap-g-7", { opacity: 0, visibility: "hidden" }, 6.693);
+    tl.to("#cap-w-8-0", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 6.653);
+    tl.to("#cap-w-8-0", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 7.013);
+    tl.set("#cap-g-8", { visibility: "visible", opacity: 0 }, 6.633);
+    tl.fromTo("#cap-g-8", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.080, ease: "power2.out" }, 6.653);
+    tl.to("#cap-g-8", { opacity: 0, duration: 0.080, ease: "power2.in" }, 7.183);
+    tl.set("#cap-g-8", { opacity: 0, visibility: "hidden" }, 7.273);
+    tl.to("#cap-w-9-0", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 7.233);
+    tl.to("#cap-w-9-0", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 7.787);
+    tl.set("#cap-g-9", { visibility: "visible", opacity: 0 }, 7.213);
+    tl.fromTo("#cap-g-9", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.080, ease: "power2.out" }, 7.233);
+    tl.to("#cap-g-9", { opacity: 0, duration: 0.080, ease: "power2.in" }, 7.857);
+    tl.set("#cap-g-9", { opacity: 0, visibility: "hidden" }, 7.947);
+    tl.to("#cap-w-10-0", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 8.073);
+    tl.to("#cap-w-10-0", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 8.213);
+    tl.to("#cap-w-10-1", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 8.273);
+    tl.to("#cap-w-10-1", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 8.594);
+    tl.set("#cap-g-10", { visibility: "visible", opacity: 0 }, 8.053);
+    tl.fromTo("#cap-g-10", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.080, ease: "power2.out" }, 8.073);
+    tl.to("#cap-g-10", { opacity: 0, duration: 0.080, ease: "power2.in" }, 8.664);
+    tl.set("#cap-g-10", { opacity: 0, visibility: "hidden" }, 8.754);
+    tl.to("#cap-w-11-0", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 8.734);
+    tl.to("#cap-w-11-0", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 8.974);
+    tl.to("#cap-w-11-1", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 9.014);
+    tl.to("#cap-w-11-1", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 9.174);
+    tl.set("#cap-g-11", { visibility: "visible", opacity: 0 }, 8.714);
+    tl.fromTo("#cap-g-11", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.080, ease: "power2.out" }, 8.734);
+    tl.to("#cap-g-11", { opacity: 0, duration: 0.080, ease: "power2.in" }, 9.244);
+    tl.set("#cap-g-11", { opacity: 0, visibility: "hidden" }, 9.334);
+    tl.to("#cap-w-12-0", { color: "#FACC15", scale: 1.07, duration: 0.05, ease: "power2.out" }, 9.274);
+    tl.to("#cap-w-12-0", { color: "#FFFFFF", scale: 1.0, duration: 0.05 }, 9.714);
+    tl.set("#cap-g-12", { visibility: "visible", opacity: 0 }, 9.254);
+    tl.fromTo("#cap-g-12", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.080, ease: "power2.out" }, 9.274);
+    tl.to("#cap-g-12", { opacity: 0, duration: 0.080, ease: "power2.in" }, 9.824);
+    tl.set("#cap-g-12", { opacity: 0, visibility: "hidden" }, 9.914);
+    window.__timelines["captions_track"] = tl;
+  </script>
+</template>
+</html>

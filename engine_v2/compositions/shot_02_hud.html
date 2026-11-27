@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .radar-hud {
+      position: absolute;
+      top: 295px;
+      left: 120px;
+      right: 200px;
+    }
+    .radar-box {
+      padding: 20px 26px;
+      border-radius: 14px;
+      background: rgba(5, 19, 32, 0.92);
+      border: 2px solid rgba(52, 211, 153, 0.65);
+    }
+    .radar-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #34d399;
+      margin-bottom: 6px;
+    }
+    .radar-title {
+      font-size: 32px;
+      font-weight: 900;
+      color: #f8fafc;
+      letter-spacing: 0.02em;
+    }
+    .radar-metrics {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fca5a5;
+    }
+  </style>
+  <div id="root" data-composition-id="shot_02_hud" data-width="1080" data-height="1920">
+    <div id="shot02-hud-wrap" class="radar-hud clip" data-start="0" data-duration="3.52" data-track-index="0">
+      <div id="s2-box" class="radar-box">
+        <div class="radar-kicker">RADAR INTERCEPT // ACTIVE SWEEP</div>
+        <div class="radar-title">ENEMY BLOCKADE CLOSING IN</div>
+        <div class="radar-metrics">
+          <span>2x HEAVY CRUISERS</span>
+          <span>•</span>
+          <span>2x SCOUT PLANES</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#s2-box",
+      { opacity: 0, x: -32 },
+      { opacity: 1, x: 0, duration: 0.32, ease: "power3.out" },
+      0
+    );
+    tl.to(
+      "#s2-box",
+      { opacity: 0, duration: 0.22, ease: "power2.in" },
+      3.22
+    );
+    window.__timelines["shot_02_hud"] = tl;
+  </script>
+</template>
+</html>

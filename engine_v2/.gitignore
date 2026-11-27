@@ -1,0 +1,4 @@
+.hyperframes/
+assets/video/*.mp4
+assets/audio/*.wav
+lemo_scenes/*/stills/

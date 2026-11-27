@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Shot 02 — Java Sea Naval Radar & Blockade (Lemo Canvas + CRT)</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #040b14; }
+    canvas { display: block; width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <script type="module">
+    import { clamp, lerp, seg, eo, eio, mulberry } from '/core/lib.js';
+    import { makePost } from '/core/post/crt.js';
+
+    const W = innerWidth || 1080;
+    const H = innerHeight || 1920;
+    window.DUR = 3.6333;
+
+    // Draw into an offscreen 2D canvas, pass through Lemo WebGL2 CRT/phosphor post pass
+    const src = document.createElement('canvas');
+    src.width = W;
+    src.height = H;
+    const ctx = src.getContext('2d');
+
+    const outCanvas = document.getElementById('c');
+    outCanvas.width = W;
+    outCanvas.height = H;
+    const pass = makePost(outCanvas);
+
+    const rand = mulberry(194202);
+    const noiseDots = Array.from({ length: 120 }, () => ({
+      x: rand() * W,
+      y: rand() * H,
+      r: 1 + rand() * 2,
+      a: 0.08 + rand() * 0.16,
+    }));
+
+    function drawIsland(pts, fill, stroke) {
+      ctx.beginPath();
+      pts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+
+    function drawPlane(x, y, ang, scale) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(ang);
+      ctx.scale(scale, scale);
+      ctx.fillStyle = '#fca5a5';
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(0, -28);
+      ctx.lineTo(8, -6);
+      ctx.lineTo(36, 4);
+      ctx.lineTo(36, 12);
+      ctx.lineTo(7, 8);
+      ctx.lineTo(5, 24);
+      ctx.lineTo(14, 30);
+      ctx.lineTo(-14, 30);
+      ctx.lineTo(-5, 24);
+      ctx.lineTo(-7, 8);
+      ctx.lineTo(-36, 12);
+      ctx.lineTo(-36, 4);
+      ctx.lineTo(-8, -6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    window.render = function render(t) {
+      const p = clamp(t / window.DUR, 0, 1);
+
+      // Deep nautical radar navy backdrop
+      const bg = ctx.createRadialGradient(W * 0.5, H * 0.44, 60, W * 0.5, H * 0.44, 980);
+      bg.addColorStop(0, '#0a2938');
+      bg.addColorStop(0.65, '#051522');
+      bg.addColorStop(1, '#02070e');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Tactical degree grid lines
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.11)';
+      ctx.lineWidth = 1.5;
+      for (let x = 90; x < W; x += 120) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      }
+      for (let y = 120; y < H; y += 120) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+
+      // Subtle coastline masses (Java Sea / Indonesian archipelago silhouettes)
+      drawIsland(
+        [[60, 1020], [260, 960], [520, 1030], [740, 1080], [920, 1040], [1020, 1130], [760, 1190], [340, 1150], [80, 1110]],
+        'rgba(22, 101, 52, 0.28)',
+        'rgba(74, 222, 128, 0.42)'
+      );
+      drawIsland(
+        [[720, 380], [940, 320], [1040, 460], [880, 560], [740, 490]],
+        'rgba(22, 101, 52, 0.24)',
+        'rgba(74, 222, 128, 0.35)'
+      );
+      drawIsland(
+        [[40, 420], [210, 390], [290, 520], [120, 580], [30, 500]],
+        'rgba(22, 101, 52, 0.24)',
+        'rgba(74, 222, 128, 0.35)'
+      );
+
+      // Radar center around Dutch ship (above Shorts caption band!)
+      const cx = W * 0.5;
+      const cy = H * 0.43;
+
+      // Range rings + cardinal reticle
+      [140, 270, 400, 530].forEach((r, idx) => {
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.strokeStyle = idx === 1 ? 'rgba(250, 204, 21, 0.26)' : 'rgba(52, 211, 153, 0.22)';
+        ctx.lineWidth = idx === 1 ? 2.5 : 2;
+        ctx.stroke();
+      });
+
+      // Sweeping sonar wedge
+      const sweepAng = -Math.PI * 0.8 + t * 2.85;
+      const wedge = ctx.createConicGradient(sweepAng - 0.55, cx, cy);
+      wedge.addColorStop(0, 'rgba(52, 211, 153, 0)');
+      wedge.addColorStop(0.08, 'rgba(52, 211, 153, 0.32)');
+      wedge.addColorStop(0.09, 'rgba(110, 231, 183, 0.72)');
+      wedge.addColorStop(0.095, 'rgba(52, 211, 153, 0)');
+      wedge.addColorStop(1, 'rgba(52, 211, 153, 0)');
+      ctx.fillStyle = wedge;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 530, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Closing red blockade perimeter arc
+      ctx.save();
+      ctx.setLineDash([18, 12]);
+      ctx.lineDashOffset = -t * 140;
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.85)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      const ringR = lerp(470, 290, eo(p));
+      ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Two Enemy Cruiser vectors closing on the Strait
+      const cruisers = [
+        { x0: 210, y0: 470, x1: 350, y1: 685, label: 'IJN CRUISER-01' },
+        { x0: 870, y0: 510, x1: 730, y1: 695, label: 'IJN CRUISER-02' },
+      ];
+      cruisers.forEach((c, idx) => {
+        const x = lerp(c.x0, c.x1, eio(p));
+        const y = lerp(c.y0, c.y1, eio(p));
+
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(cx, cy);
+        ctx.strokeStyle = 'rgba(248, 113, 113, 0.35)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Cruiser diamond hull icon
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(idx === 0 ? 0.55 : -0.55);
+        ctx.fillStyle = '#ef4444';
+        ctx.strokeStyle = '#fecaca';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(0, -34);
+        ctx.lineTo(18, 0);
+        ctx.lineTo(0, 34);
+        ctx.lineTo(-18, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // Ping ring
+        const ping = ((t * 1.4 + idx * 0.5) % 1);
+        ctx.beginPath();
+        ctx.arc(x, y, 24 + ping * 65, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(239, 68, 68, ${(1 - ping) * 0.7})`;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      });
+
+      // Twin Japanese Fighter Patrol Sweeping Diagonal Paths Overhead
+      const p1x = lerp(120, 960, p);
+      const p1y = lerp(920, 440, p);
+      const p2x = lerp(960, 140, p);
+      const p2y = lerp(890, 410, p);
+      ctx.strokeStyle = 'rgba(250, 204, 21, 0.45)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(120, 920); ctx.lineTo(p1x, p1y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(960, 890); ctx.lineTo(p2x, p2y); ctx.stroke();
+      drawPlane(p1x, p1y, 0.92, 1.15);
+      drawPlane(p2x, p2y, -0.92, 1.15);
+
+      // Center Target: HNLMS Abraham Crijnssen pulse beacon
+      const pulse = (t * 2.2) % 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 20 + pulse * 80, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(250, 204, 21, ${(1 - pulse) * 0.85})`;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = '#facc15';
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 26);
+      ctx.lineTo(cx + 22, cy + 18);
+      ctx.lineTo(cx - 22, cy + 18);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Subtle noise speckles
+      noiseDots.forEach((d) => {
+        ctx.fillStyle = `rgba(148, 163, 184, ${d.a})`;
+        ctx.fillRect(d.x, d.y, d.r, d.r);
+      });
+
+      pass.render(src, null, Math.round(t * 30), null, {
+        scan: 0.14,
+        grille: 0.04,
+        bleed: 3.5,
+        bloom: 0.45,
+        glow: 0.28,
+        corner: 0.28,
+        shadowTint: [0.02, 0.07, 0.12],
+      });
+    };
+
+    window.render(0);
+    window.READY = true;
+  </script>
+</body>
+</html>

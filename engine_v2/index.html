@@ -1,0 +1,203 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[{"id":"headlineLocation","type":"string","label":"Opening Location Tag","default":"JAVA SEA // MARCH 1942"},{"id":"shipName","type":"string","label":"Ship Label","default":"1 SLOW MINESWEEPER • MAX 15 KTS"}]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #060914;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="10"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- Track 0: Mixed-Media Visual Spine (Lemo 3D Diorama -> Lemo CRT Radar -> HyperFrames GSAP Chart) -->
+      <video
+        id="shot-01-video"
+        class="clip"
+        data-start="0"
+        data-duration="4.333"
+        data-track-index="0"
+        src="assets/video/lemo_shot01_diorama.mp4"
+        muted
+        playsinline
+        style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1;"
+      ></video>
+
+      <video
+        id="shot-02-video"
+        class="clip"
+        data-start="4.333"
+        data-duration="3.633"
+        data-track-index="0"
+        src="assets/video/lemo_shot02_radar.mp4"
+        muted
+        playsinline
+        style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 2;"
+      ></video>
+
+      <div
+        id="shot_03_infographic"
+        data-composition-id="shot_03_infographic"
+        data-composition-src="compositions/shot_03_infographic.html"
+        data-start="7.966"
+        data-duration="2.034"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 3;"
+      ></div>
+
+      <!-- Track 1: Modular GSAP Telemetry HUD Overlays -->
+      <div
+        id="shot_01_hud"
+        data-composition-id="shot_01_hud"
+        data-composition-src="compositions/shot_01_hud.html"
+        data-start="0.33"
+        data-duration="3.9"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 15;"
+      ></div>
+
+      <div
+        id="shot_02_hud"
+        data-composition-id="shot_02_hud"
+        data-composition-src="compositions/shot_02_hud.html"
+        data-start="4.38"
+        data-duration="3.52"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 16;"
+      ></div>
+
+      <!-- Track 2: Shorts Safe-Zone Karaoke Captions (Derived from v1 captions.json) -->
+      <div
+        id="captions_track"
+        data-composition-id="captions_track"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="10"
+        data-track-index="2"
+        data-track-kind="captions"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 30;"
+      ></div>
+
+      <!-- Audio Stems (Narration + Ocean/BGM Bed + Non-Overlapping Shot SFX) -->
+      <audio
+        id="audio-voice"
+        data-start="0"
+        data-duration="10"
+        data-track-index="3"
+        data-volume="0.88"
+        src="assets/audio/voice_10s.wav"
+      ></audio>
+
+      <audio
+        id="audio-bed"
+        data-start="0"
+        data-duration="10"
+        data-track-index="4"
+        data-volume="0.18"
+        data-fade-in="0.1"
+        data-fade-out="0.2"
+        src="assets/audio/bed_bgm_10s.wav"
+      ></audio>
+
+      <audio
+        id="sfx-riser"
+        data-start="0"
+        data-duration="0.38"
+        data-track-index="5"
+        data-volume="0.45"
+        data-fade-out="0.06"
+        src="assets/audio/sfx_riser.wav"
+      ></audio>
+
+      <audio
+        id="sfx-foghorn"
+        data-start="0.42"
+        data-duration="2.8"
+        data-track-index="5"
+        data-volume="0.36"
+        data-fade-in="0.1"
+        data-fade-out="0.25"
+        src="assets/audio/sfx_foghorn.wav"
+      ></audio>
+
+      <audio
+        id="sfx-propeller"
+        data-start="4.333"
+        data-duration="2.5"
+        data-track-index="5"
+        data-volume="0.34"
+        data-fade-in="0.1"
+        data-fade-out="0.2"
+        src="assets/audio/sfx_propeller.wav"
+      ></audio>
+
+      <audio
+        id="sfx-sonar"
+        data-start="6.95"
+        data-duration="0.95"
+        data-track-index="5"
+        data-volume="0.38"
+        data-fade-in="0.06"
+        data-fade-out="0.12"
+        src="assets/audio/sfx_sonar.wav"
+      ></audio>
+
+      <audio
+        id="sfx-creak"
+        data-start="7.97"
+        data-duration="1.9"
+        data-track-index="5"
+        data-volume="0.34"
+        data-fade-in="0.1"
+        data-fade-out="0.2"
+        src="assets/audio/sfx_creak.wav"
+      ></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
