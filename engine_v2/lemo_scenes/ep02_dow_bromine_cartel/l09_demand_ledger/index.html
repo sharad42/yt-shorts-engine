@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>L09 — Vintage Accounting Ledger & U.S. Demand Overdrive</title>
+  <link rel="stylesheet" href="/core/fonts/fonts.css" />
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #3b2010; }
+    canvas { display: block; width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <script type="module">
+    import { clamp, lerp, seg, eo, eio, mulberry } from '/core/lib.js';
+
+    const W = innerWidth || 1080;
+    const H = innerHeight || 1920;
+    window.DUR = 3.8667;
+
+    const canvas = document.getElementById('c');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    const rand = mulberry(190509);
+    const woodStreaks = Array.from({ length: 85 }, () => ({
+      y: rand() * H,
+      h: 4 + rand() * 14,
+      a: 0.08 + rand() * 0.14,
+    }));
+
+    window.render = function render(t) {
+      const p = clamp(t / window.DUR, 0, 1);
+
+      // Full-frame rich oak desk wood texture
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#5B3418');
+      bg.addColorStop(0.5, '#432410');
+      bg.addColorStop(1, '#2B1508');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      woodStreaks.forEach((s) => {
+        ctx.fillStyle = `rgba(18, 8, 2, ${s.a})`;
+        ctx.fillRect(0, s.y, W, s.h);
+      });
+
+      // Open Vintage Ledger Page positioned strictly above the bottom caption zone
+      const lx = 74, ly = 505, lw = W - 148, lh = 575;
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.58)';
+      ctx.shadowBlur = 32;
+      ctx.shadowOffsetY = 18;
+      ctx.fillStyle = '#3F1D0E';
+      ctx.fillRect(lx - 18, ly - 16, lw + 36, lh + 32);
+      ctx.restore();
+
+      // Cream ledger paper
+      ctx.fillStyle = '#F5E7CC';
+      ctx.fillRect(lx, ly, lw, lh);
+      ctx.strokeStyle = '#78350F';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(lx, ly, lw, lh);
+
+      // Brass corner clasps
+      ctx.fillStyle = '#D97706';
+      [[lx - 8, ly - 8], [lx + lw - 24, ly - 8], [lx - 8, ly + lh - 24], [lx + lw - 24, ly + lh - 24]].forEach(([bx, by]) => {
+        ctx.fillRect(bx, by, 32, 32);
+      });
+
+      // Ruled accounting ink lines
+      ctx.strokeStyle = 'rgba(30, 64, 175, 0.25)';
+      ctx.lineWidth = 2;
+      for (let y = ly + 110; y < ly + lh - 40; y += 64) {
+        ctx.beginPath(); ctx.moveTo(lx + 24, y); ctx.lineTo(lx + lw - 24, y); ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(185, 28, 28, 0.45)';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(lx + 560, ly + 24); ctx.lineTo(lx + 560, ly + lh - 24); ctx.stroke();
+
+      // Ledger Header
+      ctx.fillStyle = '#291509';
+      ctx.font = 'italic 36px "IM Fell English", serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('BERLIN EXPORT LEDGER — U.S. ORDERS', lx + 38, ly + 72);
+
+      // Cascading ledger rows
+      const rows = [
+        { label: 'JAN ORDERS', qty: '12,000 LBS', price: '15.0¢', slashAt: 0.25 },
+        { label: 'FEB SURGE', qty: '28,500 LBS', price: '12.0¢', slashAt: 0.48 },
+        { label: 'MAR FLOOD', qty: '64,000 LBS', price: '10.5¢', slashAt: 0.70 },
+      ];
+      rows.forEach((r, idx) => {
+        const ry = ly + 135 + idx * 82;
+        ctx.fillStyle = '#1E293B';
+        ctx.font = '700 30px "Fredoka", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(r.label, lx + 42, ry);
+        ctx.fillStyle = '#0F766E';
+        ctx.fillText(r.qty, lx + 290, ry);
+        ctx.fillStyle = '#991B1B';
+        ctx.font = '700 42px "Lilita One", sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(r.price, lx + lw - 46, ry + 4);
+
+        // Animated red fountain-pen ink slash & downward price cut arrow
+        const slashP = eo(seg(p, r.slashAt, r.slashAt + 0.16));
+        if (slashP > 0) {
+          ctx.strokeStyle = '#DC2626';
+          ctx.lineWidth = 8;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(lx + 610, ry - 18);
+          ctx.lineTo(lerp(lx + 610, lx + lw - 38, slashP), lerp(ry - 18, ry + 14, slashP));
+          ctx.stroke();
+        }
+      });
+
+      // Production Cost Floor Line
+      const costY = ly + 390;
+      ctx.save();
+      ctx.setLineDash([14, 10]);
+      ctx.strokeStyle = '#B91C1C';
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(lx + 36, costY); ctx.lineTo(lx + 585, costY); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#991B1B';
+      ctx.font = '700 26px "Fredoka", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('BREAK-EVEN COST LINE (~14¢ / LB)', lx + 42, costY - 14);
+      ctx.fillStyle = '#DC2626';
+      ctx.font = '700 30px "Lilita One", sans-serif';
+      ctx.fillText('SELLING AT A LOSS: 10.5¢ / LB', lx + 42, costY + 46);
+
+      // Brass U.S. DEMAND Overdrive Pressure Gauge mounted on lower-right of ledger
+      const gx = 835, gy = 950, gr = 100;
+      ctx.save();
+      ctx.translate(gx, gy);
+      ctx.fillStyle = '#92400E';
+      ctx.strokeStyle = '#FACC15';
+      ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.arc(0, 0, gr + 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#FEF3C7';
+      ctx.beginPath(); ctx.arc(0, 0, gr - 6, 0, Math.PI * 2); ctx.fill();
+
+      // Red overdrive arc
+      ctx.strokeStyle = '#DC2626';
+      ctx.lineWidth = 18;
+      ctx.beginPath(); ctx.arc(0, 0, gr - 26, -0.35, 0.72); ctx.stroke();
+
+      ctx.fillStyle = '#1E293B';
+      ctx.font = '700 22px "Fredoka", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('U.S. DEMAND', 0, 46);
+
+      // Vibrating overdrive needle
+      const baseAng = lerp(-2.35, 0.58, eo(p));
+      const jitter = Math.sin(t * 58) * (0.04 + p * 0.14);
+      ctx.rotate(baseAng + jitter);
+      ctx.fillStyle = '#DC2626';
+      ctx.beginPath();
+      ctx.moveTo(-10, 14);
+      ctx.lineTo(0, -(gr - 24));
+      ctx.lineTo(10, 14);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#1E293B';
+      ctx.beginPath(); ctx.arc(0, 0, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Warm spotlight vignette
+      const vig = ctx.createRadialGradient(W * 0.5, H * 0.5, 320, W * 0.5, H * 0.5, 1140);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(15, 7, 2, 0.62)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, W, H);
+    };
+
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      window.render(0);
+      window.READY = true;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .hud-wrap {
+      position: absolute;
+      top: 272px;
+      left: 120px;
+      right: 200px;
+      display: flex;
+      justify-content: center;
+    }
+    .banner {
+      padding: 16px 32px;
+      border-radius: 14px;
+      background: rgba(8, 25, 52, 0.92);
+      border: 2px solid #facc15;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #facc15;
+    }
+  </style>
+  <div id="root" data-composition-id="ep02_l18_hud" data-width="1080" data-height="1920">
+    <div id="l18-wrap" class="hud-wrap clip" data-start="0" data-duration="3.0333" data-track-index="0">
+      <div id="l18-banner" class="banner">SELF-FUNDED DEFEAT</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#l18-banner", { opacity: 0, y: -14, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(1.7)" }, 0);
+    tl.to("#l18-banner", { opacity: 0, duration: 0.09, ease: "power2.in" }, 2.93);
+    window.__timelines["ep02_l18_hud"] = tl;
+  </script>
+</template>
+</html>

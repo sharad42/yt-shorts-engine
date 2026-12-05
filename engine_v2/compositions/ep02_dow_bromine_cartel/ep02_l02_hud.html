@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: 'Montserrat', sans-serif;
+      color: #f8fafc;
+    }
+    .top-scrim {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 620px;
+      background: linear-gradient(180deg, rgba(4, 11, 22, 0.86) 0%, rgba(4, 11, 22, 0.56) 58%, rgba(4, 11, 22, 0.0) 100%);
+    }
+    .hud-wrap {
+      position: absolute;
+      top: 275px;
+      left: 120px;
+      right: 200px;
+    }
+    .glass-pill {
+      padding: 18px 24px;
+      border-radius: 16px;
+      background: rgba(8, 16, 32, 0.90);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(239, 68, 68, 0.78);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pill-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fecaca;
+    }
+    .cash-val {
+      font-size: 32px;
+      font-weight: 900;
+      color: #f87171;
+    }
+    .meter-track {
+      width: 100%;
+      height: 22px;
+      border-radius: 11px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      overflow: hidden;
+    }
+    .meter-fill {
+      width: 100%;
+      height: 100%;
+      transform-origin: left center;
+      border-radius: 11px;
+      background: linear-gradient(90deg, #ef4444, #f59e0b);
+    }
+  </style>
+  <div id="root" data-composition-id="ep02_l02_hud" data-width="1080" data-height="1920">
+    <div class="top-scrim" data-layout-ignore></div>
+    <div id="l02-wrap" class="hud-wrap clip" data-start="0" data-duration="2.3333" data-track-index="0">
+      <div id="l02-card" class="glass-pill">
+        <div class="pill-head">
+          <span>DOW CASH RESERVE</span>
+          <span id="l02-pct" class="cash-val">92%</span>
+        </div>
+        <div class="meter-track">
+          <div id="l02-bar" class="meter-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    const pctEl = document.getElementById("l02-pct");
+    const st = { val: 92 };
+    tl.fromTo("#l02-card", { opacity: 0, y: -18, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "power3.out" }, 0);
+    tl.fromTo("#l02-bar", { scaleX: 0.92 }, { scaleX: 0.14, duration: 1.85, ease: "power2.inOut" }, 0.12);
+    tl.to(st, {
+      val: 14,
+      duration: 1.85,
+      ease: "power2.inOut",
+      onUpdate: () => { pctEl.textContent = Math.round(st.val) + "%"; }
+    }, 0.12);
+    tl.to("#l02-card", { opacity: 0, duration: 0.08, ease: "power2.in" }, 2.23);
+    window.__timelines["ep02_l02_hud"] = tl;
+  </script>
+</template>
+</html>

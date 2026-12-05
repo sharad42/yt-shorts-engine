@@ -1,0 +1,1302 @@
+{
+  "fps": 30,
+  "durationSeconds": 62.469,
+  "durationInFrames": 1875,
+  "words": [
+    {
+      "word": "Tim",
+      "start": 0.0,
+      "end": 0.222,
+      "startFrame": 0,
+      "endFrame": 7
+    },
+    {
+      "word": "sold",
+      "start": 0.262,
+      "end": 0.504,
+      "startFrame": 8,
+      "endFrame": 15
+    },
+    {
+      "word": "two",
+      "start": 0.584,
+      "end": 0.725,
+      "startFrame": 18,
+      "endFrame": 22
+    },
+    {
+      "word": "hundred",
+      "start": 0.766,
+      "end": 0.987,
+      "startFrame": 23,
+      "endFrame": 30
+    },
+    {
+      "word": "dollar",
+      "start": 1.027,
+      "end": 1.309,
+      "startFrame": 31,
+      "endFrame": 39
+    },
+    {
+      "word": "tires",
+      "start": 1.35,
+      "end": 1.732,
+      "startFrame": 40,
+      "endFrame": 52
+    },
+    {
+      "word": "for",
+      "start": 1.753,
+      "end": 1.873,
+      "startFrame": 53,
+      "endFrame": 56
+    },
+    {
+      "word": "nine",
+      "start": 1.934,
+      "end": 2.196,
+      "startFrame": 58,
+      "endFrame": 66
+    },
+    {
+      "word": "bucks.",
+      "start": 2.236,
+      "end": 2.518,
+      "startFrame": 67,
+      "endFrame": 76
+    },
+    {
+      "word": "He",
+      "start": 2.689,
+      "end": 2.769,
+      "startFrame": 81,
+      "endFrame": 83
+    },
+    {
+      "word": "stocked",
+      "start": 2.809,
+      "end": 3.07,
+      "startFrame": 84,
+      "endFrame": 92
+    },
+    {
+      "word": "just",
+      "start": 3.13,
+      "end": 3.331,
+      "startFrame": 94,
+      "endFrame": 100
+    },
+    {
+      "word": "five,",
+      "start": 3.411,
+      "end": 3.752,
+      "startFrame": 102,
+      "endFrame": 113
+    },
+    {
+      "word": "burning",
+      "start": 4.073,
+      "end": 4.374,
+      "startFrame": 122,
+      "endFrame": 131
+    },
+    {
+      "word": "nine",
+      "start": 4.435,
+      "end": 4.635,
+      "startFrame": 133,
+      "endFrame": 139
+    },
+    {
+      "word": "hundred",
+      "start": 4.655,
+      "end": 4.856,
+      "startFrame": 140,
+      "endFrame": 146
+    },
+    {
+      "word": "fifty-five",
+      "start": 4.916,
+      "end": 5.418,
+      "startFrame": 147,
+      "endFrame": 163
+    },
+    {
+      "word": "dollars.",
+      "start": 5.478,
+      "end": 5.819,
+      "startFrame": 164,
+      "endFrame": 175
+    },
+    {
+      "word": "Then",
+      "start": 5.989,
+      "end": 6.09,
+      "startFrame": 180,
+      "endFrame": 183
+    },
+    {
+      "word": "he",
+      "start": 6.11,
+      "end": 6.17,
+      "startFrame": 183,
+      "endFrame": 185
+    },
+    {
+      "word": "locked",
+      "start": 6.21,
+      "end": 6.452,
+      "startFrame": 186,
+      "endFrame": 194
+    },
+    {
+      "word": "up",
+      "start": 6.532,
+      "end": 6.613,
+      "startFrame": 196,
+      "endFrame": 198
+    },
+    {
+      "word": "and",
+      "start": 6.633,
+      "end": 6.734,
+      "startFrame": 199,
+      "endFrame": 202
+    },
+    {
+      "word": "taped",
+      "start": 6.774,
+      "end": 7.015,
+      "startFrame": 203,
+      "endFrame": 210
+    },
+    {
+      "word": "one",
+      "start": 7.136,
+      "end": 7.237,
+      "startFrame": 214,
+      "endFrame": 217
+    },
+    {
+      "word": "yellow",
+      "start": 7.297,
+      "end": 7.579,
+      "startFrame": 219,
+      "endFrame": 227
+    },
+    {
+      "word": "receipt",
+      "start": 7.639,
+      "end": 7.921,
+      "startFrame": 229,
+      "endFrame": 238
+    },
+    {
+      "word": "outside.",
+      "start": 8.002,
+      "end": 8.445,
+      "startFrame": 240,
+      "endFrame": 253
+    },
+    {
+      "word": "Across",
+      "start": 8.615,
+      "end": 8.896,
+      "startFrame": 258,
+      "endFrame": 267
+    },
+    {
+      "word": "the",
+      "start": 8.936,
+      "end": 9.017,
+      "startFrame": 268,
+      "endFrame": 271
+    },
+    {
+      "word": "road,",
+      "start": 9.077,
+      "end": 9.358,
+      "startFrame": 272,
+      "endFrame": 281
+    },
+    {
+      "word": "Mega-Tire",
+      "start": 9.579,
+      "end": 10.061,
+      "startFrame": 287,
+      "endFrame": 302
+    },
+    {
+      "word": "boss",
+      "start": 10.101,
+      "end": 10.362,
+      "startFrame": 303,
+      "endFrame": 311
+    },
+    {
+      "word": "Rex",
+      "start": 10.422,
+      "end": 10.643,
+      "startFrame": 313,
+      "endFrame": 319
+    },
+    {
+      "word": "spat",
+      "start": 10.663,
+      "end": 10.944,
+      "startFrame": 320,
+      "endFrame": 328
+    },
+    {
+      "word": "coffee",
+      "start": 11.004,
+      "end": 11.346,
+      "startFrame": 330,
+      "endFrame": 340
+    },
+    {
+      "word": "laughing.",
+      "start": 11.386,
+      "end": 11.727,
+      "startFrame": 342,
+      "endFrame": 352
+    },
+    {
+      "word": "\"Five-Tire",
+      "start": 11.897,
+      "end": 12.479,
+      "startFrame": 357,
+      "endFrame": 374
+    },
+    {
+      "word": "Timmy",
+      "start": 12.539,
+      "end": 12.84,
+      "startFrame": 376,
+      "endFrame": 385
+    },
+    {
+      "word": "just",
+      "start": 12.88,
+      "end": 13.06,
+      "startFrame": 386,
+      "endFrame": 392
+    },
+    {
+      "word": "went",
+      "start": 13.1,
+      "end": 13.281,
+      "startFrame": 393,
+      "endFrame": 398
+    },
+    {
+      "word": "broke!\"",
+      "start": 13.361,
+      "end": 13.682,
+      "startFrame": 401,
+      "endFrame": 410
+    },
+    {
+      "word": "Rex",
+      "start": 13.883,
+      "end": 14.066,
+      "startFrame": 416,
+      "endFrame": 422
+    },
+    {
+      "word": "roared.",
+      "start": 14.126,
+      "end": 14.471,
+      "startFrame": 424,
+      "endFrame": 434
+    },
+    {
+      "word": "\"Send",
+      "start": 14.754,
+      "end": 14.996,
+      "startFrame": 443,
+      "endFrame": 450
+    },
+    {
+      "word": "his",
+      "start": 15.037,
+      "end": 15.138,
+      "startFrame": 451,
+      "endFrame": 454
+    },
+    {
+      "word": "leftovers",
+      "start": 15.198,
+      "end": 15.845,
+      "startFrame": 456,
+      "endFrame": 475
+    },
+    {
+      "word": "straight",
+      "start": 15.946,
+      "end": 16.309,
+      "startFrame": 478,
+      "endFrame": 489
+    },
+    {
+      "word": "to",
+      "start": 16.37,
+      "end": 16.451,
+      "startFrame": 491,
+      "endFrame": 494
+    },
+    {
+      "word": "me!\"",
+      "start": 16.512,
+      "end": 16.694,
+      "startFrame": 495,
+      "endFrame": 501
+    },
+    {
+      "word": "By",
+      "start": 16.885,
+      "end": 17.006,
+      "startFrame": 507,
+      "endFrame": 510
+    },
+    {
+      "word": "eight",
+      "start": 17.046,
+      "end": 17.207,
+      "startFrame": 511,
+      "endFrame": 516
+    },
+    {
+      "word": "ten,",
+      "start": 17.227,
+      "end": 17.508,
+      "startFrame": 517,
+      "endFrame": 525
+    },
+    {
+      "word": "a",
+      "start": 17.709,
+      "end": 17.759,
+      "startFrame": 531,
+      "endFrame": 533
+    },
+    {
+      "word": "mob",
+      "start": 17.81,
+      "end": 18.031,
+      "startFrame": 534,
+      "endFrame": 541
+    },
+    {
+      "word": "jammed",
+      "start": 18.091,
+      "end": 18.392,
+      "startFrame": 543,
+      "endFrame": 552
+    },
+    {
+      "word": "Tim's",
+      "start": 18.473,
+      "end": 18.794,
+      "startFrame": 554,
+      "endFrame": 564
+    },
+    {
+      "word": "locked",
+      "start": 18.855,
+      "end": 19.116,
+      "startFrame": 566,
+      "endFrame": 573
+    },
+    {
+      "word": "gate.",
+      "start": 19.176,
+      "end": 19.418,
+      "startFrame": 575,
+      "endFrame": 583
+    },
+    {
+      "word": "Angry",
+      "start": 19.588,
+      "end": 19.849,
+      "startFrame": 588,
+      "endFrame": 595
+    },
+    {
+      "word": "drivers",
+      "start": 19.889,
+      "end": 20.289,
+      "startFrame": 597,
+      "endFrame": 609
+    },
+    {
+      "word": "flooded",
+      "start": 20.37,
+      "end": 20.67,
+      "startFrame": 611,
+      "endFrame": 620
+    },
+    {
+      "word": "straight",
+      "start": 20.73,
+      "end": 21.031,
+      "startFrame": 622,
+      "endFrame": 631
+    },
+    {
+      "word": "into",
+      "start": 21.071,
+      "end": 21.251,
+      "startFrame": 632,
+      "endFrame": 638
+    },
+    {
+      "word": "Rex's",
+      "start": 21.331,
+      "end": 21.712,
+      "startFrame": 640,
+      "endFrame": 651
+    },
+    {
+      "word": "giant",
+      "start": 21.792,
+      "end": 22.093,
+      "startFrame": 654,
+      "endFrame": 663
+    },
+    {
+      "word": "warehouse.",
+      "start": 22.113,
+      "end": 22.554,
+      "startFrame": 663,
+      "endFrame": 677
+    },
+    {
+      "word": "Rex",
+      "start": 22.744,
+      "end": 22.945,
+      "startFrame": 682,
+      "endFrame": 688
+    },
+    {
+      "word": "grinned",
+      "start": 22.985,
+      "end": 23.267,
+      "startFrame": 690,
+      "endFrame": 698
+    },
+    {
+      "word": "behind",
+      "start": 23.307,
+      "end": 23.568,
+      "startFrame": 699,
+      "endFrame": 707
+    },
+    {
+      "word": "his",
+      "start": 23.608,
+      "end": 23.709,
+      "startFrame": 708,
+      "endFrame": 711
+    },
+    {
+      "word": "register",
+      "start": 23.789,
+      "end": 24.191,
+      "startFrame": 714,
+      "endFrame": 726
+    },
+    {
+      "word": "while",
+      "start": 24.372,
+      "end": 24.573,
+      "startFrame": 731,
+      "endFrame": 737
+    },
+    {
+      "word": "Tim",
+      "start": 24.613,
+      "end": 24.894,
+      "startFrame": 738,
+      "endFrame": 747
+    },
+    {
+      "word": "sipped",
+      "start": 24.955,
+      "end": 25.196,
+      "startFrame": 749,
+      "endFrame": 756
+    },
+    {
+      "word": "coffee.",
+      "start": 25.256,
+      "end": 25.598,
+      "startFrame": 758,
+      "endFrame": 768
+    },
+    {
+      "word": "Hour",
+      "start": 25.768,
+      "end": 25.949,
+      "startFrame": 773,
+      "endFrame": 778
+    },
+    {
+      "word": "one,",
+      "start": 26.089,
+      "end": 26.229,
+      "startFrame": 783,
+      "endFrame": 787
+    },
+    {
+      "word": "forty",
+      "start": 26.41,
+      "end": 26.67,
+      "startFrame": 792,
+      "endFrame": 800
+    },
+    {
+      "word": "drivers",
+      "start": 26.711,
+      "end": 27.112,
+      "startFrame": 801,
+      "endFrame": 813
+    },
+    {
+      "word": "flashed",
+      "start": 27.192,
+      "end": 27.553,
+      "startFrame": 816,
+      "endFrame": 827
+    },
+    {
+      "word": "photos",
+      "start": 27.613,
+      "end": 28.014,
+      "startFrame": 828,
+      "endFrame": 840
+    },
+    {
+      "word": "of",
+      "start": 28.054,
+      "end": 28.114,
+      "startFrame": 842,
+      "endFrame": 843
+    },
+    {
+      "word": "Tim's",
+      "start": 28.174,
+      "end": 28.515,
+      "startFrame": 845,
+      "endFrame": 855
+    },
+    {
+      "word": "receipt",
+      "start": 28.576,
+      "end": 28.916,
+      "startFrame": 857,
+      "endFrame": 867
+    },
+    {
+      "word": "at",
+      "start": 28.936,
+      "end": 28.997,
+      "startFrame": 868,
+      "endFrame": 870
+    },
+    {
+      "word": "Rex's",
+      "start": 29.057,
+      "end": 29.378,
+      "startFrame": 872,
+      "endFrame": 881
+    },
+    {
+      "word": "counter.",
+      "start": 29.438,
+      "end": 29.779,
+      "startFrame": 883,
+      "endFrame": 893
+    },
+    {
+      "word": "Hour",
+      "start": 29.909,
+      "end": 30.128,
+      "startFrame": 897,
+      "endFrame": 904
+    },
+    {
+      "word": "two,",
+      "start": 30.169,
+      "end": 30.39,
+      "startFrame": 905,
+      "endFrame": 912
+    },
+    {
+      "word": "honking",
+      "start": 30.59,
+      "end": 30.951,
+      "startFrame": 918,
+      "endFrame": 929
+    },
+    {
+      "word": "cars",
+      "start": 30.991,
+      "end": 31.291,
+      "startFrame": 930,
+      "endFrame": 939
+    },
+    {
+      "word": "jammed",
+      "start": 31.351,
+      "end": 31.631,
+      "startFrame": 941,
+      "endFrame": 949
+    },
+    {
+      "word": "three",
+      "start": 31.692,
+      "end": 31.912,
+      "startFrame": 951,
+      "endFrame": 957
+    },
+    {
+      "word": "blocks",
+      "start": 31.951,
+      "end": 32.252,
+      "startFrame": 959,
+      "endFrame": 968
+    },
+    {
+      "word": "for",
+      "start": 32.293,
+      "end": 32.413,
+      "startFrame": 969,
+      "endFrame": 972
+    },
+    {
+      "word": "nine",
+      "start": 32.473,
+      "end": 32.712,
+      "startFrame": 974,
+      "endFrame": 981
+    },
+    {
+      "word": "dollar",
+      "start": 32.773,
+      "end": 33.074,
+      "startFrame": 983,
+      "endFrame": 992
+    },
+    {
+      "word": "tires.",
+      "start": 33.114,
+      "end": 33.474,
+      "startFrame": 993,
+      "endFrame": 1004
+    },
+    {
+      "word": "Hour",
+      "start": 33.644,
+      "end": 33.846,
+      "startFrame": 1009,
+      "endFrame": 1015
+    },
+    {
+      "word": "three,",
+      "start": 33.926,
+      "end": 34.168,
+      "startFrame": 1018,
+      "endFrame": 1025
+    },
+    {
+      "word": "Rex",
+      "start": 34.39,
+      "end": 34.612,
+      "startFrame": 1032,
+      "endFrame": 1038
+    },
+    {
+      "word": "took",
+      "start": 34.632,
+      "end": 34.793,
+      "startFrame": 1039,
+      "endFrame": 1044
+    },
+    {
+      "word": "a",
+      "start": 34.813,
+      "end": 34.863,
+      "startFrame": 1044,
+      "endFrame": 1046
+    },
+    {
+      "word": "crowbar",
+      "start": 34.894,
+      "end": 35.277,
+      "startFrame": 1047,
+      "endFrame": 1058
+    },
+    {
+      "word": "to",
+      "start": 35.317,
+      "end": 35.398,
+      "startFrame": 1060,
+      "endFrame": 1062
+    },
+    {
+      "word": "his",
+      "start": 35.418,
+      "end": 35.519,
+      "startFrame": 1063,
+      "endFrame": 1066
+    },
+    {
+      "word": "price",
+      "start": 35.579,
+      "end": 35.861,
+      "startFrame": 1067,
+      "endFrame": 1076
+    },
+    {
+      "word": "match",
+      "start": 35.922,
+      "end": 36.143,
+      "startFrame": 1078,
+      "endFrame": 1084
+    },
+    {
+      "word": "billboard.",
+      "start": 36.163,
+      "end": 36.647,
+      "startFrame": 1085,
+      "endFrame": 1099
+    },
+    {
+      "word": "\"Stop",
+      "start": 36.828,
+      "end": 37.134,
+      "startFrame": 1105,
+      "endFrame": 1114
+    },
+    {
+      "word": "selling",
+      "start": 37.154,
+      "end": 37.48,
+      "startFrame": 1115,
+      "endFrame": 1124
+    },
+    {
+      "word": "tires!\"",
+      "start": 37.521,
+      "end": 37.928,
+      "startFrame": 1126,
+      "endFrame": 1138
+    },
+    {
+      "word": "Rex",
+      "start": 38.109,
+      "end": 38.271,
+      "startFrame": 1143,
+      "endFrame": 1148
+    },
+    {
+      "word": "shrieked",
+      "start": 38.311,
+      "end": 38.593,
+      "startFrame": 1149,
+      "endFrame": 1158
+    },
+    {
+      "word": "as",
+      "start": 38.633,
+      "end": 38.714,
+      "startFrame": 1159,
+      "endFrame": 1161
+    },
+    {
+      "word": "fifty",
+      "start": 38.774,
+      "end": 39.036,
+      "startFrame": 1163,
+      "endFrame": 1171
+    },
+    {
+      "word": "phones",
+      "start": 39.096,
+      "end": 39.439,
+      "startFrame": 1173,
+      "endFrame": 1183
+    },
+    {
+      "word": "zoomed",
+      "start": 39.499,
+      "end": 39.821,
+      "startFrame": 1185,
+      "endFrame": 1195
+    },
+    {
+      "word": "in.",
+      "start": 39.902,
+      "end": 39.962,
+      "startFrame": 1197,
+      "endFrame": 1199
+    },
+    {
+      "word": "By",
+      "start": 41.173,
+      "end": 41.314,
+      "startFrame": 1235,
+      "endFrame": 1239
+    },
+    {
+      "word": "sunset,",
+      "start": 41.374,
+      "end": 41.837,
+      "startFrame": 1241,
+      "endFrame": 1255
+    },
+    {
+      "word": "his",
+      "start": 42.099,
+      "end": 42.24,
+      "startFrame": 1263,
+      "endFrame": 1267
+    },
+    {
+      "word": "register",
+      "start": 42.3,
+      "end": 42.743,
+      "startFrame": 1269,
+      "endFrame": 1282
+    },
+    {
+      "word": "bled",
+      "start": 42.783,
+      "end": 43.025,
+      "startFrame": 1283,
+      "endFrame": 1291
+    },
+    {
+      "word": "nearly",
+      "start": 43.065,
+      "end": 43.347,
+      "startFrame": 1292,
+      "endFrame": 1300
+    },
+    {
+      "word": "three",
+      "start": 43.427,
+      "end": 43.628,
+      "startFrame": 1303,
+      "endFrame": 1309
+    },
+    {
+      "word": "hundred",
+      "start": 43.689,
+      "end": 43.95,
+      "startFrame": 1311,
+      "endFrame": 1318
+    },
+    {
+      "word": "thousand",
+      "start": 44.011,
+      "end": 44.393,
+      "startFrame": 1320,
+      "endFrame": 1332
+    },
+    {
+      "word": "dollars.",
+      "start": 44.433,
+      "end": 44.796,
+      "startFrame": 1333,
+      "endFrame": 1344
+    },
+    {
+      "word": "Rex's",
+      "start": 45.006,
+      "end": 45.308,
+      "startFrame": 1350,
+      "endFrame": 1359
+    },
+    {
+      "word": "flagship",
+      "start": 45.368,
+      "end": 45.79,
+      "startFrame": 1361,
+      "endFrame": 1374
+    },
+    {
+      "word": "warehouse",
+      "start": 45.81,
+      "end": 46.172,
+      "startFrame": 1374,
+      "endFrame": 1385
+    },
+    {
+      "word": "slammed",
+      "start": 46.232,
+      "end": 46.573,
+      "startFrame": 1387,
+      "endFrame": 1397
+    },
+    {
+      "word": "its",
+      "start": 46.614,
+      "end": 46.714,
+      "startFrame": 1398,
+      "endFrame": 1401
+    },
+    {
+      "word": "steel",
+      "start": 46.734,
+      "end": 47.056,
+      "startFrame": 1402,
+      "endFrame": 1412
+    },
+    {
+      "word": "shutters",
+      "start": 47.096,
+      "end": 47.457,
+      "startFrame": 1413,
+      "endFrame": 1424
+    },
+    {
+      "word": "dead.",
+      "start": 47.498,
+      "end": 47.759,
+      "startFrame": 1425,
+      "endFrame": 1433
+    },
+    {
+      "word": "\"Tough",
+      "start": 47.96,
+      "end": 48.183,
+      "startFrame": 1439,
+      "endFrame": 1445
+    },
+    {
+      "word": "day,",
+      "start": 48.223,
+      "end": 48.466,
+      "startFrame": 1447,
+      "endFrame": 1454
+    },
+    {
+      "word": "Rex?\"",
+      "start": 48.567,
+      "end": 48.831,
+      "startFrame": 1457,
+      "endFrame": 1465
+    },
+    {
+      "word": "Tim",
+      "start": 49.093,
+      "end": 49.314,
+      "startFrame": 1473,
+      "endFrame": 1479
+    },
+    {
+      "word": "smirked",
+      "start": 49.354,
+      "end": 49.696,
+      "startFrame": 1481,
+      "endFrame": 1491
+    },
+    {
+      "word": "from",
+      "start": 49.736,
+      "end": 49.837,
+      "startFrame": 1492,
+      "endFrame": 1495
+    },
+    {
+      "word": "across",
+      "start": 49.897,
+      "end": 50.199,
+      "startFrame": 1497,
+      "endFrame": 1506
+    },
+    {
+      "word": "the",
+      "start": 50.239,
+      "end": 50.319,
+      "startFrame": 1507,
+      "endFrame": 1510
+    },
+    {
+      "word": "street.",
+      "start": 50.36,
+      "end": 50.641,
+      "startFrame": 1511,
+      "endFrame": 1519
+    },
+    {
+      "word": "Never",
+      "start": 50.832,
+      "end": 51.034,
+      "startFrame": 1525,
+      "endFrame": 1531
+    },
+    {
+      "word": "wrestle",
+      "start": 51.095,
+      "end": 51.417,
+      "startFrame": 1533,
+      "endFrame": 1543
+    },
+    {
+      "word": "a",
+      "start": 51.457,
+      "end": 51.507,
+      "startFrame": 1544,
+      "endFrame": 1545
+    },
+    {
+      "word": "giant,",
+      "start": 51.538,
+      "end": 51.901,
+      "startFrame": 1546,
+      "endFrame": 1557
+    },
+    {
+      "word": "just",
+      "start": 52.183,
+      "end": 52.324,
+      "startFrame": 1565,
+      "endFrame": 1570
+    },
+    {
+      "word": "drop",
+      "start": 52.365,
+      "end": 52.566,
+      "startFrame": 1571,
+      "endFrame": 1577
+    },
+    {
+      "word": "a",
+      "start": 52.607,
+      "end": 52.657,
+      "startFrame": 1578,
+      "endFrame": 1580
+    },
+    {
+      "word": "marble",
+      "start": 52.667,
+      "end": 52.969,
+      "startFrame": 1580,
+      "endFrame": 1589
+    },
+    {
+      "word": "under",
+      "start": 53.03,
+      "end": 53.171,
+      "startFrame": 1591,
+      "endFrame": 1595
+    },
+    {
+      "word": "his",
+      "start": 53.211,
+      "end": 53.312,
+      "startFrame": 1596,
+      "endFrame": 1599
+    },
+    {
+      "word": "boots.",
+      "start": 53.373,
+      "end": 53.655,
+      "startFrame": 1601,
+      "endFrame": 1610
+    },
+    {
+      "word": "In",
+      "start": 53.845,
+      "end": 53.945,
+      "startFrame": 1615,
+      "endFrame": 1618
+    },
+    {
+      "word": "business,",
+      "start": 53.986,
+      "end": 54.387,
+      "startFrame": 1620,
+      "endFrame": 1632
+    },
+    {
+      "word": "that",
+      "start": 54.488,
+      "end": 54.648,
+      "startFrame": 1635,
+      "endFrame": 1639
+    },
+    {
+      "word": "is",
+      "start": 54.709,
+      "end": 54.769,
+      "startFrame": 1641,
+      "endFrame": 1643
+    },
+    {
+      "word": "Judo",
+      "start": 54.849,
+      "end": 55.17,
+      "startFrame": 1645,
+      "endFrame": 1655
+    },
+    {
+      "word": "Economics.",
+      "start": 55.231,
+      "end": 55.753,
+      "startFrame": 1657,
+      "endFrame": 1673
+    },
+    {
+      "word": "Tim",
+      "start": 55.903,
+      "end": 56.104,
+      "startFrame": 1677,
+      "endFrame": 1683
+    },
+    {
+      "word": "capped",
+      "start": 56.144,
+      "end": 56.405,
+      "startFrame": 1684,
+      "endFrame": 1692
+    },
+    {
+      "word": "his",
+      "start": 56.425,
+      "end": 56.545,
+      "startFrame": 1693,
+      "endFrame": 1696
+    },
+    {
+      "word": "hit",
+      "start": 56.566,
+      "end": 56.706,
+      "startFrame": 1697,
+      "endFrame": 1701
+    },
+    {
+      "word": "at",
+      "start": 56.726,
+      "end": 56.786,
+      "startFrame": 1702,
+      "endFrame": 1704
+    },
+    {
+      "word": "five",
+      "start": 56.827,
+      "end": 57.067,
+      "startFrame": 1705,
+      "endFrame": 1712
+    },
+    {
+      "word": "tires,",
+      "start": 57.128,
+      "end": 57.529,
+      "startFrame": 1714,
+      "endFrame": 1726
+    },
+    {
+      "word": "while",
+      "start": 57.87,
+      "end": 58.051,
+      "startFrame": 1736,
+      "endFrame": 1742
+    },
+    {
+      "word": "Rex",
+      "start": 58.131,
+      "end": 58.352,
+      "startFrame": 1744,
+      "endFrame": 1751
+    },
+    {
+      "word": "bled",
+      "start": 58.413,
+      "end": 58.674,
+      "startFrame": 1752,
+      "endFrame": 1760
+    },
+    {
+      "word": "on",
+      "start": 58.734,
+      "end": 58.814,
+      "startFrame": 1762,
+      "endFrame": 1764
+    },
+    {
+      "word": "fifteen",
+      "start": 58.854,
+      "end": 59.256,
+      "startFrame": 1766,
+      "endFrame": 1778
+    },
+    {
+      "word": "hundred.",
+      "start": 59.316,
+      "end": 59.637,
+      "startFrame": 1779,
+      "endFrame": 1789
+    },
+    {
+      "word": "Turns",
+      "start": 59.767,
+      "end": 60.009,
+      "startFrame": 1793,
+      "endFrame": 1800
+    },
+    {
+      "word": "out,",
+      "start": 60.11,
+      "end": 60.231,
+      "startFrame": 1803,
+      "endFrame": 1807
+    },
+    {
+      "word": "Five-Tire",
+      "start": 60.372,
+      "end": 60.896,
+      "startFrame": 1811,
+      "endFrame": 1827
+    },
+    {
+      "word": "Timmy",
+      "start": 60.936,
+      "end": 61.198,
+      "startFrame": 1828,
+      "endFrame": 1836
+    },
+    {
+      "word": "only",
+      "start": 61.299,
+      "end": 61.481,
+      "startFrame": 1839,
+      "endFrame": 1844
+    },
+    {
+      "word": "ever",
+      "start": 61.581,
+      "end": 61.743,
+      "startFrame": 1847,
+      "endFrame": 1852
+    },
+    {
+      "word": "needed",
+      "start": 61.783,
+      "end": 62.025,
+      "startFrame": 1853,
+      "endFrame": 1861
+    },
+    {
+      "word": "five.",
+      "start": 62.106,
+      "end": 62.428,
+      "startFrame": 1863,
+      "endFrame": 1873
+    }
+  ]
+}

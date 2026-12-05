@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; color: #f8fafc; overflow: hidden; }
+    .top-scrim { position: absolute; top: 0; left: 0; right: 0; height: 540px; background: linear-gradient(180deg, rgba(4, 11, 22, 0.72) 0%, rgba(4, 11, 22, 0.34) 60%, rgba(4, 11, 22, 0.0) 100%); }
+    .hud { position: absolute; top: 282px; left: 120px; right: 200px; }
+    .pill { display: inline-block; padding: 18px 24px; border-radius: 14px; background: rgba(15, 23, 42, 0.90); border: 3px solid #FACC15; font-size: 28px; font-weight: 900; color: #FACC15; letter-spacing: 0.04em; box-shadow: 0 12px 28px rgba(0,0,0,0.6); }
+  </style>
+  <div id="root" data-composition-id="hud_s04_big_rex" data-width="1080" data-height="1920">
+    <div class="top-scrim" data-layout-ignore></div>
+    <div id="hud_s04_big_rex-clip" class="clip" data-start="0" data-duration="3.2000" data-track-index="0" style="position: absolute; inset: 0;">
+      <div class="hud"><div id="s04-pill" class="pill">BIG REX — MEGA-TIRE BOSS</div></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s04-pill", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.22, ease: "back.out(1.5)" }, 0.03);
+    tl.to("#s04-pill", { opacity: 0, duration: 0.09 }, 3.100);
+    window.__timelines["hud_s04_big_rex"] = tl;
+  </script>
+</template>
+</html>

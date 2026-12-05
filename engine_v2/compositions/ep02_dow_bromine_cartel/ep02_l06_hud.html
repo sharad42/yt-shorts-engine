@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: 'Montserrat', sans-serif;
+      color: #f8fafc;
+    }
+    .top-scrim {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 620px;
+      background: linear-gradient(180deg, rgba(4, 11, 22, 0.88) 0%, rgba(4, 11, 22, 0.56) 58%, rgba(4, 11, 22, 0.0) 100%);
+    }
+    .hud-wrap {
+      position: absolute;
+      top: 294px;
+      left: 120px;
+      right: 200px;
+    }
+    .glass-card {
+      padding: 18px 24px;
+      border-radius: 16px;
+      background: rgba(12, 18, 34, 0.90);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(239, 68, 68, 0.85);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .old-p {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-decoration: line-through;
+    }
+    .arrow {
+      font-size: 32px;
+      font-weight: 900;
+      color: #facc15;
+    }
+    .dump-p {
+      padding: 6px 16px;
+      border-radius: 8px;
+      background: rgba(220, 38, 38, 0.28);
+      border: 2px solid #ef4444;
+      font-size: 32px;
+      font-weight: 900;
+      color: #fecaca;
+    }
+    .bar-track {
+      width: 100%;
+      height: 20px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.95);
+      overflow: hidden;
+    }
+    .bar-fill {
+      width: 100%;
+      height: 100%;
+      transform-origin: left center;
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+    }
+  </style>
+  <div id="root" data-composition-id="ep02_l06_hud" data-width="1080" data-height="1920">
+    <div class="top-scrim" data-layout-ignore></div>
+    <div id="l06-wrap" class="hud-wrap clip" data-start="0" data-duration="1.9000" data-track-index="0">
+      <div id="l06-card" class="glass-card">
+        <div class="row">
+          <span class="old-p">49¢</span>
+          <span class="arrow">→</span>
+          <span id="l06-dump" class="dump-p">15¢ DUMP PRICE</span>
+        </div>
+        <div class="bar-track">
+          <div id="l06-bar" class="bar-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#l06-card", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 0);
+    tl.fromTo("#l06-bar", { scaleX: 1.0 }, { scaleX: 0.31, duration: 0.95, ease: "power3.out" }, 0.15);
+    tl.fromTo("#l06-dump", { scale: 0.94 }, { scale: 1.06, duration: 0.15, yoyo: true, repeat: 2, ease: "sine.inOut" }, 0.72);
+    tl.to("#l06-card", { opacity: 0, duration: 0.09, ease: "power2.in" }, 1.79);
+    window.__timelines["ep02_l06_hud"] = tl;
+  </script>
+</template>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; color: #f8fafc; overflow: hidden; }
+    .top-scrim { position: absolute; top: 0; left: 0; right: 0; height: 540px; background: linear-gradient(180deg, rgba(4, 11, 22, 0.72) 0%, rgba(4, 11, 22, 0.34) 60%, rgba(4, 11, 22, 0.0) 100%); }
+    .hud { position: absolute; top: 282px; left: 120px; right: 200px; }
+    .card { padding: 18px 24px; border-radius: 16px; background: rgba(9, 13, 22, 0.90); backdrop-filter: blur(10px); border: 3px solid #EF4444; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 12px 30px rgba(0,0,0,0.65); }
+    .hr { padding: 6px 14px; border-radius: 8px; background: #FACC15; color: #090D16; font-size: 28px; font-weight: 900; }
+    .cnt { font-family: 'JetBrains Mono', monospace; font-size: 32px; font-weight: 900; color: #FCA5A5; }
+  </style>
+  <div id="root" data-composition-id="hud_s10_hour1" data-width="1080" data-height="1920">
+    <div class="top-scrim" data-layout-ignore></div>
+    <div id="hud_s10_hour1-clip" class="clip" data-start="0" data-duration="4.0667" data-track-index="0" style="position: absolute; inset: 0;">
+      <div class="hud"><div id="s10-card" class="card"><span class="hr">HOUR 1</span><span id="s10-cnt" class="cnt">1 PHONE RECEIPTS</span></div></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    const el = document.getElementById("s10-cnt"); const st = { n: 1 };
+    tl.fromTo("#s10-card", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.20 }, 0.02);
+    tl.to(st, { n: 40, duration: 3.091, ease: "power2.out", onUpdate: () => { el.textContent = Math.round(st.n) + " PHONE RECEIPTS"; } }, 0.12);
+    tl.to("#s10-card", { opacity: 0, duration: 0.09 }, 3.967);
+    window.__timelines["hud_s10_hour1"] = tl;
+  </script>
+</template>
+</html>

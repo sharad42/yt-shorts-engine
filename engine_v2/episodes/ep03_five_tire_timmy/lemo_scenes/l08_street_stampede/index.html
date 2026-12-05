@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>L08 — Top-Down Street Stampede: Angry Drivers Flood Mega-Tire</title>
+  <link rel="stylesheet" href="/core/fonts/fonts.css" />
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #1e242b; }
+    canvas { display: block; width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <script type="module">
+    import { clamp, lerp, seg, eo, mulberry } from '/core/lib.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const W = innerWidth || 1080;
+    const H = innerHeight || 1920;
+    const durParam = parseFloat(params.get('dur') || '3.3');
+    window.DUR = Number.isFinite(durParam) && durParam > 0 ? durParam : 3.3;
+
+    const canvas = document.getElementById('c');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    const rand = mulberry(30801);
+    const speckles = Array.from({ length: 320 }, () => ({
+      x: rand() * W, y: rand() * H, r: 1 + rand() * 2.5, a: 0.05 + rand() * 0.1
+    }));
+
+    function cubicPt(p0, p1, p2, p3, u) {
+      const m = 1 - u;
+      return [
+        m*m*m*p0[0] + 3*m*m*u*p1[0] + 3*m*u*u*p2[0] + u*u*u*p3[0],
+        m*m*m*p0[1] + 3*m*m*u*p1[1] + 3*m*u*u*p2[1] + u*u*u*p3[1],
+      ];
+    }
+
+    function cubicTan(p0, p1, p2, p3, u) {
+      const m = 1 - u;
+      const dx = 3*m*m*(p1[0]-p0[0]) + 6*m*u*(p2[0]-p1[0]) + 3*u*u*(p3[0]-p2[0]);
+      const dy = 3*m*m*(p1[1]-p0[1]) + 6*m*u*(p2[1]-p1[1]) + 3*u*u*(p3[1]-p2[1]);
+      return Math.atan2(dy, dx);
+    }
+
+    window.render = function render(t) {
+      const p = clamp(t / window.DUR, 0, 1);
+
+      // Warm textured asphalt & city block base
+      const bg = ctx.createRadialGradient(W * 0.5, H * 0.45, 100, W * 0.5, H * 0.5, 1180);
+      bg.addColorStop(0, '#36322E');
+      bg.addColorStop(0.65, '#252321');
+      bg.addColorStop(1, '#141519');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Continuous kinetic pan/zoom following crowd from Tim's lot to Rex's hangar
+      const camScale = lerp(0.96, 1.22, p);
+      const camX = lerp(415, 575, eo(p));
+      const camY = lerp(705, 785, p);
+
+      ctx.save();
+      ctx.translate(W * 0.5, H * 0.42);
+      ctx.scale(camScale, camScale);
+      ctx.translate(-camX, -camY);
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(-300, -300, W + 600, H + 600);
+
+      // Stylized Urban City Blocks surrounding the street corridor (eliminates dark void!)
+      const cityBlocks = [
+        [60, 140, 320, 380],
+        [450, 140, 520, 360],
+        [75, 960, 300, 390],
+        [445, 995, 520, 360],
+      ];
+      cityBlocks.forEach(([bx, by, bw, bh], bi) => {
+        ctx.fillStyle = bi % 2 === 0 ? '#27303F' : '#2C3545';
+        ctx.strokeStyle = '#3F4C63';
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 18); ctx.fill(); ctx.stroke();
+        // Sidewalk inner courtyard + park tree clusters
+        ctx.fillStyle = '#1E2633';
+        ctx.beginPath(); ctx.roundRect(bx + 24, by + 24, bw - 48, bh - 48, 12); ctx.fill();
+        ctx.fillStyle = 'rgba(34, 197, 94, 0.25)';
+        ctx.beginPath(); ctx.arc(bx + bw * 0.72, by + bh * 0.35, 28, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(bx + bw * 0.28, by + bh * 0.72, 22, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Secondary horizontal & vertical avenues
+      ctx.strokeStyle = '#1F2937';
+      ctx.lineWidth = 86;
+      ctx.beginPath(); ctx.moveTo(-40, 480); ctx.lineTo(W + 40, 520); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-40, 955); ctx.lineTo(W + 40, 955); ctx.stroke();
+
+      speckles.forEach((s) => {
+        ctx.fillStyle = `rgba(255, 240, 210, ${s.a})`;
+        ctx.fillRect(s.x, s.y, s.r, s.r);
+      });
+
+      // Curved Vector Boulevard connecting Tim's tiny lot (left) -> Rex's massive hangar (right)
+      const p0 = [180, 720], p1 = [340, 560], p2 = [610, 930], p3 = [770, 740];
+      // Outer sidewalk curb
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 152;
+      ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.bezierCurveTo(p1[0], p1[1], p2[0], p2[1], p3[0], p3[1]); ctx.stroke();
+      // Warm Asphalt Roadbed
+      ctx.strokeStyle = '#1E293B';
+      ctx.lineWidth = 118;
+      ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.bezierCurveTo(p1[0], p1[1], p2[0], p2[1], p3[0], p3[1]); ctx.stroke();
+      // Dashed Yellow Divider Line
+      ctx.save();
+      ctx.setLineDash([22, 18]);
+      ctx.strokeStyle = '#FACC15';
+      ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.bezierCurveTo(p1[0], p1[1], p2[0], p2[1], p3[0], p3[1]); ctx.stroke();
+      ctx.restore();
+
+      // Secondary cross street + crosswalk stripes
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 94;
+      ctx.beginPath(); ctx.moveTo(420, 120); ctx.quadraticCurveTo(455, 740, 410, 1420); ctx.stroke();
+      ctx.strokeStyle = '#1E293B';
+      ctx.lineWidth = 76;
+      ctx.beginPath(); ctx.moveTo(420, 120); ctx.quadraticCurveTo(455, 740, 410, 1420); ctx.stroke();
+
+      // Left Lot: Tim's Tiny Locked Shop
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(90, 620, 175, 215);
+      ctx.fillStyle = '#9A3412';
+      ctx.strokeStyle = '#090D16';
+      ctx.lineWidth = 5;
+      ctx.fillRect(112, 650, 132, 118);
+      ctx.strokeRect(112, 650, 132, 118);
+      ctx.fillStyle = '#FEF08A';
+      ctx.font = '700 22px "Fredoka", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText("TIM'S LOT", 178, 795);
+      ctx.fillStyle = '#EF4444';
+      ctx.fillText('LOCKED', 178, 822);
+
+      // Right Lot: Rex's Massive Mega-Tire Hangar
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(640, 560, 290, 360);
+      ctx.fillStyle = '#0F172A';
+      ctx.strokeStyle = '#FACC15';
+      ctx.lineWidth = 6;
+      ctx.fillRect(670, 595, 232, 248);
+      ctx.strokeRect(670, 595, 232, 248);
+      // Roof skylight vents
+      ctx.fillStyle = '#1E293B';
+      for (let ry = 625; ry <= 775; ry += 55) {
+        ctx.fillRect(695, ry, 180, 32);
+      }
+      ctx.fillStyle = '#FACC15';
+      ctx.font = '700 28px "Lilita One", sans-serif';
+      ctx.fillText('MEGA-TIRE', 786, 878);
+      ctx.fillStyle = '#4ADE80';
+      ctx.font = '700 22px "Fredoka", sans-serif';
+      ctx.fillText('HANGAR', 786, 904);
+
+      // Surging Red Arrow Stream peeling off Tim's lot -> Rex's Hangar + Arrowheads
+      ctx.save();
+      ctx.setLineDash([28, 18]);
+      ctx.lineDashOffset = -t * 320;
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.92)';
+      ctx.lineWidth = 12;
+      ctx.beginPath(); ctx.moveTo(220, 710); ctx.bezierCurveTo(350, 565, 600, 925, 725, 745); ctx.stroke();
+      ctx.restore();
+      [0.24, 0.52, 0.80].forEach((au) => {
+        const pt = cubicPt(p0, p1, p2, p3, au);
+        const ang = cubicTan(p0, p1, p2, p3, au);
+        ctx.save();
+        ctx.translate(pt[0], pt[1]);
+        ctx.rotate(ang);
+        ctx.fillStyle = '#EF4444';
+        ctx.strokeStyle = '#FEF08A';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(18, 0); ctx.lineTo(-10, -13); ctx.lineTo(-4, 0); ctx.lineTo(-10, 13); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.restore();
+      });
+
+      // 48 Larger Glowing Animated Car Icons + pulsing red rush wave along curved boulevard!
+      const waveU = (p * 1.6) % 1.0;
+      const wpt = cubicPt(p0, p1, p2, p3, waveU);
+      const wg = ctx.createRadialGradient(wpt[0], wpt[1], 10, wpt[0], wpt[1], 240);
+      wg.addColorStop(0, 'rgba(239, 68, 68, 0.42)');
+      wg.addColorStop(1, 'rgba(239, 68, 68, 0)');
+      ctx.fillStyle = wg;
+      ctx.beginPath(); ctx.arc(wpt[0], wpt[1], 240, 0, Math.PI * 2); ctx.fill();
+
+      const carColors = ['#EF4444', '#F97316', '#FACC15', '#E2E8F0', '#38BDF8'];
+      for (let i = 0; i < 48; i++) {
+        const laneOff = (i % 2 === 0 ? -20 : 20);
+        const u = ((i / 48) + p * 1.15) % 1.0;
+        const pt = cubicPt(p0, p1, p2, p3, u);
+        const ang = cubicTan(p0, p1, p2, p3, u);
+        const nx = -Math.sin(ang) * laneOff;
+        const ny = Math.cos(ang) * laneOff;
+
+        ctx.save();
+        ctx.translate(pt[0] + nx, pt[1] + ny);
+        ctx.rotate(ang);
+        ctx.fillStyle = carColors[i % carColors.length];
+        ctx.strokeStyle = '#090D16';
+        ctx.lineWidth = 2.5;
+        ctx.fillRect(-13, -7, 26, 14);
+        ctx.strokeRect(-13, -7, 26, 14);
+        // Windscreen & Headlights
+        ctx.fillStyle = '#0F172A';
+        ctx.fillRect(2, -5, 6, 10);
+        ctx.fillStyle = '#FEF08A';
+        ctx.fillRect(11, -5, 3, 3);
+        ctx.fillRect(11, 2, 3, 3);
+        ctx.restore();
+      }
+
+      ctx.restore();
+
+      const vig = ctx.createRadialGradient(W * 0.5, H * 0.45, 340, W * 0.5, H * 0.5, 1140);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(6, 9, 20, 0.58)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, W, H);
+    };
+
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      window.render(0);
+      window.READY = true;
+    });
+  </script>
+</body>
+</html>

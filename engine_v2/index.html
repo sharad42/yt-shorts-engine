@@ -1,8 +1,5 @@
 <!doctype html>
-<html
-  lang="en"
-  data-composition-variables='[{"id":"headlineLocation","type":"string","label":"Opening Location Tag","default":"JAVA SEA // MARCH 1942"},{"id":"shipName","type":"string","label":"Ship Label","default":"1 SLOW MINESWEEPER • MAX 15 KTS"}]'
->
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
@@ -29,6 +26,11 @@
         width: 100%;
         height: 100%;
       }
+      .cam-rig {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
     </style>
   </head>
   <body>
@@ -36,180 +38,180 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="10"
+      data-duration="56.0333"
       data-width="1080"
       data-height="1920"
     >
-      <!-- Track 0: Mixed-Media Base Visuals (Real v1 3D -> Lemo CRT Radar -> Real v1 3D Crowd) -->
-      <video
-        id="shot-01-video"
-        class="clip"
-        data-start="0"
-        data-duration="4.333"
-        data-track-index="0"
-        src="assets/video/v1_shot01_warship.mp4"
-        muted
-        playsinline
-        style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1;"
-      ></video>
+      <!-- Track 0 Stage with Render-Time Directional Motion Blur Across All Whip/Zoom Bridges -->
+      <div id="video-stage" data-motion-blur="on" data-motion-blur-shutter="240" data-layout-allow-overflow style="position: absolute; inset: 0; overflow: hidden; z-index: 1;">
+        <div id="cam-01" class="cam-rig" data-layout-allow-overflow style="z-index: 1;">
+          <video id="shot-01-video" class="clip" data-start="0" data-duration="3.6000" data-playback-rate="0.98" data-track-index="0" src="assets/clips/ep02_dow_bromine_cartel/v1_shot01_shot-01-l01-hook-cut-more.mp4" muted playsinline style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;"></video>
+        </div>
+        <div id="cam-02" class="cam-rig" data-layout-allow-overflow style="z-index: 2;">
+          <video id="shot-02-video" class="clip" data-start="3.46666" data-duration="3.2333" data-playback-rate="0.95" data-track-index="0" src="assets/clips/ep02_dow_bromine_cartel/lemo_shot03_monopoly_map.mp4" muted playsinline style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;"></video>
+        </div>
+        <div id="cam-03" class="cam-rig" data-layout-allow-overflow style="z-index: 3;">
+          <video id="shot-03-video" class="clip" data-start="6.56666" data-duration="4.5333" data-playback-rate="0.97" data-track-index="0" src="assets/clips/ep02_dow_bromine_cartel/v1_shot03_shot-03-l03-inciting-lab.mp4" muted playsinline style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;"></video>
+        </div>
+        <div id="cam-04" class="cam-rig" data-layout-allow-overflow style="z-index: 4;">
+          <video id="shot-04-video" class="clip" data-start="10.96666" data-duration="2.3000" data-playback-rate="0.96" data-track-index="0" src="assets/clips/ep02_dow_bromine_cartel/v1_shot04_shot-04-l04-envoy-threat.mp4" muted playsinline style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;"></video>
+        </div>
+        <div id="cam-05a" class="cam-rig" data-layout-allow-overflow style="z-index: 5;">
+          <video id="shot-05a-video" class="clip" data-start="13.13333" data-duration="2.5667" data-playback-rate="0.96" data-track-index="0" src="assets/clips/ep02_dow_bromine_cartel/v1_shot05_shot-05a-l05a-bosses-laugh.mp4" muted playsinline style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;"></video>
+        </div>
+        <div id="cam-05b" class="cam-rig" data-layout-allow-overflow style="z-index: 6;">
+          <video id="shot-05b-video" class="clip" data-start="15.56666" data-duration="2.0333" data-playback-rate="0.96" data-track-index="0" src="assets/clips/ep02_dow_bromine_cartel/v1_shot06_shot-05b-l05b-port-flood.mp4" muted playsinline style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;"></video>
+        </div>
+        <div id="cam-06" class="cam-rig" data-layout-allow-overflow style="z-index: 7;">
+          <video id="shot-06-video" class="clip" data-start="17.46666" data-duration="2.0000" data-playback-rate="0.96" data-track-index="0" src="assets/clips/ep02_dow_bromine_cartel/v1_shot07_shot-06-l06-winter-mockery.mp4" muted playsinline style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;"></video>
+        </div>
+        <div id="cam-07" class="cam-rig" data-layout-allow-overflow style="z-index: 8;">
+          <video id="shot-07-video" class="clip" data-start="19.33333" data-duration="4.0333" data-playback-rate="0.97" data-track-index="0" src="assets/clips/ep02_dow_bromine_cartel/v1_shot08_shot-07-l07-storefront-bluff.mp4" muted playsinline style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;"></video>
+        </div>
+        <div id="cam-08" class="cam-rig" data-layout-allow-overflow style="z-index: 9;">
+          <video id="shot-08-video" class="clip" data-start="23.23333" data-duration="4.5667" data-playback-rate="0.97" data-track-index="0" src="assets/clips/ep02_dow_bromine_cartel/v1_shot09_shot-08-l08-demand-ledger-bg.mp4" muted playsinline style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;"></video>
+        </div>
+        <div id="cam-09" class="cam-rig" data-layout-allow-overflow style="z-index: 10;">
+          <video id="shot-09-video" class="clip" data-start="27.66666" data-duration="3.0667" data-playback-rate="0.96" data-track-index="0" src="assets/clips/ep02_dow_bromine_cartel/v1_shot10_shot-09-l09-surrender-news.mp4" muted playsinline style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;"></video>
+        </div>
+        <div id="cam-10" class="cam-rig" data-layout-allow-overflow style="z-index: 11;">
+          <video id="shot-10-video" class="clip" data-start="30.59999" data-duration="1.4000" data-playback-rate="0.94" data-track-index="0" src="assets/clips/ep02_dow_bromine_cartel/v1_shot11_shot-10-l10-standing-shock.mp4" muted playsinline style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;"></video>
+        </div>
+        <div id="cam-11" class="cam-rig" data-layout-allow-overflow style="z-index: 12;">
+          <video id="shot-11-video" class="clip" data-start="31.86666" data-duration="3.3333" data-playback-rate="0.97" data-track-index="0" src="assets/clips/ep02_dow_bromine_cartel/v1_shot12_shot-11-l11-profit-office.mp4" muted playsinline style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;"></video>
+        </div>
+        <div id="cam-12" class="cam-rig" data-layout-allow-overflow style="z-index: 13;">
+          <video id="shot-12-video" class="clip" data-start="35.06666" data-duration="2.2333" data-playback-rate="0.96" data-track-index="0" src="assets/clips/ep02_dow_bromine_cartel/v1_shot13_shot-12-l12-crowbar-reveal.mp4" muted playsinline style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;"></video>
+        </div>
+        <div id="cam-13" class="cam-rig" data-layout-allow-overflow style="z-index: 14;">
+          <video id="shot-13-video" class="clip" data-start="37.16666" data-duration="5.2000" data-playback-rate="0.98" data-track-index="0" src="assets/clips/ep02_dow_bromine_cartel/v1_shot14_shot-13-l13-agents-strip.mp4" muted playsinline style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;"></video>
+        </div>
+        <div id="cam-14" class="cam-rig" data-layout-allow-overflow style="z-index: 15;">
+          <video id="shot-14-video" class="clip" data-start="42.23333" data-duration="3.7333" data-playback-rate="0.95" data-track-index="0" src="assets/clips/ep02_dow_bromine_cartel/lemo_shot15_boomerang_map.mp4" muted playsinline style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;"></video>
+        </div>
+        <div id="cam-15" class="cam-rig" data-layout-allow-overflow style="z-index: 16;">
+          <video id="shot-15-video" class="clip" data-start="45.83333" data-duration="2.6000" data-playback-rate="0.96" data-track-index="0" src="assets/clips/ep02_dow_bromine_cartel/v1_shot16_shot-15-l15-lever-scale-margin.mp4" muted playsinline style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;"></video>
+        </div>
+        <div id="cam-16" class="cam-rig" data-layout-allow-overflow style="z-index: 17;">
+          <video id="shot-16-video" class="clip" data-start="48.29999" data-duration="3.5000" data-playback-rate="0.97" data-track-index="0" src="assets/clips/ep02_dow_bromine_cartel/v1_shot17_shot-16-l16-archers-analogy.mp4" muted playsinline style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;"></video>
+        </div>
+        <div id="cam-17" class="cam-rig" data-layout-allow-overflow style="z-index: 18;">
+          <video id="shot-17-video" class="clip" data-start="51.66666" data-duration="3.0000" data-playback-rate="0.96" data-track-index="0" src="assets/clips/ep02_dow_bromine_cartel/v1_shot18_shot-17-l17-defeat-scorecard-bg.mp4" muted playsinline style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;"></video>
+        </div>
+        <div id="cam-18" class="cam-rig" data-layout-allow-overflow style="z-index: 19;">
+          <video id="shot-18-video" class="clip" data-start="54.53333" data-duration="1.4000" data-playback-rate="0.95" data-track-index="0" src="assets/clips/ep02_dow_bromine_cartel/v1_shot19_shot-18-l18-loop-finale.mp4" muted playsinline style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;"></video>
+        </div>
+      </div>
 
-      <video
-        id="shot-02-video"
-        class="clip"
-        data-start="4.333"
-        data-duration="3.633"
-        data-track-index="0"
-        src="assets/video/lemo_shot02_radar.mp4"
-        muted
-        playsinline
-        style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 2;"
-      ></video>
+      <!-- Final 3 Frames (55.9333s .. 56.0333s): High-CTR Episode Thumbnail (zero motion blur, zero captions, zero HUDs) -->
+      <img id="ep02-thumbnail" class="clip" data-motion-blur="off" data-start="55.93333" data-duration="0.1001" data-track-index="0" src="assets/clips/ep02_dow_bromine_cartel/ep02_thumbnail.png" alt="Cheaper = Richer?" style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 99;" />
 
-      <video
-        id="shot-03-video"
-        class="clip"
-        data-start="7.966"
-        data-duration="2.034"
-        data-track-index="0"
-        src="assets/video/v1_shot03_aftdeck.mp4"
-        muted
-        playsinline
-        style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 3;"
-      ></video>
+      <!-- Track 1: Void-Free Kinetic Graphics & Top-60% HUDs (clean top=265px placement, zero wall overlaps) -->
+      <div id="ep02_l03_hud" data-motion-blur="off" data-composition-id="ep02_l03_hud" data-composition-src="compositions/ep02_dow_bromine_cartel/ep02_l03_hud.html" data-start="3.5333" data-duration="3.1000" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 25;"></div>
+      <div id="ep02_l04_hud" data-motion-blur="off" data-composition-id="ep02_l04_hud" data-composition-src="compositions/ep02_dow_bromine_cartel/ep02_l04_hud.html" data-start="6.6333" data-duration="4.4000" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 25;"></div>
+      <div id="ep02_l06_hud" data-motion-blur="off" data-composition-id="ep02_l06_hud" data-composition-src="compositions/ep02_dow_bromine_cartel/ep02_l06_hud.html" data-start="15.6333" data-duration="1.9000" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 25;"></div>
+      <div id="ep02_l08_ledger_kinetic" data-motion-blur="off" data-composition-id="ep02_l08_ledger_kinetic" data-composition-src="compositions/ep02_dow_bromine_cartel/ep02_l08_ledger_kinetic.html" data-start="23.3000" data-duration="4.4333" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 25;"></div>
+      <div id="ep02_l09_surrender_news_kinetic" data-motion-blur="off" data-composition-id="ep02_l09_surrender_news_kinetic" data-composition-src="compositions/ep02_dow_bromine_cartel/ep02_l09_surrender_news_kinetic.html" data-start="27.7333" data-duration="2.9333" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 24;"></div>
+      <div id="ep02_l10_hud" data-motion-blur="off" data-composition-id="ep02_l10_hud" data-composition-src="compositions/ep02_dow_bromine_cartel/ep02_l10_hud.html" data-start="27.7333" data-duration="2.9333" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 26;"></div>
+      <div id="ep02_l12_hud" data-motion-blur="off" data-composition-id="ep02_l12_hud" data-composition-src="compositions/ep02_dow_bromine_cartel/ep02_l12_hud.html" data-start="31.9333" data-duration="3.2000" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 25;"></div>
+      <div id="ep02_l14_hud" data-motion-blur="off" data-composition-id="ep02_l14_hud" data-composition-src="compositions/ep02_dow_bromine_cartel/ep02_l14_hud.html" data-start="37.2333" data-duration="5.0667" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 25;"></div>
+      <div id="ep02_l15_hud" data-motion-blur="off" data-composition-id="ep02_l15_hud" data-composition-src="compositions/ep02_dow_bromine_cartel/ep02_l15_hud.html" data-start="42.3000" data-duration="3.6000" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 25;"></div>
+      <div id="ep02_l16_hud" data-motion-blur="off" data-composition-id="ep02_l16_hud" data-composition-src="compositions/ep02_dow_bromine_cartel/ep02_l16_hud.html" data-start="45.9000" data-duration="2.4667" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 25;"></div>
+      <div id="ep02_l17_hud" data-motion-blur="off" data-composition-id="ep02_l17_hud" data-composition-src="compositions/ep02_dow_bromine_cartel/ep02_l17_hud.html" data-start="48.3667" data-duration="3.3667" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 25;"></div>
+      <div id="ep02_l17_scorecard_kinetic" data-motion-blur="off" data-composition-id="ep02_l17_scorecard_kinetic" data-composition-src="compositions/ep02_dow_bromine_cartel/ep02_l17_scorecard_kinetic.html" data-start="51.7333" data-duration="2.8667" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 25;"></div>
+      <div id="ep02_whip_bridges" data-motion-blur="off" data-composition-id="ep02_whip_bridges" data-composition-src="compositions/ep02_dow_bromine_cartel/ep02_whip_bridges.html" data-start="0" data-duration="55.9333" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 28;"></div>
 
-      <!-- Track 1: Modular GSAP Telemetry HUDs & Frosted Stat Overlay (Zero Empty Grid Voids) -->
-      <div
-        id="shot_01_hud"
-        data-composition-id="shot_01_hud"
-        data-composition-src="compositions/shot_01_hud.html"
-        data-start="0.33"
-        data-duration="3.95"
-        data-track-index="1"
-        data-track-kind="graphics"
-        data-width="1080"
-        data-height="1920"
-        style="z-index: 15;"
-      ></div>
+      <!-- Track 2: Zero-Lag Safe-Zone Karaoke Captions (stop cleanly at 55.9333s before 3f thumb) -->
+      <div id="captions_act_1" data-motion-blur="off" data-composition-id="captions_act_1" data-composition-src="compositions/ep02_dow_bromine_cartel/ep02_captions_act1.html" data-start="0" data-duration="11.0333" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 35;"></div>
+      <div id="captions_act_2" data-motion-blur="off" data-composition-id="captions_act_2" data-composition-src="compositions/ep02_dow_bromine_cartel/ep02_captions_act2.html" data-start="11.0333" data-duration="16.7000" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 35;"></div>
+      <div id="captions_act_3" data-motion-blur="off" data-composition-id="captions_act_3" data-composition-src="compositions/ep02_dow_bromine_cartel/ep02_captions_act3.html" data-start="27.7333" data-duration="7.4000" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 35;"></div>
+      <div id="captions_act_4a" data-motion-blur="off" data-composition-id="captions_act_4a" data-composition-src="compositions/ep02_dow_bromine_cartel/ep02_captions_act4a.html" data-start="35.1333" data-duration="10.7667" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 35;"></div>
+      <div id="captions_act_4b" data-motion-blur="off" data-composition-id="captions_act_4b" data-composition-src="compositions/ep02_dow_bromine_cartel/ep02_captions_act4b.html" data-start="45.9000" data-duration="10.0333" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 35;"></div>
 
-      <div
-        id="shot_02_hud"
-        data-composition-id="shot_02_hud"
-        data-composition-src="compositions/shot_02_hud.html"
-        data-start="4.38"
-        data-duration="3.52"
-        data-track-index="1"
-        data-track-kind="graphics"
-        data-width="1080"
-        data-height="1920"
-        style="z-index: 16;"
-      ></div>
+      <!-- Track 3-6: Multi-Voice Narration + 4-Act Score + Context-Varied Whip SFX + Foley SFX -->
+      <audio id="audio-voice" data-start="0" data-duration="56.0333" data-track-index="3" data-volume="0.90" src="assets/audio/ep02_dow_bromine_cartel/voice.wav"></audio>
+      <audio id="audio-bed" data-start="0" data-duration="56.0333" data-track-index="4" data-volume="0.25" data-fade-in="0.03" data-fade-out="0.10" src="assets/audio/ep02_dow_bromine_cartel/bed_bgm.wav"></audio>
 
-      <div
-        id="shot_03_infographic"
-        data-composition-id="shot_03_infographic"
-        data-composition-src="compositions/shot_03_infographic.html"
-        data-start="7.966"
-        data-duration="2.034"
-        data-track-index="1"
-        data-track-kind="graphics"
-        data-width="1080"
-        data-height="1920"
-        style="z-index: 17;"
-      ></div>
+      <audio id="sfx-whip-01" data-start="3.428" data-duration="0.22" data-track-index="6" data-volume="0.28" data-fade-in="0.01" data-fade-out="0.06" src="assets/audio/ep02_dow_bromine_cartel/sfx_whip_01_paper.wav"></audio>
+      <audio id="sfx-whip-02" data-start="6.528" data-duration="0.20" data-track-index="6" data-volume="0.28" data-fade-in="0.01" data-fade-out="0.06" src="assets/audio/ep02_dow_bromine_cartel/sfx_whip_02_cloth.wav"></audio>
+      <audio id="sfx-whip-03" data-start="10.928" data-duration="0.25" data-track-index="6" data-volume="0.28" data-fade-in="0.01" data-fade-out="0.06" src="assets/audio/ep02_dow_bromine_cartel/sfx_whip_03_bass.wav"></audio>
+      <audio id="sfx-whip-05" data-start="15.528" data-duration="0.22" data-track-index="6" data-volume="0.28" data-fade-in="0.01" data-fade-out="0.06" src="assets/audio/ep02_dow_bromine_cartel/sfx_whip_05_crate.wav"></audio>
+      <audio id="sfx-whip-06" data-start="17.428" data-duration="0.20" data-track-index="6" data-volume="0.28" data-fade-in="0.01" data-fade-out="0.06" src="assets/audio/ep02_dow_bromine_cartel/sfx_whip_06_cloth.wav"></audio>
+      <audio id="sfx-whip-07" data-start="19.295" data-duration="0.22" data-track-index="6" data-volume="0.28" data-fade-in="0.01" data-fade-out="0.06" src="assets/audio/ep02_dow_bromine_cartel/sfx_whip_07_crate.wav"></audio>
+      <audio id="sfx-whip-08" data-start="23.195" data-duration="0.22" data-track-index="6" data-volume="0.28" data-fade-in="0.01" data-fade-out="0.06" src="assets/audio/ep02_dow_bromine_cartel/sfx_whip_08_paper.wav"></audio>
+      <audio id="sfx-whip-09" data-start="27.628" data-duration="0.25" data-track-index="6" data-volume="0.28" data-fade-in="0.01" data-fade-out="0.06" src="assets/audio/ep02_dow_bromine_cartel/sfx_whip_09_bass.wav"></audio>
+      <audio id="sfx-whip-12" data-start="35.028" data-duration="0.22" data-track-index="6" data-volume="0.28" data-fade-in="0.01" data-fade-out="0.06" src="assets/audio/ep02_dow_bromine_cartel/sfx_whip_12_crate.wav"></audio>
+      <audio id="sfx-whip-13" data-start="37.128" data-duration="0.20" data-track-index="6" data-volume="0.28" data-fade-in="0.01" data-fade-out="0.06" src="assets/audio/ep02_dow_bromine_cartel/sfx_whip_13_cloth.wav"></audio>
+      <audio id="sfx-whip-14" data-start="42.195" data-duration="0.22" data-track-index="6" data-volume="0.28" data-fade-in="0.01" data-fade-out="0.06" src="assets/audio/ep02_dow_bromine_cartel/sfx_whip_14_paper.wav"></audio>
+      <audio id="sfx-whip-15" data-start="45.795" data-duration="0.21" data-track-index="6" data-volume="0.28" data-fade-in="0.01" data-fade-out="0.06" src="assets/audio/ep02_dow_bromine_cartel/sfx_whip_15_scale.wav"></audio>
+      <audio id="sfx-whip-16" data-start="48.262" data-duration="0.20" data-track-index="6" data-volume="0.28" data-fade-in="0.01" data-fade-out="0.06" src="assets/audio/ep02_dow_bromine_cartel/sfx_whip_16_cloth.wav"></audio>
+      <audio id="sfx-whip-17" data-start="51.628" data-duration="0.25" data-track-index="6" data-volume="0.28" data-fade-in="0.01" data-fade-out="0.06" src="assets/audio/ep02_dow_bromine_cartel/sfx_whip_17_bass.wav"></audio>
+      <audio id="sfx-whip-18" data-start="54.495" data-duration="0.21" data-track-index="6" data-volume="0.28" data-fade-in="0.01" data-fade-out="0.06" src="assets/audio/ep02_dow_bromine_cartel/sfx_whip_18_scale.wav"></audio>
 
-      <!-- Track 2: Shorts Safe-Zone Karaoke Captions (Derived cleanly from v1 captions.json) -->
-      <div
-        id="captions_track"
-        data-composition-id="captions_track"
-        data-composition-src="compositions/captions.html"
-        data-start="0"
-        data-duration="10"
-        data-track-index="2"
-        data-track-kind="captions"
-        data-width="1080"
-        data-height="1920"
-        style="z-index: 30;"
-      ></div>
-
-      <!-- Audio Stems (Narration + Sidechain-Ducked Bed + Cut-Bridged SFX) -->
-      <audio
-        id="audio-voice"
-        data-start="0"
-        data-duration="10"
-        data-track-index="3"
-        data-volume="0.88"
-        src="assets/audio/voice_10s.wav"
-      ></audio>
-
-      <audio
-        id="audio-bed"
-        data-start="0"
-        data-duration="10"
-        data-track-index="4"
-        data-volume="0.22"
-        data-fade-in="0.08"
-        data-fade-out="0.18"
-        src="assets/audio/bed_bgm_10s.wav"
-      ></audio>
-
-      <audio
-        id="sfx-riser"
-        data-start="0"
-        data-duration="0.38"
-        data-track-index="5"
-        data-volume="0.48"
-        data-fade-out="0.06"
-        src="assets/audio/sfx_riser.wav"
-      ></audio>
-
-      <audio
-        id="sfx-foghorn"
-        data-start="0.42"
-        data-duration="2.8"
-        data-track-index="5"
-        data-volume="0.36"
-        data-fade-in="0.1"
-        data-fade-out="0.25"
-        src="assets/audio/sfx_foghorn.wav"
-      ></audio>
-
-      <audio
-        id="sfx-propeller"
-        data-start="4.333"
-        data-duration="2.5"
-        data-track-index="5"
-        data-volume="0.34"
-        data-fade-in="0.1"
-        data-fade-out="0.2"
-        src="assets/audio/sfx_propeller.wav"
-      ></audio>
-
-      <audio
-        id="sfx-sonar"
-        data-start="6.95"
-        data-duration="0.95"
-        data-track-index="5"
-        data-volume="0.38"
-        data-fade-in="0.06"
-        data-fade-out="0.14"
-        src="assets/audio/sfx_sonar.wav"
-      ></audio>
-
-      <audio
-        id="sfx-creak"
-        data-start="7.97"
-        data-duration="1.90"
-        data-track-index="5"
-        data-volume="0.34"
-        data-fade-in="0.1"
-        data-fade-out="0.2"
-        src="assets/audio/sfx_creak.wav"
-      ></audio>
+      <audio id="sfx-l01-note-profit" data-start="0.02" data-duration="3.0" data-track-index="5" data-volume="0.44" data-fade-in="0.008" data-fade-out="0.16" src="assets/audio/ep02_dow_bromine_cartel/sfx_l01_note_profit.wav"></audio>
+      <audio id="sfx-l02-wax-stamp" data-start="3.983" data-duration="0.85" data-track-index="5" data-volume="0.48" data-fade-in="0.01" data-fade-out="0.14" src="assets/audio/ep02_dow_bromine_cartel/sfx_l02_wax_stamp.wav"></audio>
+      <audio id="sfx-l03-door-slam" data-start="8.483" data-duration="0.95" data-track-index="5" data-volume="0.44" data-fade-in="0.01" data-fade-out="0.18" src="assets/audio/ep02_dow_bromine_cartel/sfx_l03_door_slam.wav"></audio>
+      <audio id="sfx-l04-ledger-sting" data-start="11.033" data-duration="0.8" data-track-index="5" data-volume="0.40" data-fade-in="0.01" data-fade-out="0.14" src="assets/audio/ep02_dow_bromine_cartel/sfx_l04_ledger_sting.wav"></audio>
+      <audio id="sfx-l05b-stamp-dock" data-start="15.693" data-duration="1.6" data-track-index="5" data-volume="0.34" data-fade-in="0.02" data-fade-out="0.18" src="assets/audio/ep02_dow_bromine_cartel/sfx_l05b_stamp_dock.wav"></audio>
+      <audio id="sfx-l07-barrel-roll" data-start="19.500" data-duration="2.6" data-track-index="5" data-volume="0.34" data-fade-in="0.02" data-fade-out="0.20" src="assets/audio/ep02_dow_bromine_cartel/sfx_l07_barrel_roll.wav"></audio>
+      <audio id="sfx-l09-gavel-news" data-start="27.733" data-duration="1.25" data-track-index="5" data-volume="0.50" data-fade-in="0.008" data-fade-out="0.22" src="assets/audio/ep02_dow_bromine_cartel/sfx_l09_gavel_news.wav"></audio>
+      <audio id="sfx-l10-fist-spring" data-start="30.707" data-duration="1.15" data-track-index="5" data-volume="0.36" data-fade-in="0.01" data-fade-out="0.16" src="assets/audio/ep02_dow_bromine_cartel/sfx_l10_fist_spring.wav"></audio>
+      <audio id="sfx-l12-rimshot" data-start="35.133" data-duration="1.05" data-track-index="5" data-volume="0.44" data-fade-in="0.01" data-fade-out="0.15" src="assets/audio/ep02_dow_bromine_cartel/sfx_l12_rimshot.wav"></audio>
+      <audio id="sfx-l13-scrape-horn" data-start="37.333" data-duration="3.4" data-track-index="5" data-volume="0.36" data-fade-in="0.02" data-fade-out="0.22" src="assets/audio/ep02_dow_bromine_cartel/sfx_l13_scrape_horn.wav"></audio>
+      <audio id="sfx-l14-chaching" data-start="44.820" data-duration="0.85" data-track-index="5" data-volume="0.48" data-fade-in="0.01" data-fade-out="0.14" src="assets/audio/ep02_dow_bromine_cartel/sfx_l14_chaching.wav"></audio>
+      <audio id="sfx-l15-coins" data-start="45.980" data-duration="1.9" data-track-index="5" data-volume="0.35" data-fade-in="0.02" data-fade-out="0.16" src="assets/audio/ep02_dow_bromine_cartel/sfx_l15_coins.wav"></audio>
+      <audio id="sfx-l16-arrows" data-start="48.417" data-duration="2.2" data-track-index="5" data-volume="0.36" data-fade-in="0.02" data-fade-out="0.16" src="assets/audio/ep02_dow_bromine_cartel/sfx_l16_arrows.wav"></audio>
+      <audio id="sfx-l17-triumph" data-start="51.733" data-duration="1.4" data-track-index="5" data-volume="0.38" data-fade-in="0.01" data-fade-out="0.18" src="assets/audio/ep02_dow_bromine_cartel/sfx_l17_triumph.wav"></audio>
+      <audio id="sfx-l18-coin" data-start="55.050" data-duration="0.85" data-track-index="5" data-volume="0.34" data-fade-in="0.01" data-fade-out="0.12" src="assets/audio/ep02_dow_bromine_cartel/sfx_l18_coin.wav"></audio>
     </div>
 
     <script>
       window.__timelines = window.__timelines || {};
-      window.__timelines["main"] = gsap.timeline({ paused: true });
+      const tl = gsap.timeline({ paused: true });
+
+      // True 0.15-0.17s directional whip-pans, crash-zooms, and vertical dives across scene transitions (edge-locked, 0 black gaps)
+      function addWhipX(outId, inId, cut, dir) {
+        const t0 = cut - 0.075;
+        tl.set(inId, { zIndex: 4 }, t0);
+        tl.set(outId, { zIndex: 2 }, t0);
+        tl.fromTo(outId, { x: 0, scale: 1 }, { x: -dir * 420, scale: 1.05, duration: 0.16, ease: "power2.in" }, t0);
+        tl.fromTo(inId, { x: dir * 1080, scale: 1.08 }, { x: 0, scale: 1.0, duration: 0.16, ease: "power3.out" }, t0);
+        tl.set([inId, outId], { clearProps: "zIndex" }, t0 + 0.17);
+      }
+      function addDiveY(outId, inId, cut, dirY) {
+        const t0 = cut - 0.075;
+        tl.set(inId, { zIndex: 4 }, t0);
+        tl.set(outId, { zIndex: 2 }, t0);
+        tl.fromTo(outId, { y: 0, scale: 1 }, { y: -dirY * 640, scale: 1.05, duration: 0.16, ease: "power2.in" }, t0);
+        tl.fromTo(inId, { y: dirY * 1920, scale: 1.08 }, { y: 0, scale: 1.0, duration: 0.16, ease: "power3.out" }, t0);
+        tl.set([inId, outId], { clearProps: "zIndex" }, t0 + 0.17);
+      }
+      function addCrashZoom(outId, inId, cut) {
+        const t0 = cut - 0.075;
+        tl.fromTo(outId, { scale: 1, rotation: 0 }, { scale: 1.52, rotation: -1.8, duration: 0.135, ease: "power3.in" }, t0);
+        tl.fromTo(inId, { scale: 1.42, rotation: 1.8, opacity: 0.0 }, { scale: 1.0, rotation: 0, opacity: 1.0, duration: 0.17, ease: "back.out(1.22)" }, t0);
+      }
+
+      addWhipX("#cam-01", "#cam-02", 3.533, 1);       // CUT MORE! note -> Atlantic monopoly map
+      addCrashZoom("#cam-02", "#cam-03", 6.633);      // Map -> Michigan lab
+      addCrashZoom("#cam-03", "#cam-04", 11.033);     // Lab -> Envoy close-up threat
+      addWhipX("#cam-04", "#cam-05a", 13.200, 1);     // Threat -> Laughing bosses
+      addWhipX("#cam-05a", "#cam-05b", 15.633, -1);   // Bosses laughing -> 15c dock flood waves
+      addDiveY("#cam-05b", "#cam-06", 17.533, 1);     // Dock -> Winter mockery
+      addWhipX("#cam-06", "#cam-07", 19.400, -1);     // Mockery -> Storefront alley
+      addDiveY("#cam-07", "#cam-08", 23.300, -1);     // Storefront -> Berlin ledger
+      addCrashZoom("#cam-08", "#cam-09", 27.733);     // Ledger -> Surrender newspaper
+      addCrashZoom("#cam-09", "#cam-10", 30.667);     // Newspaper -> Climax chairman shock
+      addWhipX("#cam-10", "#cam-11", 31.933, 1);      // Shock -> Record profits office
+      addCrashZoom("#cam-11", "#cam-12", 35.133);     // Profits -> "You see" crowbar reveal
+      addWhipX("#cam-12", "#cam-13", 37.233, 1);      // Reveal -> Agents stripping labels
+      addWhipX("#cam-13", "#cam-14", 42.300, 1);      // Agents -> Boomerang map
+      addDiveY("#cam-14", "#cam-15", 45.900, 1);      // Map -> Margin scale lever
+      addWhipX("#cam-15", "#cam-16", 48.367, -1);     // Scale -> Castle courtyard archers
+      addCrashZoom("#cam-16", "#cam-17", 51.733);     // Archers -> Defeat scorecard
+      addWhipX("#cam-17", "#cam-18", 54.600, 1);      // Scorecard -> Loop finale
+
+      window.__timelines["main"] = tl;
     </script>
   </body>
 </html>

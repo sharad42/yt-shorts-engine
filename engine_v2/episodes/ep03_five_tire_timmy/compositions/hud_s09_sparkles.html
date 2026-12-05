@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; color: #f8fafc; overflow: hidden; }
+    .hud { position: absolute; top: 285px; left: 120px; right: 200px; height: 150px; }
+    .sp { position: absolute; font-family: 'JetBrains Mono', monospace; font-size: 36px; font-weight: 900; color: #4ADE80; text-shadow: 0 4px 0 #090D16; }
+  </style>
+  <div id="root" data-composition-id="hud_s09_sparkles" data-width="1080" data-height="1920">
+    <div id="hud_s09_sparkles-clip" class="clip" data-start="0" data-duration="2.9667" data-track-index="0" style="position: absolute; inset: 0;">
+      <div class="hud"><div id="sp1" class="sp" style="left: 110px; top: 52px;">+$</div><div id="sp2" class="sp" style="left: 260px; top: 38px;">+$$</div><div id="sp3" class="sp" style="left: 420px; top: 56px;">+$</div></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(["#sp1","#sp2","#sp3"], { opacity: 0, y: 18 }, { opacity: 1, y: -12, duration: 2.077, stagger: 0.20, ease: "power1.out" }, 0.08);
+    tl.to(["#sp1","#sp2","#sp3"], { opacity: 0, duration: 0.12 }, 2.827);
+    window.__timelines["hud_s09_sparkles"] = tl;
+  </script>
+</template>
+</html>

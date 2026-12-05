@@ -1,0 +1,97 @@
+{
+  "slug": "_smoke_test",
+  "total_dur": 7.4911,
+  "story_dur": 7.391,
+  "has_thumbnail": true,
+  "cuts": [
+    4.7072
+  ],
+  "shots": [
+    {
+      "id": "s01-office",
+      "src": "clips/v1_shot01_smoke-s01-office.mp4",
+      "start": 0.0,
+      "duration": 4.7872,
+      "playbackRate": 1.0
+    },
+    {
+      "id": "s02-curved-map",
+      "src": "clips/lemo_shot02_curved_map.mp4",
+      "start": 4.6272,
+      "duration": 2.7638,
+      "playbackRate": 1.0,
+      "transitionIn": "whip-right",
+      "cutAt": 4.7072
+    }
+  ],
+  "huds": [
+    {
+      "id": "hud_smoke_map",
+      "title": "CARTEL TRADE FLOW",
+      "metric": "TRANS-ATLANTIC ARBITRAGE",
+      "subtitle": "Buying US Surplus -> Dumping Europe",
+      "start": 4.7072,
+      "duration": 2.6338,
+      "accent": "#FACC15"
+    }
+  ],
+  "audio": {
+    "voice_rel": "audio/voice.wav",
+    "voice_dur": 7.3713,
+    "bgm_rel": "audio/bed_bgm.wav",
+    "sfx": [
+      {
+        "id": "sfx-01-note-slide",
+        "category": "paper_slide",
+        "variant": "paper_flick",
+        "start": 0.35,
+        "duration": 0.28,
+        "volume": 0.36,
+        "fade_in": 0.01,
+        "fade_out": 0.07,
+        "track_index": 5,
+        "rel": "audio/sfx_01_note_slide.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\_smoke_test\\audio\\sfx_01_note_slide.wav"
+      },
+      {
+        "id": "sfx-02-whip",
+        "category": "whip",
+        "variant": "whip_cloth",
+        "start": 4.6572,
+        "duration": 0.2,
+        "volume": 0.32,
+        "fade_in": 0.01,
+        "fade_out": 0.05,
+        "track_index": 6,
+        "rel": "audio/sfx_02_whip.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\_smoke_test\\audio\\sfx_02_whip.wav"
+      },
+      {
+        "id": "sfx-03-map-lock",
+        "category": "wood_thump",
+        "variant": "crate_bump",
+        "start": 4.8572,
+        "duration": 0.34,
+        "volume": 0.34,
+        "fade_in": 0.01,
+        "fade_out": 0.08,
+        "track_index": 5,
+        "rel": "audio/sfx_03_map_lock.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\_smoke_test\\audio\\sfx_03_map_lock.wav"
+      },
+      {
+        "id": "sfx-04-chime",
+        "category": "cash_chime",
+        "variant": "coin_ping",
+        "start": 6.691,
+        "duration": 0.62,
+        "volume": 0.3,
+        "fade_in": 0.01,
+        "fade_out": 0.08,
+        "track_index": 5,
+        "rel": "audio/sfx_04_chime.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\_smoke_test\\audio\\sfx_04_chime.wav"
+      }
+    ]
+  }
+}

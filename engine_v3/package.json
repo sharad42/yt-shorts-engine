@@ -1,0 +1,9 @@
+{
+  "name": "engine_v3",
+  "private": true,
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.9.102 preview",
+    "check": "npx --yes hyperframes@0.9.102 check --no-cache --strict --safe-zone shorts",
+    "render": "npx --yes hyperframes@0.9.102 render --low-memory-mode --fps 30"
+  }
+}

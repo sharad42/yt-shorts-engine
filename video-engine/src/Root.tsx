@@ -51,7 +51,24 @@ const DEFAULT_SCENE: SceneData = {
   ],
 };
 
-const calculateMetadata: CalculateMetadataFunction<MainShortProps> = async () => {
+const calculateMetadata: CalculateMetadataFunction<MainShortProps> = async ({ props }) => {
+  // Support isolated per-episode props overrides via `--props` without overwriting shared public/scene.json
+  if (props?.scene && props.scene.shots?.[0]?.id && props.scene.shots[0].id !== "default-shot") {
+    const scene = SceneSchema.parse(props.scene);
+    const captions = props.captions
+      ? CaptionsSchema.parse(props.captions)
+      : { ...DEFAULT_CAPTIONS, durationInFrames: scene.shots[scene.shots.length - 1].endFrame };
+    const extraThumbFrames = scene.appendThumbnailFrames && scene.thumbnailFile ? 3 : 0;
+    const maxShotEnd = scene.shots[scene.shots.length - 1].endFrame;
+    return {
+      durationInFrames: Math.max(captions.durationInFrames, maxShotEnd) + extraThumbFrames,
+      fps: scene.fps ?? 30,
+      width: 1080,
+      height: 1920,
+      props: { captions, scene },
+    };
+  }
+
   const [captionsRes, sceneRes] = await Promise.all([
     fetch(staticFile("audio/captions.json")),
     fetch(staticFile("scene.json")),

@@ -22,8 +22,79 @@ export const EnvironmentSchema = z.enum([
   "cockpit_pov_islands",
   "night_island_steaming",
   "australian_harbor_arrival",
+  "brick_warehouse",
+  "michigan_chem_lab",
+  "us_port_dock",
+  "berlin_boardroom",
+  "dow_storefront_alley",
+  "dow_profit_office",
+  "warehouse_repack_dock",
+  "cartel_lever_scale",
+  "castle_courtyard_analogy",
+  "hook_plunger_scale",
+  "hook_cut_more_office",
+  "cartel_trading_office",
+  "lab",
+  "executive_office",
+  "warehouse_dock",
+  "trading_floor",
+  "courtroom",
+  "street_alley",
+  "tim_garage_interior",
+  "tim_garage_exterior",
+  "mega_tire_showroom",
+  "mega_tire_rooftop",
+  "mega_tire_shuttered",
+  "tim_vs_rex_silhouettes",
 ]);
 export type EnvironmentName = z.infer<typeof EnvironmentSchema>;
+
+export const ReactionPosePresetSchema = z.enum([
+  "smirk",
+  "furious_slam",
+  "jaw_drop",
+  "sweat_panic",
+  "mocking_laugh",
+  "eyebrow_squash",
+]);
+export type ReactionPosePreset = z.infer<typeof ReactionPosePresetSchema>;
+
+export const PoseBeatSchema = z.object({
+  u: z.number().min(0).max(1),
+  pose: ReactionPosePresetSchema,
+  mood: z
+    .enum(["neutral", "shocked", "angry", "smug", "thinking", "celebrating", "wink"])
+    .optional(),
+});
+export type PoseBeat = z.infer<typeof PoseBeatSchema>;
+
+export const PropInteractionSchema = z.object({
+  type: z.enum(["slide_across_desk", "slam_prop", "hold_sign", "hold_ledger"]),
+  targetOffset: z.tuple([z.number(), z.number(), z.number()]).optional(),
+  startU: z.number().min(0).max(1).optional(),
+  endU: z.number().min(0).max(1).optional(),
+  propLabel: z.string().optional(),
+});
+export type PropInteractionSpec = z.infer<typeof PropInteractionSchema>;
+
+export const ForegroundSlotSchema = z.object({
+  kind: z.enum([
+    "desk_edge",
+    "barrel",
+    "coins",
+    "bookshelf",
+    "flasks",
+    "crate",
+    "wrench",
+    "espresso_cup",
+    "steering_wheel",
+    "smartphones",
+  ]),
+  side: z.enum(["left", "right", "center"]).optional(),
+  label: z.string().optional(),
+  scale: z.number().min(0.4).max(2.5).optional(),
+});
+export type ForegroundSlotSpec = z.infer<typeof ForegroundSlotSchema>;
 
 export const ActorRoleSchema = z.enum([
   "general",
@@ -36,6 +107,13 @@ export const ActorRoleSchema = z.enum([
   "dutch_sailor",
   "japanese_pilot",
   "dockworker",
+  "herbert_dow",
+  "german_envoy",
+  "cartel_boss",
+  "secret_agent",
+  "tim_mechanic",
+  "big_rex",
+  "angry_driver",
 ]);
 export type ActorRole = z.infer<typeof ActorRoleSchema>;
 
@@ -46,6 +124,7 @@ export const MoodSchema = z.enum([
   "smug",
   "thinking",
   "celebrating",
+  "wink",
 ]);
 export type CharacterMood = z.infer<typeof MoodSchema>;
 
@@ -70,6 +149,31 @@ export const ActionSchema = z.enum([
   "crouch_freeze",
   "pilot_steer",
   "salute_cheer",
+  "slide_cash",
+  "tag_crate",
+  "slam_ledger",
+  "stamp_sheet",
+  "laugh_back",
+  "flip_sign",
+  "roll_barrel",
+  "slam_fists_table",
+  "lean_back_smug",
+  "pry_barrel",
+  "scrape_label",
+  "pull_lever",
+  "catch_arrows",
+  "toss_coin",
+  "slam_plunger",
+  "push_note",
+  "glare_desk",
+  "slap_tag",
+  "tape_receipt",
+  "spit_coffee",
+  "rub_hands",
+  "pry_billboard",
+  "sip_coffee_toast",
+  "flip_tag",
+  "thrust_phone",
 ]);
 export type ActorAction = z.infer<typeof ActionSchema>;
 
@@ -91,6 +195,18 @@ export const HeldPropSchema = z.enum([
   "binoculars",
   "wrench",
   "lantern",
+  "cash_stack",
+  "leather_ledger",
+  "shipping_stamp",
+  "cigar",
+  "crowbar",
+  "putty_knife",
+  "gold_coin",
+  "gold_arrow",
+  "price_tag_9",
+  "yellow_receipt",
+  "coffee_mug",
+  "smartphone",
 ]);
 export type HeldProp = z.infer<typeof HeldPropSchema>;
 
@@ -102,6 +218,7 @@ export const CrowdTypeSchema = z.enum([
   "war_boats",
   "dutch_sailors",
   "dockworkers",
+  "angry_drivers",
 ]);
 export type CrowdType = z.infer<typeof CrowdTypeSchema>;
 
@@ -134,6 +251,12 @@ export const ActorSpecSchema = z.object({
   heldProp: HeldPropSchema.optional(),
   talking: z.boolean().optional(),
   impaledArrows: z.number().int().min(0).max(20).optional(),
+  pose: ReactionPosePresetSchema.optional(),
+  poseBeats: z.array(PoseBeatSchema).min(1).max(8).optional(),
+  poseBlendFrames: z.number().int().min(2).max(30).optional(),
+  propInteraction: PropInteractionSchema.optional(),
+  floorY: z.number().optional(),
+  deskSurfaceY: z.number().optional(),
 });
 export type ActorSpec = z.infer<typeof ActorSpecSchema>;
 
@@ -184,10 +307,26 @@ export const ShotSchema = z
       lookAtTo: Vec3Schema,
       fov: z.number().min(22).max(85).optional(),
       shakeIntensity: z.number().min(0).max(1.5).optional(),
+      whipOut: z.number().min(-1.5).max(1.5).optional(),
+      keyframes: z
+        .array(
+          z.object({
+            u: z.number().min(0).max(1),
+            pos: Vec3Schema,
+            lookAt: Vec3Schema,
+            fov: z.number().min(22).max(85).optional(),
+            roll: z.number().min(-0.45).max(0.45).optional(),
+            spring: z.boolean().optional(),
+          })
+        )
+        .min(2)
+        .max(12)
+        .optional(),
     }),
     actors: z.array(ActorSpecSchema).min(0).max(30),
     crowds: z.array(CrowdSpecSchema).optional(),
     fx: z.array(FxSpecSchema).optional(),
+    foregroundSlots: z.array(ForegroundSlotSchema).max(6).optional(),
     sfx: z.array(SfxCueSchema).optional(),
     callout: z
       .object({

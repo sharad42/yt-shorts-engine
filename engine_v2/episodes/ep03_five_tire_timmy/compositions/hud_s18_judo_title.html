@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; color: #f8fafc; overflow: hidden; }
+    .top-scrim { position: absolute; top: 0; left: 0; right: 0; height: 540px; background: linear-gradient(180deg, rgba(4, 11, 22, 0.72) 0%, rgba(4, 11, 22, 0.34) 60%, rgba(4, 11, 22, 0.0) 100%); }
+    .hud { position: absolute; top: 284px; left: 120px; right: 200px; display: flex; justify-content: center; }
+    .banner { width: 100%; padding: 20px 28px; border-radius: 20px; background: rgba(6, 12, 26, 0.88); backdrop-filter: blur(12px); border: 3.5px solid #FACC15; text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,0.7); }
+    .title { font-size: 46px; font-weight: 900; color: #FACC15; letter-spacing: 0.05em; text-shadow: 0 4px 0 #090D16; }
+  </style>
+  <div id="root" data-composition-id="hud_s18_judo_title" data-width="1080" data-height="1920">
+    <div class="top-scrim" data-layout-ignore></div>
+    <div id="hud_s18_judo_title-clip" class="clip" data-start="0" data-duration="1.9333" data-track-index="0" style="position: absolute; inset: 0;">
+      <div class="hud"><div id="s18-ban" class="banner"><div class="title">JUDO ECONOMICS</div></div></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s18-ban", { opacity: 0, scale: 0.88, y: -10 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 0.03);
+    tl.to("#s18-ban", { opacity: 0, duration: 0.09 }, 1.833);
+    window.__timelines["hud_s18_judo_title"] = tl;
+  </script>
+</template>
+</html>

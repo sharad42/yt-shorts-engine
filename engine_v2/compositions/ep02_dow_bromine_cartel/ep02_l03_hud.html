@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: 'Montserrat', sans-serif;
+      color: #f8fafc;
+    }
+    .hud-wrap {
+      position: absolute;
+      top: 294px;
+      left: 120px;
+      right: 200px;
+      display: flex;
+      justify-content: center;
+    }
+    .monopoly-card {
+      width: 100%;
+      padding: 18px 26px;
+      border-radius: 16px;
+      background: rgba(24, 15, 7, 0.90);
+      border: 2px solid rgba(250, 204, 21, 0.85);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #fde68a;
+    }
+    .price-pill {
+      padding: 8px 18px;
+      border-radius: 10px;
+      background: #b45309;
+      border: 2px solid #facc15;
+      font-size: 36px;
+      font-weight: 900;
+      color: #fef08a;
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="ep02_l03_hud" data-width="1080" data-height="1920">
+    <div id="l03-wrap" class="hud-wrap clip" data-start="0" data-duration="3.1000" data-track-index="0">
+      <div id="l03-card" class="monopoly-card">
+        <span class="kicker">GLOBAL MONOPOLY</span>
+        <span id="l03-tag" class="price-pill">49¢ / LB</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#l03-card", { opacity: 0, y: -16, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: "power3.out" }, 0);
+    tl.fromTo("#l03-tag", { scale: 0.82 }, { scale: 1.06, duration: 0.18, ease: "back.out(2)" }, 0.45);
+    tl.to("#l03-tag", { scale: 1.0, duration: 0.14 }, 0.65);
+    tl.to("#l03-card", { opacity: 0, duration: 0.09, ease: "power2.in" }, 2.99);
+    window.__timelines["ep02_l03_hud"] = tl;
+  </script>
+</template>
+</html>

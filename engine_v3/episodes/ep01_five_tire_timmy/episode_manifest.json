@@ -1,0 +1,1140 @@
+{
+  "slug": "ep01_five_tire_timmy",
+  "title": "Five-Tire Timmy (Caperbox Ep 01)",
+  "has_thumbnail": true,
+  "thumbnail_src": "assets/ep03_five_tire_timmy_thumbnail.png",
+  "hero_prop_appearance": "THE 5-TIRE STACK: Five chunky black rubber tires stacked neatly with a bright neon-yellow hang tag displaying '$200' crossed out in red and bold '$9' in black.",
+  "cast": {
+    "narrator": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "label": "Liam (Crisp Engaging Storyteller)",
+      "model_id": "eleven_v4",
+      "stability": 0.55,
+      "similarity_boost": 0.8,
+      "appearance": "Off-screen storyteller."
+    },
+    "big_rex": {
+      "voice_id": "pNInz6obpgDQGcFmaJgB",
+      "label": "Adam (Deep Booming Corporate Boss)",
+      "model_id": "eleven_v4",
+      "stability": 0.25,
+      "similarity_boost": 0.78,
+      "appearance": "BIG REX: Stout loud corporate tire mogul in dark charcoal pinstripe suit jacket over a gold-trimmed vest, crisp white dress shirt, bright red tie, expressive bushy eyebrows, round vinyl/clay head."
+    },
+    "tim": {
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "label": "Will (Calm Witty Male)",
+      "model_id": "eleven_v4",
+      "stability": 0.5,
+      "similarity_boost": 0.82,
+      "appearance": "TIM: Relaxed clever young mechanic in faded blue denim coveralls over a white tee, dark navy mechanic cap, holding a warm ceramic coffee mug, calm confident smirk."
+    }
+  },
+  "dialogue": [
+    {
+      "line": 1,
+      "shot_id": "shot_01",
+      "character_id": "narrator",
+      "text": "Tim sold two hundred dollar tires for nine bucks.",
+      "pre_pause_s": 0.0
+    },
+    {
+      "line": 2,
+      "shot_id": "shot_02",
+      "character_id": "narrator",
+      "text": "He stocked just five, burning nine hundred fifty-five dollars.",
+      "pre_pause_s": 0.04
+    },
+    {
+      "line": 3,
+      "shot_id": "shot_03",
+      "character_id": "narrator",
+      "text": "Then he locked up and taped one yellow receipt outside.",
+      "pre_pause_s": 0.04
+    },
+    {
+      "line": 4,
+      "shot_id": "shot_04",
+      "character_id": "narrator",
+      "text": "Across the road, Mega-Tire boss Rex spat coffee laughing.",
+      "pre_pause_s": 0.04
+    },
+    {
+      "line": 5,
+      "shot_id": "shot_05",
+      "character_id": "big_rex",
+      "emotion_tag": "[laughing loudly]",
+      "stability": 0.22,
+      "text": "\"Five-Tire Timmy just went broke!\"",
+      "pre_pause_s": 0.05
+    },
+    {
+      "line": 5,
+      "shot_id": "shot_05",
+      "character_id": "narrator",
+      "text": "Rex roared.",
+      "pre_pause_s": 0.03
+    },
+    {
+      "line": 6,
+      "shot_id": "shot_06",
+      "character_id": "big_rex",
+      "emotion_tag": "[arrogant]",
+      "stability": 0.35,
+      "text": "\"Send his leftovers straight to me!\"",
+      "pre_pause_s": 0.05
+    },
+    {
+      "line": 7,
+      "shot_id": "shot_07",
+      "character_id": "narrator",
+      "text": "By eight ten, a mob jammed Tim's locked gate.",
+      "pre_pause_s": 0.04
+    },
+    {
+      "line": 8,
+      "shot_id": "shot_08",
+      "character_id": "narrator",
+      "text": "Angry drivers flooded straight into Rex's giant warehouse.",
+      "pre_pause_s": 0.04
+    },
+    {
+      "line": 9,
+      "shot_id": "shot_09",
+      "character_id": "narrator",
+      "text": "Rex grinned behind his register while Tim sipped coffee.",
+      "pre_pause_s": 0.04
+    },
+    {
+      "line": 10,
+      "shot_id": "shot_10",
+      "character_id": "narrator",
+      "text": "Hour one, forty drivers flashed photos of Tim's receipt at Rex's counter.",
+      "pre_pause_s": 0.04
+    },
+    {
+      "line": 11,
+      "shot_id": "shot_11",
+      "character_id": "narrator",
+      "text": "Hour two, honking cars jammed three blocks for nine dollar tires.",
+      "pre_pause_s": 0.04
+    },
+    {
+      "line": 12,
+      "shot_id": "shot_12",
+      "character_id": "narrator",
+      "text": "Hour three, Rex took a crowbar to his price match billboard.",
+      "pre_pause_s": 0.04
+    },
+    {
+      "line": 13,
+      "shot_id": "shot_13",
+      "character_id": "big_rex",
+      "emotion_tag": "[panicked, shouting]",
+      "stability": 0.2,
+      "text": "\"Stop selling tires!\"",
+      "pre_pause_s": 0.05
+    },
+    {
+      "line": 13,
+      "shot_id": "shot_13",
+      "character_id": "narrator",
+      "text": "Rex shrieked as fifty phones zoomed in.",
+      "pre_pause_s": 0.03
+    },
+    {
+      "line": 14,
+      "shot_id": "shot_14",
+      "character_id": "narrator",
+      "text": "By sunset, his register bled nearly three hundred thousand dollars.",
+      "pre_pause_s": 0.33
+    },
+    {
+      "line": 15,
+      "shot_id": "shot_15",
+      "character_id": "narrator",
+      "text": "Rex's flagship warehouse slammed its steel shutters dead.",
+      "pre_pause_s": 0.04
+    },
+    {
+      "line": 16,
+      "shot_id": "shot_16",
+      "character_id": "tim",
+      "emotion_tag": "[smug, calm]",
+      "stability": 0.48,
+      "text": "\"Tough day, Rex?\"",
+      "pre_pause_s": 0.05
+    },
+    {
+      "line": 16,
+      "shot_id": "shot_16",
+      "character_id": "narrator",
+      "text": "Tim smirked from across the street.",
+      "pre_pause_s": 0.03
+    },
+    {
+      "line": 17,
+      "shot_id": "shot_17",
+      "character_id": "narrator",
+      "text": "Never wrestle a giant, just drop a marble under his boots.",
+      "pre_pause_s": 0.04
+    },
+    {
+      "line": 18,
+      "shot_id": "shot_18",
+      "character_id": "narrator",
+      "text": "In business, that is Judo Economics.",
+      "pre_pause_s": 0.04
+    },
+    {
+      "line": 19,
+      "shot_id": "shot_19",
+      "character_id": "narrator",
+      "text": "Tim capped his hit at five tires, while Rex bled on fifteen hundred.",
+      "pre_pause_s": 0.04
+    },
+    {
+      "line": 20,
+      "shot_id": "shot_20",
+      "character_id": "narrator",
+      "text": "Turns out, Five-Tire Timmy only ever needed five.",
+      "pre_pause_s": 0.04
+    }
+  ],
+  "shared_math": {
+    "retail_price": 200,
+    "promo_price": 9,
+    "loss_per_tire": "retail_price - promo_price",
+    "tim_tires": 5,
+    "tim_total_loss": "-(tim_tires * loss_per_tire)",
+    "rex_tires": 1500,
+    "rex_total_loss": "-(rex_tires * loss_per_tire)",
+    "leverage_ratio": "round(rex_tires / tim_tires)",
+    "s02_tires_left": "round(tim_tires * (1 - u))",
+    "s02_tires_sold": "tim_tires - s02_tires_left",
+    "s02_loss": "-(s02_tires_sold * loss_per_tire)",
+    "s08_customers": "round(120 * u)",
+    "s11_bleed": "-round(48000 + 64000 * u)",
+    "s11_tires_est": "round(abs(s11_bleed) / loss_per_tire)",
+    "s19_tim_loss": "round(tim_total_loss * min(1, u * 1.4))",
+    "s19_rex_loss": "round(rex_total_loss * u)"
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "line": 1,
+      "tier": 1,
+      "parallax": "spring_push_in",
+      "prompt": "Medium close-up of TIM in his cozy warm-lit tire garage slapping a bright neon yellow '$9' price tag (showing '$200' crossed out in red above bold black '$9') onto a neat stack of five chunky black rubber tires, workbench and wrenches softly lit behind him",
+      "motion_prompt": "Tim smoothly slaps the bright yellow $9 price tag onto the stack of five tires with a confident smirk while warm shop lights glow behind him",
+      "micro_vfx": [
+        {
+          "type": "sparkle_pop",
+          "x": 640,
+          "y": 720,
+          "offset": 0.35,
+          "duration": 1.1
+        }
+      ],
+      "start": 0.0,
+      "duration": 2.9333
+    },
+    {
+      "id": "shot_02",
+      "line": 2,
+      "tier": 3,
+      "transitionIn": "whip_right_blur",
+      "tier3_card": {
+        "card_style": "stock_cutaway",
+        "bg_image": "keyframes_clean/shot_01.png",
+        "header": "TIM'S LOSS-LEADER CAP (5 TIRES)",
+        "animate_delay": 0.08,
+        "finish_frac": 0.74,
+        "bindings": [
+          {
+            "label": "STOCK LEFT",
+            "math_ref": "s02_tires_left",
+            "format": "int",
+            "tone": "teal",
+            "expected_start": 5,
+            "expected_end": 0
+          },
+          {
+            "label": "CAPPED HIT",
+            "math_ref": "s02_loss",
+            "format": "currency",
+            "tone": "danger",
+            "expected_start": 0,
+            "expected_end": -955
+          }
+        ],
+        "progress_bar": {
+          "label": "FIVE TIRES SOLD",
+          "math_ref": "s02_tires_sold",
+          "max_value": 5
+        }
+      },
+      "start": 2.9333,
+      "duration": 3.3333,
+      "cutAt": 2.9333
+    },
+    {
+      "id": "shot_03",
+      "line": 3,
+      "tier": 2,
+      "transitionIn": "whip_left_blur",
+      "parallax": "spring_push_in",
+      "prompt": "Medium shot outside the small brick tire shop at dawn: the ribbed steel roll-up garage door is closed all the way down to the sidewalk and locked securely at its bottom center with a heavy metal padlock latched directly onto a bolted steel door bracket; the mechanic character from the attached cast sheet stands beside the front shop window taping one bright yellow '$9' paper receipt flat against the glass",
+      "start": 6.2667,
+      "duration": 2.8,
+      "cutAt": 6.2667
+    },
+    {
+      "id": "shot_04",
+      "line": 4,
+      "tier": 2,
+      "transitionIn": "whip_right_blur",
+      "parallax": "impact_shake",
+      "prompt": "Tight medium close-up inside a bright large tire warehouse showroom: the red-faced boss character in the dark charcoal gold-trimmed suit and red tie from the attached cast sheet bursts out laughing in surprise while holding a ceramic coffee mug, accidentally spluttering a comical splash of coffee droplets into the air as he looks out the window across the street",
+      "start": 9.0667,
+      "duration": 4.3667,
+      "cutAt": 9.0667
+    },
+    {
+      "id": "shot_05",
+      "line": 5,
+      "tier": 2,
+      "transitionIn": "crash_zoom_blur",
+      "parallax": "spring_pull_back",
+      "prompt": "Wide low-angle dynamic shot inside the giant Mega-Tire warehouse: BIG REX leaning back slapping his belly and roaring with open-mouthed mocking laughter, rows of towering tire racks stretching behind him",
+      "start": 13.4333,
+      "duration": 3.7667,
+      "cutAt": 13.4333
+    },
+    {
+      "id": "shot_06",
+      "line": 6,
+      "tier": 2,
+      "transitionIn": "whip_left_blur",
+      "parallax": "dolly_right",
+      "prompt": "Three-quarter smug over-the-shoulder angle of BIG REX grinning arrogantly and pointing his thumb across the street through the showroom glass toward Tim's tiny locked garage across the road",
+      "start": 17.2,
+      "duration": 2.0,
+      "cutAt": 17.2
+    },
+    {
+      "id": "shot_07",
+      "line": 7,
+      "tier": 2,
+      "transitionIn": "whip_right_blur",
+      "parallax": "impact_shake",
+      "prompt": "Street-level shot of everyday angry drivers shaking TIM's locked chain-link garage gate and pointing impatiently at the yellow receipt taped in the closed shop window",
+      "start": 19.2,
+      "duration": 2.9333,
+      "cutAt": 19.2
+    },
+    {
+      "id": "shot_08",
+      "line": 8,
+      "tier": 3,
+      "transitionIn": "whip_down_blur",
+      "tier3_card": {
+        "card_style": "street_map",
+        "bg_image": "keyframes_clean/shot_03.png",
+        "header": "MEGA-TIRE WAREHOUSE",
+        "animate_delay": 0.08,
+        "finish_frac": 0.74,
+        "bindings": [
+          {
+            "label": "DIVERTED BUYERS",
+            "math_ref": "s08_customers",
+            "format": "plus_int",
+            "tone": "green",
+            "expected_start": 0,
+            "expected_end": 120
+          }
+        ]
+      },
+      "start": 22.1333,
+      "duration": 3.3667,
+      "cutAt": 22.1333
+    },
+    {
+      "id": "shot_09",
+      "line": 9,
+      "tier": 2,
+      "transitionIn": "whip_right_blur",
+      "parallax": "dolly_left",
+      "prompt": "Split-depth cinematic frame: in warm foreground BIG REX greedily rubs his hands behind a shiny vintage brass cash register inside Mega-Tire; visible across the street through the glass window, TIM sits peacefully outside his tiny shop sipping his coffee mug",
+      "micro_vfx": [
+        {
+          "type": "coffee_steam",
+          "x": 750,
+          "y": 650
+        }
+      ],
+      "start": 25.5,
+      "duration": 2.9,
+      "cutAt": 25.5
+    },
+    {
+      "id": "shot_10",
+      "line": 10,
+      "tier": 2,
+      "transitionIn": "whip_left_blur",
+      "parallax": "spring_push_in",
+      "prompt": "Dramatic counter perspective: a wall of outstretched customer hands thrusting glowing smartphone screens displaying Tim's bright yellow '$9' receipt directly into BIG REX's stunned face behind the Mega-Tire counter",
+      "micro_vfx": [
+        {
+          "type": "camera_flash",
+          "offset": 0.35
+        }
+      ],
+      "start": 28.4,
+      "duration": 3.7333,
+      "cutAt": 28.4
+    },
+    {
+      "id": "shot_11",
+      "line": 11,
+      "tier": 3,
+      "transitionIn": "whip_up_blur",
+      "tier3_card": {
+        "card_style": "traffic_grid",
+        "bg_image": "keyframes_clean/shot_10.png",
+        "header": "HOUR 2 \u2014 3-BLOCK TRAFFIC GRIDLOCK",
+        "animate_delay": 0.08,
+        "finish_frac": 0.74,
+        "bindings": [
+          {
+            "label": "WAREHOUSE BLEED",
+            "math_ref": "s11_bleed",
+            "format": "currency",
+            "tone": "danger",
+            "expected_start": -48000,
+            "expected_end": -112000
+          },
+          {
+            "label": "MATCHED TIRES",
+            "math_ref": "s11_tires_est",
+            "format": "int",
+            "tone": "amber",
+            "expected_start": 251,
+            "expected_end": 586
+          }
+        ]
+      },
+      "start": 32.1333,
+      "duration": 3.7,
+      "cutAt": 32.1333
+    },
+    {
+      "id": "shot_12",
+      "line": 12,
+      "tier": 2,
+      "transitionIn": "whip_down_blur",
+      "parallax": "impact_shake",
+      "prompt": "Action shot on the Mega-Tire storefront roof at golden dusk: sweating, red-faced BIG REX perched on a metal ladder frantically prying a fully visible, uncropped glowing neon sign reading 'WE MATCH ANY LOCAL RECEIPT!' in the middle frame band with a red steel crowbar",
+      "start": 35.8333,
+      "duration": 3.0,
+      "cutAt": 35.8333
+    },
+    {
+      "id": "shot_13",
+      "line": 13,
+      "tier": 2,
+      "transitionIn": "crash_zoom_blur",
+      "parallax": "spring_push_in",
+      "prompt": "High-tension comedic reaction close-up: the panicked, wide-eyed red-faced boss character in the dark charcoal gold-trimmed suit and red tie from the attached cast sheet frozen partway up a metal ladder, illuminated by bright camera flashes and dozens of glowing handheld screen lights held up by an excited crowd standing below",
+      "micro_vfx": [
+        {
+          "type": "rec_viewfinder"
+        },
+        {
+          "type": "camera_flash",
+          "offset": 0.3
+        },
+        {
+          "type": "camera_flash",
+          "offset": 0.85
+        }
+      ],
+      "start": 38.8333,
+      "duration": 4.4667,
+      "cutAt": 38.8333
+    },
+    {
+      "id": "shot_14",
+      "line": 14,
+      "tier": 2,
+      "transitionIn": "crash_zoom_blur",
+      "parallax": "impact_shake",
+      "prompt": "Explosive climax close-up on the Mega-Tire counter: the vintage brass cash register short-circuiting and bursting open with red electric sparks, coiled springs, and flying green dollar bills under dramatic dark-teal and red rim light",
+      "start": 43.3,
+      "duration": 3.7667,
+      "cutAt": 43.3
+    },
+    {
+      "id": "shot_15",
+      "line": 15,
+      "tier": 2,
+      "transitionIn": "whip_down_blur",
+      "parallax": "spring_pull_back",
+      "prompt": "Melancholy wide sunset shot outside the Mega-Tire flagship warehouse: heavy corrugated steel security shutters slammed completely shut over the storefront while defeated BIG REX sits slumped on the concrete curb holding his head",
+      "start": 47.0667,
+      "duration": 3.1333,
+      "cutAt": 47.0667
+    },
+    {
+      "id": "shot_16",
+      "line": 16,
+      "tier": 2,
+      "transitionIn": "whip_right_blur",
+      "parallax": "dolly_left",
+      "prompt": "Warm sunset medium shot of TIM leaning calmly outside his tidy little garage raising a steaming ceramic coffee mug in a cool smug toast toward Rex across the street",
+      "micro_vfx": [
+        {
+          "type": "coffee_steam",
+          "x": 620,
+          "y": 640
+        }
+      ],
+      "start": 50.2,
+      "duration": 2.7333,
+      "cutAt": 50.2
+    },
+    {
+      "id": "shot_17",
+      "line": 17,
+      "tier": 2,
+      "transitionIn": "whip_right_blur",
+      "parallax": "spring_push_impact",
+      "prompt": "Dynamic medium shot of panicked BIG REX in dark charcoal gold-trimmed pinstripe suit slipping backward in shock as his boot steps onto one tiny glowing yellow marble on polished wooden floorboards against a dark teal backdrop",
+      "start": 52.9333,
+      "duration": 2.9,
+      "cutAt": 52.9333
+    },
+    {
+      "id": "shot_18",
+      "line": 18,
+      "tier": 3,
+      "transitionIn": "crash_zoom_blur",
+      "tier3_card": {
+        "card_style": "judo_banner",
+        "banner_only": true,
+        "bg_image": "keyframes_clean/shot_17.png",
+        "header": "JUDO ECONOMICS",
+        "bindings": []
+      },
+      "start": 55.8333,
+      "duration": 2.4,
+      "cutAt": 55.8333
+    },
+    {
+      "id": "shot_19",
+      "line": 19,
+      "tier": 3,
+      "transitionIn": "whip_left_blur",
+      "tier3_card": {
+        "card_style": "comparison_split",
+        "header": "TIM (5 TIRES) VS. REX (1,500 TIRES)",
+        "left_bg": "keyframes_clean/shot_01.png",
+        "right_bg": "keyframes_clean/shot_15.png",
+        "animate_delay": 0.08,
+        "finish_frac": 0.74,
+        "bindings": [
+          {
+            "label": "TIM: 5 TIRES",
+            "math_ref": "s19_tim_loss",
+            "format": "currency",
+            "tone": "amber",
+            "expected_start": 0,
+            "expected_end": -955
+          },
+          {
+            "label": "REX: 1,500 TIRES",
+            "math_ref": "s19_rex_loss",
+            "format": "currency",
+            "tone": "danger",
+            "expected_start": 0,
+            "expected_end": -286500
+          }
+        ]
+      },
+      "start": 58.2333,
+      "duration": 3.8667,
+      "cutAt": 58.2333
+    },
+    {
+      "id": "shot_20",
+      "line": 20,
+      "tier": 2,
+      "transitionIn": "whip_right_blur",
+      "parallax": "spring_push_in",
+      "prompt": "Tight charismatic hero close-up of TIM inside his warm garage flipping the bright yellow '$9' tag effortlessly between his fingers and giving a knowing wink straight at the camera",
+      "start": 62.1,
+      "duration": 2.5667,
+      "cutAt": 62.1
+    }
+  ],
+  "huds": [
+    {
+      "id": "hud_04_rex",
+      "shot_id": "shot_04",
+      "title": "",
+      "metric": "BIG REX \u2014 MEGA-TIRE",
+      "top_px": 268,
+      "accent": "#FACC15",
+      "start": 9.1067,
+      "duration": 4.2267
+    },
+    {
+      "id": "hud_05_nick",
+      "shot_id": "shot_05",
+      "title": "",
+      "metric": "\"FIVE-TIRE TIMMY\"",
+      "top_px": 268,
+      "accent": "#EF4444",
+      "start": 13.4733,
+      "duration": 3.6267
+    },
+    {
+      "id": "hud_07_soldout",
+      "shot_id": "shot_07",
+      "title": "8:10 AM",
+      "metric": "SOLD OUT \u2014 LOCKED",
+      "top_px": 268,
+      "accent": "#EF4444",
+      "start": 19.24,
+      "duration": 2.7933
+    },
+    {
+      "id": "hud_10_hr1",
+      "shot_id": "shot_10",
+      "title": "HOUR 1",
+      "metric": "40 PHONE RECEIPTS",
+      "top_px": 268,
+      "accent": "#EF4444",
+      "start": 28.44,
+      "duration": 3.5933
+    },
+    {
+      "id": "hud_12_hr3",
+      "shot_id": "shot_12",
+      "title": "HOUR 3",
+      "metric": "PRYING THE SIGN",
+      "top_px": 268,
+      "accent": "#EF4444",
+      "start": 35.8733,
+      "duration": 2.86
+    },
+    {
+      "id": "hud_14_bleed",
+      "shot_id": "shot_14",
+      "title": "SUNSET DAMAGE",
+      "metric": "-$286,500",
+      "subtitle": "1,500 Tires Matched",
+      "top_px": 268,
+      "accent": "#EF4444",
+      "start": 43.34,
+      "duration": 3.6267
+    },
+    {
+      "id": "hud_15_closed",
+      "shot_id": "shot_15",
+      "title": "",
+      "metric": "CLOSED FOR GOOD",
+      "top_px": 268,
+      "accent": "#EF4444",
+      "start": 47.1067,
+      "duration": 2.9933
+    },
+    {
+      "id": "hud_20_loop",
+      "shot_id": "shot_20",
+      "title": "",
+      "metric": "FIVE-TIRE TIMMY \u2713",
+      "top_px": 268,
+      "accent": "#FACC15",
+      "start": 62.14,
+      "duration": 2.4267
+    }
+  ],
+  "audio_plan": {
+    "crisis_mood": "minor_ticking_tension",
+    "act1_shots": 3,
+    "climax_dropout_shot_id": "shot_13",
+    "climax_dropout_s": 1.5,
+    "voice_tempo": 1.17,
+    "compress_internal_pauses": true,
+    "sfx_cues": [
+      {
+        "shot_id": "shot_01",
+        "category": "rubber_tag_slap",
+        "offset_s": 0.08,
+        "volume": 0.36,
+        "tag": "sfx_rubber_tag"
+      },
+      {
+        "shot_id": "shot_02",
+        "category": "five_cash_dings",
+        "offset_s": 0.16,
+        "volume": 0.32,
+        "tag": "sfx_five_dings"
+      },
+      {
+        "shot_id": "shot_04",
+        "category": "spit_take",
+        "offset_s": 0.55,
+        "volume": 0.34,
+        "tag": "sfx_spit_take"
+      },
+      {
+        "shot_id": "shot_07",
+        "category": "gate_mob_rattle",
+        "offset_s": 0.14,
+        "volume": 0.34,
+        "tag": "sfx_gate_mob"
+      },
+      {
+        "shot_id": "shot_11",
+        "category": "car_horns",
+        "offset_s": 0.16,
+        "volume": 0.3,
+        "tag": "sfx_car_horns"
+      },
+      {
+        "shot_id": "shot_12",
+        "category": "crowbar_snap",
+        "offset_s": 0.22,
+        "volume": 0.34,
+        "tag": "sfx_crowbar_snap"
+      },
+      {
+        "shot_id": "shot_13",
+        "category": "shutter_burst",
+        "end_before_shot_end_s": 0.44,
+        "volume": 0.32,
+        "tag": "sfx_shutter_burst"
+      },
+      {
+        "shot_id": "shot_13",
+        "category": "heartbeat_thump",
+        "in_climax_gap": true,
+        "volume": 0.28,
+        "tag": "sfx_climax_heartbeat"
+      },
+      {
+        "shot_id": "shot_14",
+        "category": "zap_shatter",
+        "offset_s": 0.02,
+        "volume": 0.42,
+        "tag": "sfx_zap_shatter"
+      },
+      {
+        "shot_id": "shot_15",
+        "category": "shutter_slam",
+        "offset_s": 0.14,
+        "volume": 0.38,
+        "tag": "sfx_shutter_slam"
+      }
+    ]
+  },
+  "cuts": [
+    2.9333,
+    6.2667,
+    9.0667,
+    13.4333,
+    17.2,
+    19.2,
+    22.1333,
+    25.5,
+    28.4,
+    32.1333,
+    35.8333,
+    38.8333,
+    43.3,
+    47.0667,
+    50.2,
+    52.9333,
+    55.8333,
+    58.2333,
+    62.1
+  ],
+  "story_dur": 64.6667,
+  "total_dur": 64.7667,
+  "audio": {
+    "voice_rel": "audio/voice.wav",
+    "voice_dur": 64.674,
+    "bgm_rel": "audio/bed_bgm.wav",
+    "dropout_start": 41.78,
+    "dropout_end": 43.28,
+    "act4_drop": 43.3,
+    "sfx": [
+      {
+        "id": "sfx-whip-01",
+        "category": "whip",
+        "variant": "whip_air",
+        "start": 2.8683,
+        "duration": 0.18,
+        "volume": 0.2,
+        "fade_in": 0.01,
+        "fade_out": 0.045,
+        "track_index": 6,
+        "rel": "audio/sfx/sfx_whip_01.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_01.wav"
+      },
+      {
+        "id": "sfx-whip-02",
+        "category": "paper_slide",
+        "variant": "ledger_slide",
+        "start": 6.2017,
+        "duration": 0.26,
+        "volume": 0.2,
+        "fade_in": 0.01,
+        "fade_out": 0.065,
+        "track_index": 6,
+        "rel": "audio/sfx/sfx_whip_02.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_02.wav"
+      },
+      {
+        "id": "sfx-whip-03",
+        "category": "bass_swipe",
+        "variant": "taut_bass_whip",
+        "start": 9.0017,
+        "duration": 0.24,
+        "volume": 0.2,
+        "fade_in": 0.01,
+        "fade_out": 0.06,
+        "track_index": 6,
+        "rel": "audio/sfx/sfx_whip_03.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_03.wav"
+      },
+      {
+        "id": "sfx-whip-04",
+        "category": "wood_thump",
+        "variant": "gavel_slam",
+        "start": 13.3683,
+        "duration": 0.3,
+        "volume": 0.2,
+        "fade_in": 0.01,
+        "fade_out": 0.07,
+        "track_index": 6,
+        "rel": "audio/sfx/sfx_whip_04.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_04.wav"
+      },
+      {
+        "id": "sfx-whip-05",
+        "category": "sign_flip",
+        "variant": "hinge_creak_snap",
+        "start": 17.135,
+        "duration": 0.28,
+        "volume": 0.2,
+        "fade_in": 0.01,
+        "fade_out": 0.07,
+        "track_index": 6,
+        "rel": "audio/sfx/sfx_whip_05.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_05.wav"
+      },
+      {
+        "id": "sfx-whip-06",
+        "category": "whip",
+        "variant": "whip_cloth",
+        "start": 19.135,
+        "duration": 0.18,
+        "volume": 0.2,
+        "fade_in": 0.01,
+        "fade_out": 0.045,
+        "track_index": 6,
+        "rel": "audio/sfx/sfx_whip_06.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_06.wav"
+      },
+      {
+        "id": "sfx-whip-07",
+        "category": "paper_slide",
+        "variant": "paper_flick",
+        "start": 22.0683,
+        "duration": 0.26,
+        "volume": 0.2,
+        "fade_in": 0.01,
+        "fade_out": 0.065,
+        "track_index": 6,
+        "rel": "audio/sfx/sfx_whip_07.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_07.wav"
+      },
+      {
+        "id": "sfx-whip-08",
+        "category": "bass_swipe",
+        "variant": "low_impact_sweep",
+        "start": 25.435,
+        "duration": 0.24,
+        "volume": 0.2,
+        "fade_in": 0.01,
+        "fade_out": 0.06,
+        "track_index": 6,
+        "rel": "audio/sfx/sfx_whip_08.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_08.wav"
+      },
+      {
+        "id": "sfx-whip-09",
+        "category": "wood_thump",
+        "variant": "crate_bump",
+        "start": 28.335,
+        "duration": 0.3,
+        "volume": 0.2,
+        "fade_in": 0.01,
+        "fade_out": 0.07,
+        "track_index": 6,
+        "rel": "audio/sfx/sfx_whip_09.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_09.wav"
+      },
+      {
+        "id": "sfx-whip-10",
+        "category": "sign_flip",
+        "variant": "wood_clack",
+        "start": 32.0683,
+        "duration": 0.28,
+        "volume": 0.2,
+        "fade_in": 0.01,
+        "fade_out": 0.07,
+        "track_index": 6,
+        "rel": "audio/sfx/sfx_whip_10.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_10.wav"
+      },
+      {
+        "id": "sfx-whip-11",
+        "category": "whip",
+        "variant": "whip_paper",
+        "start": 35.7683,
+        "duration": 0.18,
+        "volume": 0.2,
+        "fade_in": 0.01,
+        "fade_out": 0.045,
+        "track_index": 6,
+        "rel": "audio/sfx/sfx_whip_11.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_11.wav"
+      },
+      {
+        "id": "sfx-whip-12",
+        "category": "paper_slide",
+        "variant": "parchment_snap",
+        "start": 38.7683,
+        "duration": 0.26,
+        "volume": 0.2,
+        "fade_in": 0.01,
+        "fade_out": 0.065,
+        "track_index": 6,
+        "rel": "audio/sfx/sfx_whip_12.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_12.wav"
+      },
+      {
+        "id": "sfx-whip-14",
+        "category": "wood_thump",
+        "variant": "gavel_slam",
+        "start": 47.0017,
+        "duration": 0.3,
+        "volume": 0.2,
+        "fade_in": 0.01,
+        "fade_out": 0.07,
+        "track_index": 6,
+        "rel": "audio/sfx/sfx_whip_14.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_14.wav"
+      },
+      {
+        "id": "sfx-whip-15",
+        "category": "sign_flip",
+        "variant": "hinge_creak_snap",
+        "start": 50.135,
+        "duration": 0.28,
+        "volume": 0.2,
+        "fade_in": 0.01,
+        "fade_out": 0.07,
+        "track_index": 6,
+        "rel": "audio/sfx/sfx_whip_15.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_15.wav"
+      },
+      {
+        "id": "sfx-whip-16",
+        "category": "whip",
+        "variant": "whip_paper",
+        "start": 52.8683,
+        "duration": 0.18,
+        "volume": 0.2,
+        "fade_in": 0.01,
+        "fade_out": 0.045,
+        "track_index": 6,
+        "rel": "audio/sfx/sfx_whip_16.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_16.wav"
+      },
+      {
+        "id": "sfx-whip-17",
+        "category": "paper_slide",
+        "variant": "paper_flick",
+        "start": 55.7683,
+        "duration": 0.26,
+        "volume": 0.2,
+        "fade_in": 0.01,
+        "fade_out": 0.065,
+        "track_index": 6,
+        "rel": "audio/sfx/sfx_whip_17.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_17.wav"
+      },
+      {
+        "id": "sfx-whip-18",
+        "category": "bass_swipe",
+        "variant": "low_impact_sweep",
+        "start": 58.1683,
+        "duration": 0.24,
+        "volume": 0.2,
+        "fade_in": 0.01,
+        "fade_out": 0.06,
+        "track_index": 6,
+        "rel": "audio/sfx/sfx_whip_18.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_18.wav"
+      },
+      {
+        "id": "sfx-whip-19",
+        "category": "wood_thump",
+        "variant": "crate_bump",
+        "start": 62.035,
+        "duration": 0.3,
+        "volume": 0.2,
+        "fade_in": 0.01,
+        "fade_out": 0.07,
+        "track_index": 6,
+        "rel": "audio/sfx/sfx_whip_19.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_19.wav"
+      },
+      {
+        "id": "sfx-rubber-tag",
+        "category": "rubber_tag_slap",
+        "variant": "rubber_thud_sticker_slap",
+        "start": 0.08,
+        "duration": 0.62,
+        "volume": 0.36,
+        "fade_in": 0.01,
+        "fade_out": 0.07,
+        "track_index": 5,
+        "rel": "audio/sfx/sfx_rubber_tag.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_rubber_tag.wav"
+      },
+      {
+        "id": "sfx-five-dings",
+        "category": "five_cash_dings",
+        "variant": "five_brass_pings",
+        "start": 3.0933,
+        "duration": 1.45,
+        "volume": 0.32,
+        "fade_in": 0.01,
+        "fade_out": 0.07,
+        "track_index": 5,
+        "rel": "audio/sfx/sfx_five_dings.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_five_dings.wav"
+      },
+      {
+        "id": "sfx-spit-take",
+        "category": "spit_take",
+        "variant": "coffee_spit_spray",
+        "start": 9.6167,
+        "duration": 0.68,
+        "volume": 0.34,
+        "fade_in": 0.01,
+        "fade_out": 0.07,
+        "track_index": 5,
+        "rel": "audio/sfx/sfx_spit_take.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_spit_take.wav"
+      },
+      {
+        "id": "sfx-gate-mob",
+        "category": "gate_mob_rattle",
+        "variant": "iron_gate_crowd",
+        "start": 19.34,
+        "duration": 1.25,
+        "volume": 0.34,
+        "fade_in": 0.01,
+        "fade_out": 0.07,
+        "track_index": 5,
+        "rel": "audio/sfx/sfx_gate_mob.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_gate_mob.wav"
+      },
+      {
+        "id": "sfx-car-horns",
+        "category": "car_horns",
+        "variant": "gridlock_horns_chord",
+        "start": 32.2933,
+        "duration": 1.28,
+        "volume": 0.3,
+        "fade_in": 0.01,
+        "fade_out": 0.07,
+        "track_index": 5,
+        "rel": "audio/sfx/sfx_car_horns.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_car_horns.wav"
+      },
+      {
+        "id": "sfx-crowbar-snap",
+        "category": "crowbar_snap",
+        "variant": "iron_pry_bolt_crack",
+        "start": 36.0533,
+        "duration": 0.95,
+        "volume": 0.34,
+        "fade_in": 0.01,
+        "fade_out": 0.07,
+        "track_index": 5,
+        "rel": "audio/sfx/sfx_crowbar_snap.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_crowbar_snap.wav"
+      },
+      {
+        "id": "sfx-shutter-burst",
+        "category": "shutter_burst",
+        "variant": "paparazzi_shutter_burst",
+        "start": 41.88,
+        "duration": 0.98,
+        "volume": 0.32,
+        "fade_in": 0.01,
+        "fade_out": 0.07,
+        "track_index": 5,
+        "rel": "audio/sfx/sfx_shutter_burst.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_shutter_burst.wav"
+      },
+      {
+        "id": "sfx-climax-heartbeat",
+        "category": "heartbeat_thump",
+        "variant": "muted_pulse_thump",
+        "start": 42.95,
+        "duration": 0.28,
+        "volume": 0.28,
+        "fade_in": 0.01,
+        "fade_out": 0.07,
+        "track_index": 5,
+        "rel": "audio/sfx/sfx_climax_heartbeat.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_climax_heartbeat.wav"
+      },
+      {
+        "id": "sfx-zap-shatter",
+        "category": "zap_shatter",
+        "variant": "register_zap_boom_shatter",
+        "start": 43.32,
+        "duration": 1.45,
+        "volume": 0.42,
+        "fade_in": 0.01,
+        "fade_out": 0.07,
+        "track_index": 5,
+        "rel": "audio/sfx/sfx_zap_shatter.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_zap_shatter.wav"
+      },
+      {
+        "id": "sfx-shutter-slam",
+        "category": "shutter_slam",
+        "variant": "steel_roll_door_crash",
+        "start": 47.2067,
+        "duration": 1.05,
+        "volume": 0.38,
+        "fade_in": 0.01,
+        "fade_out": 0.07,
+        "track_index": 5,
+        "rel": "audio/sfx/sfx_shutter_slam.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_shutter_slam.wav"
+      }
+    ]
+  }
+}

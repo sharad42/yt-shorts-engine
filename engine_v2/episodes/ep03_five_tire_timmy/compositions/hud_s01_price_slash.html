@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; color: #f8fafc; overflow: hidden; }
+    .hud { position: absolute; top: 280px; left: 120px; right: 200px; display: flex; justify-content: center; }
+    .badge { padding: 18px 28px; border-radius: 18px; background: rgba(9, 13, 22, 0.90); border: 4px solid #FACC15; display: flex; align-items: center; gap: 18px; box-shadow: 0 14px 32px rgba(0,0,0,0.65); }
+    .old-wrap { position: relative; font-size: 42px; font-weight: 900; color: #E2E8F0; }
+    .slash { position: absolute; left: -6px; right: -6px; top: 50%; height: 7px; background: #EF4444; transform: rotate(-14deg); border-radius: 4px; transform-origin: left center; }
+    .arrow { font-size: 40px; font-weight: 900; color: #FACC15; }
+    .new-p { font-size: 56px; font-weight: 900; color: #FACC15; text-shadow: 0 4px 0 #090D16; }
+  </style>
+  <div id="root" data-composition-id="hud_s01_price_slash" data-width="1080" data-height="1920">
+    <div id="hud_s01_price_slash-clip" class="clip" data-start="0" data-duration="2.5333" data-track-index="0" style="position: absolute; inset: 0;">
+      <div class="hud"><div id="s01-card" class="badge"><div class="old-wrap">$200<div id="s01-slash" class="slash"></div></div><div class="arrow">-></div><div id="s01-new" class="new-p">$9</div></div></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s01-card", { opacity: 0, scale: 0.85, y: -14 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.22, ease: "back.out(1.6)" }, 0.02);
+    tl.fromTo("#s01-slash", { scaleX: 0 }, { scaleX: 1, duration: 0.24, ease: "power3.out" }, 0.20);
+    tl.fromTo("#s01-new", { scale: 0.7 }, { scale: 1.12, duration: 0.20, ease: "back.out(2.0)" }, 0.36);
+    tl.to("#s01-new", { scale: 1.0, duration: 0.20 }, 0.56);
+    tl.to("#s01-card", { opacity: 0, duration: 0.09 }, 2.433);
+    window.__timelines["hud_s01_price_slash"] = tl;
+  </script>
+</template>
+</html>

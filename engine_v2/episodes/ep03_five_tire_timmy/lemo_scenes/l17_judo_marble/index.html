@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>L17 — Judo Marble Physics Diagram: Giant Flips on Tiny Marble</title>
+  <link rel="stylesheet" href="/core/fonts/fonts.css" />
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #e9d9b9; }
+    canvas { display: block; width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <script type="module">
+    import { clamp, lerp, seg, eo, spring, mulberry } from '/core/lib.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const W = innerWidth || 1080;
+    const H = innerHeight || 1920;
+    const durParam = parseFloat(params.get('dur') || '3.1');
+    window.DUR = Number.isFinite(durParam) && durParam > 0 ? durParam : 3.1;
+
+    const canvas = document.getElementById('c');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    const rand = mulberry(31701);
+    const fibers = Array.from({ length: 240 }, () => ({
+      x: rand() * W, y: rand() * H, l: 10 + rand() * 28, a: rand() * Math.PI * 2, op: 0.04 + rand() * 0.07
+    }));
+
+    function drawGiant(cx, cy, ang, stride) {
+      ctx.save();
+      // Center-of-mass pivot (torso center) at (0,0); feet extend to +172, head top to -172!
+      ctx.translate(cx, cy);
+      ctx.rotate(ang);
+      ctx.translate(0, 172);
+      // Giant muscular red silhouette with thick #090D16 toon ink outline
+      ctx.fillStyle = '#B91C1C';
+      ctx.strokeStyle = '#090D16';
+      ctx.lineWidth = 8;
+      ctx.lineJoin = 'round';
+      // Legs
+      ctx.save();
+      ctx.translate(-32, -80);
+      ctx.rotate(stride);
+      ctx.fillRect(-20, 0, 40, 88);
+      ctx.strokeRect(-20, 0, 40, 88);
+      ctx.fillStyle = '#1E293B';
+      ctx.fillRect(-22, 74, 54, 24);
+      ctx.strokeRect(-22, 74, 54, 24);
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(32, -80);
+      ctx.rotate(-stride);
+      ctx.fillStyle = '#991B1B';
+      ctx.fillRect(-20, 0, 40, 88);
+      ctx.strokeRect(-20, 0, 40, 88);
+      ctx.fillStyle = '#1E293B';
+      ctx.fillRect(-22, 74, 54, 24);
+      ctx.strokeRect(-22, 74, 54, 24);
+      ctx.restore();
+
+      // Massive barrel chest
+      ctx.fillStyle = '#DC2626';
+      ctx.beginPath();
+      ctx.roundRect(-84, -245, 168, 175, 28);
+      ctx.fill();
+      ctx.stroke();
+
+      // Charging shoulder/arm
+      ctx.fillStyle = '#B91C1C';
+      ctx.beginPath();
+      ctx.roundRect(52, -225, 62, 118, 20);
+      ctx.fill();
+      ctx.stroke();
+
+      // Head
+      ctx.fillStyle = '#EF4444';
+      ctx.beginPath(); ctx.arc(10, -290, 48, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      // Angry brow
+      ctx.fillStyle = '#FEF08A';
+      ctx.beginPath(); ctx.arc(28, -295, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    window.render = function render(t) {
+      const p = clamp(t / window.DUR, 0, 1);
+
+      // Warm tactile studio backdrop (zero empty dark grid!)
+      const bg = ctx.createRadialGradient(W * 0.5, H * 0.45, 110, W * 0.5, H * 0.5, 1150);
+      bg.addColorStop(0, '#F6EAD2');
+      bg.addColorStop(0.62, '#DFC496');
+      bg.addColorStop(1, '#AE8A54');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      fibers.forEach((f) => {
+        ctx.strokeStyle = `rgba(92, 52, 18, ${f.op})`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(f.x, f.y);
+        ctx.lineTo(f.x + Math.cos(f.a) * f.l, f.y + Math.sin(f.a) * f.l);
+        ctx.stroke();
+      });
+
+      // Continuous kinetic camera push + impact shake
+      const impactP = seg(p, 0.36, 0.58);
+      const shake = (p >= 0.36 && p <= 0.62) ? (1 - impactP) * 14 : 0;
+      const sx = Math.sin(t * 68) * shake;
+      const sy = Math.cos(t * 60) * shake * 0.6;
+      const camScale = lerp(1.0, 1.08, eo(p));
+
+      ctx.save();
+      ctx.translate(W * 0.5 + sx, H * 0.44 + sy);
+      ctx.scale(camScale, camScale);
+      ctx.translate(-W * 0.5, -H * 0.44);
+
+      const floorY = 985;
+      // Studio floor platform & warm wood trim (cleanly above bottom: 690px caption zone!)
+      ctx.fillStyle = '#78350F';
+      ctx.fillRect(90, floorY, 840, 26);
+      ctx.strokeStyle = '#090D16';
+      ctx.lineWidth = 5;
+      ctx.strokeRect(90, floorY, 840, 26);
+
+      // Tiny Glowing Yellow Marble sitting cleanly on floor at x=470
+      const mx = 470, my = floorY - 18;
+      const pulse = 1 + Math.sin(t * 10) * 0.12;
+      const mg = ctx.createRadialGradient(mx, my, 4, mx, my, 52 * pulse);
+      mg.addColorStop(0, 'rgba(250, 204, 21, 0.92)');
+      mg.addColorStop(1, 'rgba(250, 204, 21, 0)');
+      ctx.fillStyle = mg;
+      ctx.beginPath(); ctx.arc(mx, my, 52 * pulse, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#FACC15';
+      ctx.strokeStyle = '#090D16';
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(mx, my, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(mx - 5, my - 5, 5, 0, Math.PI * 2); ctx.fill();
+
+      // Phase 1 (0..0.36): Giant charges from left toward marble; Phase 2 (0.36..0.82): Flips 180 deg ABOVE floor!
+      let gx, gy, gang, gstride;
+      if (p < 0.36) {
+        const u = p / 0.36;
+        gx = lerp(225, mx - 24, u);
+        gy = floorY - 172;
+        gang = lerp(0.10, 0.16, u);
+        gstride = Math.sin(u * Math.PI * 4) * 0.45;
+      } else {
+        const u = clamp((p - 0.36) / 0.46, 0, 1);
+        const arc = Math.sin(u * Math.PI);
+        gx = lerp(mx - 24, 695, eo(u));
+        gy = (floorY - 172) - arc * 220;
+        gang = lerp(0.16, Math.PI - 0.04, eo(u));
+        gstride = 0.25;
+      }
+
+      // Ground contact shadow
+      ctx.fillStyle = 'rgba(28, 16, 6, 0.28)';
+      ctx.beginPath(); ctx.ellipse(gx, floorY + 6, 86, 14, 0, 0, Math.PI * 2); ctx.fill();
+
+      drawGiant(gx, gy, gang, gstride);
+
+      // Curved Golden Physics Force Arc showing giant's OWN WEIGHT flipping 180 deg with crisp arrowhead
+      if (p > 0.32) {
+        const arcP = clamp((p - 0.32) / 0.35, 0, 1);
+        const a0 = Math.PI * 1.15;
+        const a1 = lerp(a0, Math.PI * 1.88, eo(arcP));
+        const axc = mx + 100, ayc = floorY - 270, ar = 225;
+        ctx.save();
+        ctx.strokeStyle = '#B91C1C';
+        ctx.lineWidth = 10;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(axc, ayc, ar, a0, a1);
+        ctx.stroke();
+        if (arcP > 0.45) {
+          const ax = axc + Math.cos(a1) * ar;
+          const ay = ayc + Math.sin(a1) * ar;
+          const tanA = a1 + Math.PI * 0.5;
+          ctx.translate(ax, ay);
+          ctx.rotate(tanA);
+          ctx.fillStyle = '#B91C1C';
+          ctx.beginPath();
+          ctx.moveTo(18, 0);
+          ctx.lineTo(-14, -15);
+          ctx.lineTo(-14, 15);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Impact dust puffs at floor landing (p > 0.72)
+      if (p > 0.72) {
+        const dp = clamp((p - 0.72) / 0.25, 0, 1);
+        [-60, 0, 65].forEach((ox, idx) => {
+          ctx.fillStyle = `rgba(254, 243, 199, ${0.75 * (1 - dp)})`;
+          ctx.beginPath();
+          ctx.arc(695 + ox * (1 + dp * 0.5), floorY - 14 - dp * 28, 24 + dp * 18, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      ctx.restore();
+
+      const vig = ctx.createRadialGradient(W * 0.5, H * 0.45, 340, W * 0.5, H * 0.5, 1140);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(28, 16, 6, 0.55)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, W, H);
+    };
+
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      window.render(0);
+      window.READY = true;
+    });
+  </script>
+</body>
+</html>

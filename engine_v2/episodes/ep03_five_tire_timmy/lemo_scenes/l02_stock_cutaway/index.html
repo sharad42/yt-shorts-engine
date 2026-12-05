@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>L02 — Tim's Garage Cutaway: 5 Tires Popping Off Shelf (-$955)</title>
+  <link rel="stylesheet" href="/core/fonts/fonts.css" />
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #1c120c; }
+    canvas { display: block; width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <script type="module">
+    import { clamp, lerp, seg, eo, spring, mulberry } from '/core/lib.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const W = innerWidth || 1080;
+    const H = innerHeight || 1920;
+    const durParam = parseFloat(params.get('dur') || '3.55');
+    window.DUR = Number.isFinite(durParam) && durParam > 0 ? durParam : 3.55;
+
+    const canvas = document.getElementById('c');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    const rand = mulberry(30201);
+    const grains = Array.from({ length: 120 }, () => ({
+      x: rand() * W, y: rand() * H, w: 40 + rand() * 180, a: 0.04 + rand() * 0.08
+    }));
+
+    function drawVectorTire(cx, cy, r, alpha, scale, popGlow) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+      ctx.globalAlpha = alpha;
+      if (popGlow > 0) {
+        const g = ctx.createRadialGradient(0, 0, r * 0.4, 0, 0, r * 1.9);
+        g.addColorStop(0, `rgba(250, 204, 21, ${0.72 * popGlow})`);
+        g.addColorStop(1, 'rgba(250, 204, 21, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(0, 0, r * 1.9, 0, Math.PI * 2); ctx.fill();
+      }
+      // Outer tire rubber ring
+      ctx.fillStyle = '#181C24';
+      ctx.strokeStyle = '#FACC15';
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      // Tread grooves
+      ctx.strokeStyle = '#090D16';
+      ctx.lineWidth = 5;
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * (r * 0.72), Math.sin(a) * (r * 0.72));
+        ctx.lineTo(Math.cos(a) * (r * 0.98), Math.sin(a) * (r * 0.98));
+        ctx.stroke();
+      }
+      // Inner rim hub
+      ctx.fillStyle = '#94A3B8';
+      ctx.strokeStyle = '#090D16';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.44, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1E293B';
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.16, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    window.render = function render(t) {
+      const p = clamp(t / window.DUR, 0, 1);
+
+      // Warm workshop garage backdrop (clear contrast, zero dark smear)
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#362115');
+      bg.addColorStop(0.5, '#59331C');
+      bg.addColorStop(1, '#24140B');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Continuous kinetic camera push + brisk lateral dolly across cutaway (crisp pixel flow)
+      const camScale = lerp(0.92, 1.18, eo(p));
+      const camX = lerp(-68, 68, eo(p));
+      const camY = lerp(34, -32, p);
+
+      ctx.save();
+      ctx.translate(W * 0.5 + camX, H * 0.45 + camY);
+      ctx.scale(camScale, camScale);
+      ctx.translate(-W * 0.5, -H * 0.45);
+
+      // Sweeping overhead diagonal garage lamp beams (keeps background organically alive)
+      const sweepX = lerp(100, 980, p);
+      const lamp = ctx.createRadialGradient(sweepX, 260, 40, sweepX, 680, 980);
+      lamp.addColorStop(0, 'rgba(250, 204, 21, 0.36)');
+      lamp.addColorStop(0.5, 'rgba(251, 146, 60, 0.16)');
+      lamp.addColorStop(1, 'rgba(250, 204, 21, 0)');
+      ctx.fillStyle = lamp;
+      ctx.fillRect(-160, -160, W + 320, H + 320);
+
+      grains.forEach((g, gi) => {
+        const shift = ((p * 420 + gi * 23) % 420) - 210;
+        ctx.fillStyle = `rgba(255, 220, 180, ${Math.min(0.28, g.a * 2.2)})`;
+        ctx.fillRect(g.x + shift, g.y, g.w, 5);
+      });
+      ctx.strokeStyle = 'rgba(250, 204, 21, 0.24)';
+      ctx.lineWidth = 4;
+      for (let x = -180 + (p * 320) % 90; x < W + 180; x += 90) {
+        ctx.beginPath(); ctx.moveTo(x, -120); ctx.lineTo(x, H + 120); ctx.stroke();
+      }
+      // Silhouette garage racks behind cutaway (upper & lower ambient detail)
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.42)';
+      ctx.fillRect(90, 220, 900, 16);
+      ctx.fillRect(90, 1185, 900, 20);
+      for (let rx = 140; rx <= 880; rx += 185) {
+        ctx.beginPath(); ctx.arc(rx, 1135, 42, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Dimmed background cutaway schematic card (occupies mid-zone safely between HUD & captions)
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+      ctx.strokeStyle = 'rgba(250, 204, 21, 0.35)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(105, 470, 790, 585, 22);
+      ctx.fill();
+      ctx.stroke();
+
+      // Cutaway Schematic Blueprint Header inside panel (well-separated left/right labels, zero overlap!)
+      ctx.fillStyle = '#FEF08A';
+      ctx.font = '700 26px "Fredoka", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText("TIM'S STOCK SHELF", 146, 528);
+      ctx.fillStyle = '#F87171';
+      ctx.font = '700 24px "Fredoka", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('COST $200  ·  SOLD $9', 856, 528);
+
+      // Wooden Stock Shelf Beam
+      const shelfY = 790;
+      ctx.fillStyle = '#92400E';
+      ctx.strokeStyle = '#090D16';
+      ctx.lineWidth = 5;
+      ctx.fillRect(150, shelfY, 690, 28);
+      ctx.strokeRect(150, shelfY, 690, 28);
+
+      // Shelf Brackets
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(190, shelfY + 28, 22, 65);
+      ctx.fillRect(778, shelfY + 28, 22, 65);
+
+      // 5 Glowing Tire Silhouettes popping off shelf one-by-one!
+      const tireSlots = [225, 360, 495, 630, 765];
+      tireSlots.forEach((tx, idx) => {
+        const popStart = 0.12 + idx * 0.14;
+        const popP = seg(p, popStart, popStart + 0.13);
+        const slotY = shelfY - 58;
+
+        // Dotted empty silhouette slot underneath
+        ctx.save();
+        ctx.setLineDash([7, 6]);
+        ctx.strokeStyle = 'rgba(250, 204, 21, 0.45)';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(tx, slotY, 50, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+
+        if (popP < 1.0) {
+          const liftY = slotY - eo(popP) * 145;
+          const sc = popP > 0 ? lerp(1.0, 1.32, Math.sin(popP * Math.PI)) : 1.0;
+          const al = 1.0 - Math.pow(popP, 1.8);
+          drawVectorTire(tx, liftY, 52, al, sc, 1.0 - popP * 0.4);
+        }
+
+        // Loss badge popping under each tire slot (-$191 per tire!)
+        if (popP > 0.2) {
+          const badgeA = clamp((popP - 0.2) * 3, 0, 1);
+          ctx.save();
+          ctx.globalAlpha = badgeA;
+          ctx.fillStyle = '#7F1D1D';
+          ctx.strokeStyle = '#EF4444';
+          ctx.lineWidth = 3;
+          ctx.fillRect(tx - 46, shelfY + 54, 92, 40);
+          ctx.strokeRect(tx - 46, shelfY + 54, 92, 40);
+          ctx.fillStyle = '#FECACA';
+          ctx.font = '700 24px "Lilita One", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('-$191', tx, shelfY + 82);
+          ctx.restore();
+        }
+      });
+
+      // Summary Ledger Bar at bottom of cutaway (above bottom: 690px caption zone!)
+      const lossCount = Math.min(5, Math.floor(clamp((p - 0.10) / 0.72, 0, 1) * 5.4));
+      const totalLoss = lossCount * 191;
+      ctx.fillStyle = 'rgba(127, 29, 29, 0.85)';
+      ctx.strokeStyle = '#F87171';
+      ctx.lineWidth = 4;
+      ctx.fillRect(150, 932, 690, 74);
+      ctx.strokeRect(150, 932, 690, 74);
+      ctx.fillStyle = '#FEE2E2';
+      ctx.font = '700 30px "Fredoka", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(`5 TIRES × -$191 LOSS EACH =`, 178, 978);
+      ctx.fillStyle = '#FACC15';
+      ctx.font = '700 40px "Lilita One", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(`-$${totalLoss}`, 812, 982);
+
+      ctx.restore();
+
+      // Atmospheric spotlight vignette
+      const vig = ctx.createRadialGradient(W * 0.5, H * 0.45, 320, W * 0.5, H * 0.5, 1140);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(6, 9, 20, 0.65)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, W, H);
+    };
+
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      window.render(0);
+      window.READY = true;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1676 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "bgmTrack": "upbeat_lofi.wav",
+  "bgmVolume": 0.0,
+  "appendThumbnailFrames": false,
+  "shots": [
+    {
+      "id": "shot-01-l01-tag-slap",
+      "startFrame": 0,
+      "endFrame": 90,
+      "environment": "tim_garage_interior",
+      "lighting": {
+        "skyTop": "#1E140E",
+        "skyBottom": "#5C2D16",
+        "fogColor": "#2D160B",
+        "fogDensity": 0.008,
+        "moonVisible": false,
+        "sunriseProgress": 0.38
+      },
+      "camera": {
+        "from": [
+          -0.15,
+          1.56,
+          3.85
+        ],
+        "to": [
+          0.12,
+          1.48,
+          2.95
+        ],
+        "lookAtFrom": [
+          -0.02,
+          1.25,
+          0.16
+        ],
+        "lookAtTo": [
+          0.05,
+          1.22,
+          0.18
+        ],
+        "fov": 46,
+        "shakeIntensity": 0.02,
+        "keyframes": [
+          {
+            "u": 0.0,
+            "pos": [
+              -0.15,
+              1.58,
+              3.88
+            ],
+            "lookAt": [
+              -0.02,
+              1.26,
+              0.16
+            ],
+            "fov": 48
+          },
+          {
+            "u": 0.38,
+            "pos": [
+              0.05,
+              1.5,
+              3.05
+            ],
+            "lookAt": [
+              0.02,
+              1.22,
+              0.18
+            ],
+            "fov": 45,
+            "spring": true
+          },
+          {
+            "u": 1.0,
+            "pos": [
+              0.15,
+              1.48,
+              2.85
+            ],
+            "lookAt": [
+              0.06,
+              1.2,
+              0.18
+            ],
+            "fov": 43
+          }
+        ]
+      },
+      "foregroundSlots": [
+        {
+          "kind": "wrench",
+          "side": "left",
+          "scale": 1.0
+        }
+      ],
+      "actors": [
+        {
+          "id": "tim-l01",
+          "role": "tim_mechanic",
+          "mood": "smug",
+          "action": "slap_tag",
+          "pose": "smirk",
+          "startPos": [
+            -0.46,
+            0.0,
+            0.16
+          ],
+          "endPos": [
+            -0.46,
+            0.0,
+            0.16
+          ],
+          "rotationY": 0.32,
+          "heldProp": "price_tag_9",
+          "floorY": 0.0
+        }
+      ]
+    },
+    {
+      "id": "shot-03-l03-receipt-clue",
+      "startFrame": 90,
+      "endFrame": 178,
+      "environment": "tim_garage_exterior",
+      "lighting": {
+        "skyTop": "#0F2942",
+        "skyBottom": "#38BDF8",
+        "fogColor": "#1E293B",
+        "fogDensity": 0.008,
+        "moonVisible": false,
+        "sunriseProgress": 0.42
+      },
+      "camera": {
+        "from": [
+          0.25,
+          1.62,
+          2.35
+        ],
+        "to": [
+          0.78,
+          1.68,
+          0.72
+        ],
+        "lookAtFrom": [
+          0.68,
+          1.48,
+          -1.75
+        ],
+        "lookAtTo": [
+          1.05,
+          1.66,
+          -1.92
+        ],
+        "fov": 48,
+        "shakeIntensity": 0.015,
+        "keyframes": [
+          {
+            "u": 0.0,
+            "pos": [
+              0.22,
+              1.6,
+              2.42
+            ],
+            "lookAt": [
+              0.65,
+              1.46,
+              -1.75
+            ],
+            "fov": 49
+          },
+          {
+            "u": 0.52,
+            "pos": [
+              0.58,
+              1.65,
+              1.32
+            ],
+            "lookAt": [
+              0.92,
+              1.58,
+              -1.88
+            ],
+            "fov": 46,
+            "spring": true
+          },
+          {
+            "u": 1.0,
+            "pos": [
+              0.85,
+              1.7,
+              0.58
+            ],
+            "lookAt": [
+              1.14,
+              1.7,
+              -1.95
+            ],
+            "fov": 43,
+            "spring": true
+          }
+        ]
+      },
+      "foregroundSlots": [
+        {
+          "kind": "crate",
+          "side": "left",
+          "label": "SHOP",
+          "scale": 0.85
+        }
+      ],
+      "actors": [
+        {
+          "id": "tim-l03",
+          "role": "tim_mechanic",
+          "mood": "thinking",
+          "action": "tape_receipt",
+          "pose": "eyebrow_squash",
+          "startPos": [
+            0.35,
+            0.16,
+            -1.42
+          ],
+          "endPos": [
+            0.25,
+            0.16,
+            -1.36
+          ],
+          "rotationY": 0.22,
+          "heldProp": "yellow_receipt",
+          "floorY": 0.16
+        }
+      ]
+    },
+    {
+      "id": "shot-04-l04-rex-spit",
+      "startFrame": 178,
+      "endFrame": 288,
+      "environment": "mega_tire_showroom",
+      "lighting": {
+        "skyTop": "#0F172A",
+        "skyBottom": "#334155",
+        "fogColor": "#1E293B",
+        "fogDensity": 0.006,
+        "moonVisible": false,
+        "sunriseProgress": 0.45
+      },
+      "camera": {
+        "from": [
+          -0.35,
+          1.62,
+          2.75
+        ],
+        "to": [
+          0.22,
+          1.58,
+          2.15
+        ],
+        "lookAtFrom": [
+          0.0,
+          1.38,
+          0.0
+        ],
+        "lookAtTo": [
+          0.0,
+          1.42,
+          0.0
+        ],
+        "fov": 46,
+        "shakeIntensity": 0.12,
+        "keyframes": [
+          {
+            "u": 0.0,
+            "pos": [
+              -0.35,
+              1.62,
+              2.85
+            ],
+            "lookAt": [
+              0.0,
+              1.38,
+              0.0
+            ],
+            "fov": 48
+          },
+          {
+            "u": 0.45,
+            "pos": [
+              0.05,
+              1.55,
+              2.05
+            ],
+            "lookAt": [
+              0.0,
+              1.42,
+              0.0
+            ],
+            "fov": 42,
+            "spring": true
+          },
+          {
+            "u": 1.0,
+            "pos": [
+              0.24,
+              1.6,
+              2.35
+            ],
+            "lookAt": [
+              0.0,
+              1.4,
+              0.0
+            ],
+            "fov": 45,
+            "roll": 0.04
+          }
+        ]
+      },
+      "foregroundSlots": [
+        {
+          "kind": "espresso_cup",
+          "side": "right",
+          "scale": 1.0
+        }
+      ],
+      "actors": [
+        {
+          "id": "rex-l04",
+          "role": "big_rex",
+          "mood": "celebrating",
+          "action": "spit_coffee",
+          "pose": "mocking_laugh",
+          "talking": true,
+          "startPos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "endPos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotationY": 0.05,
+          "heldProp": "coffee_mug",
+          "floorY": 0.0
+        }
+      ]
+    },
+    {
+      "id": "shot-05-l05-l06-rex-mockery",
+      "startFrame": 288,
+      "endFrame": 449,
+      "environment": "mega_tire_showroom",
+      "lighting": {
+        "skyTop": "#0F172A",
+        "skyBottom": "#334155",
+        "fogColor": "#1E293B",
+        "fogDensity": 0.006,
+        "moonVisible": false,
+        "sunriseProgress": 0.45
+      },
+      "camera": {
+        "from": [
+          0.25,
+          1.55,
+          2.65
+        ],
+        "to": [
+          -0.28,
+          1.62,
+          1.95
+        ],
+        "lookAtFrom": [
+          0.0,
+          1.36,
+          0.0
+        ],
+        "lookAtTo": [
+          -0.05,
+          1.42,
+          -0.1
+        ],
+        "fov": 46,
+        "shakeIntensity": 0.04,
+        "keyframes": [
+          {
+            "u": 0.0,
+            "pos": [
+              0.28,
+              1.55,
+              2.72
+            ],
+            "lookAt": [
+              0.0,
+              1.35,
+              0.0
+            ],
+            "fov": 47,
+            "roll": -0.05
+          },
+          {
+            "u": 0.42,
+            "pos": [
+              -0.08,
+              1.52,
+              2.2
+            ],
+            "lookAt": [
+              0.0,
+              1.4,
+              0.0
+            ],
+            "fov": 44,
+            "roll": 0.06,
+            "spring": true
+          },
+          {
+            "u": 0.72,
+            "pos": [
+              -0.22,
+              1.6,
+              2.02
+            ],
+            "lookAt": [
+              -0.05,
+              1.42,
+              -0.1
+            ],
+            "fov": 42,
+            "roll": -0.04,
+            "spring": true
+          },
+          {
+            "u": 1.0,
+            "pos": [
+              -0.32,
+              1.64,
+              1.88
+            ],
+            "lookAt": [
+              -0.08,
+              1.42,
+              -0.1
+            ],
+            "fov": 41,
+            "roll": 0.03
+          }
+        ]
+      },
+      "foregroundSlots": [
+        {
+          "kind": "espresso_cup",
+          "side": "left",
+          "scale": 1.05
+        }
+      ],
+      "actors": [
+        {
+          "id": "rex-l05",
+          "role": "big_rex",
+          "mood": "celebrating",
+          "action": "laugh_back",
+          "poseBeats": [
+            {
+              "u": 0.0,
+              "pose": "mocking_laugh",
+              "mood": "celebrating"
+            },
+            {
+              "u": 0.56,
+              "pose": "smirk",
+              "mood": "smug"
+            }
+          ],
+          "poseBlendFrames": 8,
+          "talking": true,
+          "startPos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "endPos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotationY": -0.1,
+          "floorY": 0.0
+        }
+      ]
+    },
+    {
+      "id": "shot-07-l07-mob-gate",
+      "startFrame": 449,
+      "endFrame": 540,
+      "environment": "tim_garage_exterior",
+      "lighting": {
+        "skyTop": "#0F2942",
+        "skyBottom": "#38BDF8",
+        "fogColor": "#1E293B",
+        "fogDensity": 0.008,
+        "moonVisible": false,
+        "sunriseProgress": 0.42
+      },
+      "camera": {
+        "from": [
+          1.35,
+          1.72,
+          1.85
+        ],
+        "to": [
+          0.45,
+          1.66,
+          2.05
+        ],
+        "lookAtFrom": [
+          -0.2,
+          1.42,
+          -1.65
+        ],
+        "lookAtTo": [
+          0.25,
+          1.46,
+          -1.8
+        ],
+        "fov": 50,
+        "shakeIntensity": 0.03,
+        "keyframes": [
+          {
+            "u": 0.0,
+            "pos": [
+              1.35,
+              1.72,
+              1.85
+            ],
+            "lookAt": [
+              -0.2,
+              1.42,
+              -1.65
+            ],
+            "fov": 50
+          },
+          {
+            "u": 0.55,
+            "pos": [
+              0.85,
+              1.68,
+              1.95
+            ],
+            "lookAt": [
+              0.02,
+              1.44,
+              -1.75
+            ],
+            "fov": 48,
+            "spring": true
+          },
+          {
+            "u": 1.0,
+            "pos": [
+              0.42,
+              1.66,
+              2.08
+            ],
+            "lookAt": [
+              0.25,
+              1.46,
+              -1.82
+            ],
+            "fov": 46
+          }
+        ]
+      },
+      "crowds": [
+        {
+          "id": "mob-drivers",
+          "type": "angry_drivers",
+          "count": 9,
+          "origin": [
+            -1.05,
+            0.16,
+            -1.8
+          ],
+          "spread": [
+            2.4,
+            0.75
+          ],
+          "facingY": 3.1
+        }
+      ],
+      "actors": [
+        {
+          "id": "drv-1",
+          "role": "angry_driver",
+          "mood": "angry",
+          "action": "grip_railing",
+          "pose": "furious_slam",
+          "startPos": [
+            -0.82,
+            0.16,
+            -1.48
+          ],
+          "endPos": [
+            -0.82,
+            0.16,
+            -1.48
+          ],
+          "rotationY": 2.35,
+          "floorY": 0.16
+        },
+        {
+          "id": "drv-2",
+          "role": "angry_driver",
+          "mood": "thinking",
+          "action": "talk_gesticulate",
+          "pose": "eyebrow_squash",
+          "startPos": [
+            0.52,
+            0.16,
+            -1.35
+          ],
+          "endPos": [
+            0.58,
+            0.16,
+            -1.35
+          ],
+          "rotationY": 1.95,
+          "floorY": 0.16
+        }
+      ]
+    },
+    {
+      "id": "shot-09-l09-split-depth",
+      "startFrame": 540,
+      "endFrame": 643,
+      "environment": "mega_tire_showroom",
+      "lighting": {
+        "skyTop": "#0F172A",
+        "skyBottom": "#334155",
+        "fogColor": "#1E293B",
+        "fogDensity": 0.006,
+        "moonVisible": false,
+        "sunriseProgress": 0.45
+      },
+      "camera": {
+        "from": [
+          0.18,
+          1.54,
+          2.75
+        ],
+        "to": [
+          -0.08,
+          1.5,
+          2.55
+        ],
+        "lookAtFrom": [
+          -0.05,
+          1.28,
+          -0.9
+        ],
+        "lookAtTo": [
+          -0.22,
+          1.24,
+          -2.5
+        ],
+        "fov": 48,
+        "shakeIntensity": 0.015,
+        "keyframes": [
+          {
+            "u": 0.0,
+            "pos": [
+              0.18,
+              1.54,
+              2.75
+            ],
+            "lookAt": [
+              -0.05,
+              1.28,
+              -0.9
+            ],
+            "fov": 48
+          },
+          {
+            "u": 0.5,
+            "pos": [
+              0.05,
+              1.52,
+              2.65
+            ],
+            "lookAt": [
+              -0.14,
+              1.26,
+              -1.7
+            ],
+            "fov": 47,
+            "spring": true
+          },
+          {
+            "u": 1.0,
+            "pos": [
+              -0.08,
+              1.5,
+              2.55
+            ],
+            "lookAt": [
+              -0.22,
+              1.24,
+              -2.5
+            ],
+            "fov": 46
+          }
+        ]
+      },
+      "actors": [
+        {
+          "id": "rex-l09",
+          "role": "big_rex",
+          "mood": "smug",
+          "action": "rub_hands",
+          "pose": "smirk",
+          "startPos": [
+            0.34,
+            0.0,
+            -0.35
+          ],
+          "endPos": [
+            0.34,
+            0.0,
+            -0.35
+          ],
+          "rotationY": -0.22,
+          "floorY": 0.0
+        },
+        {
+          "id": "tim-l09",
+          "role": "tim_mechanic",
+          "mood": "smug",
+          "action": "sip_coffee_toast",
+          "pose": "smirk",
+          "startPos": [
+            -1.38,
+            0.16,
+            -6.05
+          ],
+          "endPos": [
+            -1.38,
+            0.16,
+            -6.05
+          ],
+          "rotationY": 0.22,
+          "heldProp": "coffee_mug",
+          "floorY": 0.16
+        }
+      ]
+    },
+    {
+      "id": "shot-10-l10-phones-counter",
+      "startFrame": 643,
+      "endFrame": 779,
+      "environment": "mega_tire_showroom",
+      "lighting": {
+        "skyTop": "#0F172A",
+        "skyBottom": "#334155",
+        "fogColor": "#1E293B",
+        "fogDensity": 0.006,
+        "moonVisible": false,
+        "sunriseProgress": 0.45
+      },
+      "camera": {
+        "from": [
+          -0.35,
+          1.54,
+          2.85
+        ],
+        "to": [
+          0.12,
+          1.52,
+          2.15
+        ],
+        "lookAtFrom": [
+          0.0,
+          1.34,
+          -0.25
+        ],
+        "lookAtTo": [
+          0.0,
+          1.38,
+          -0.28
+        ],
+        "fov": 48,
+        "shakeIntensity": 0.05,
+        "keyframes": [
+          {
+            "u": 0.0,
+            "pos": [
+              -0.35,
+              1.54,
+              2.85
+            ],
+            "lookAt": [
+              0.0,
+              1.34,
+              -0.25
+            ],
+            "fov": 48
+          },
+          {
+            "u": 0.48,
+            "pos": [
+              -0.02,
+              1.52,
+              2.38
+            ],
+            "lookAt": [
+              0.0,
+              1.36,
+              -0.28
+            ],
+            "fov": 46,
+            "spring": true
+          },
+          {
+            "u": 1.0,
+            "pos": [
+              0.14,
+              1.54,
+              2.12
+            ],
+            "lookAt": [
+              0.0,
+              1.38,
+              -0.28
+            ],
+            "fov": 44
+          }
+        ]
+      },
+      "foregroundSlots": [
+        {
+          "kind": "smartphones",
+          "side": "center",
+          "scale": 0.9
+        }
+      ],
+      "actors": [
+        {
+          "id": "rex-l10",
+          "role": "big_rex",
+          "mood": "shocked",
+          "action": "glare_desk",
+          "poseBeats": [
+            {
+              "u": 0.0,
+              "pose": "eyebrow_squash",
+              "mood": "thinking"
+            },
+            {
+              "u": 0.4,
+              "pose": "sweat_panic",
+              "mood": "shocked"
+            }
+          ],
+          "poseBlendFrames": 8,
+          "startPos": [
+            0.0,
+            0.0,
+            -0.32
+          ],
+          "endPos": [
+            0.0,
+            0.0,
+            -0.32
+          ],
+          "rotationY": 0.0,
+          "floorY": 0.0
+        },
+        {
+          "id": "drv-l10-a",
+          "role": "angry_driver",
+          "mood": "angry",
+          "action": "thrust_phone",
+          "startPos": [
+            -0.95,
+            0.0,
+            0.78
+          ],
+          "endPos": [
+            -0.88,
+            0.0,
+            0.68
+          ],
+          "rotationY": 2.65,
+          "heldProp": "smartphone",
+          "floorY": 0.0
+        },
+        {
+          "id": "drv-l10-b",
+          "role": "angry_driver",
+          "mood": "angry",
+          "action": "thrust_phone",
+          "startPos": [
+            0.95,
+            0.0,
+            0.78
+          ],
+          "endPos": [
+            0.88,
+            0.0,
+            0.68
+          ],
+          "rotationY": -2.65,
+          "heldProp": "smartphone",
+          "floorY": 0.0
+        }
+      ]
+    },
+    {
+      "id": "shot-12-l12-rooftop-crowbar",
+      "startFrame": 779,
+      "endFrame": 885,
+      "environment": "mega_tire_rooftop",
+      "lighting": {
+        "skyTop": "#0F2942",
+        "skyBottom": "#38BDF8",
+        "fogColor": "#1E293B",
+        "fogDensity": 0.008,
+        "moonVisible": false,
+        "sunriseProgress": 0.42
+      },
+      "camera": {
+        "from": [
+          -0.35,
+          1.92,
+          3.95
+        ],
+        "to": [
+          0.15,
+          1.96,
+          3.1
+        ],
+        "lookAtFrom": [
+          0.15,
+          1.88,
+          -1.25
+        ],
+        "lookAtTo": [
+          0.18,
+          1.94,
+          -1.3
+        ],
+        "fov": 50,
+        "shakeIntensity": 0.12,
+        "keyframes": [
+          {
+            "u": 0.0,
+            "pos": [
+              -0.35,
+              1.92,
+              3.95
+            ],
+            "lookAt": [
+              0.15,
+              1.88,
+              -1.25
+            ],
+            "fov": 50
+          },
+          {
+            "u": 0.5,
+            "pos": [
+              0.02,
+              1.95,
+              3.35
+            ],
+            "lookAt": [
+              0.18,
+              1.92,
+              -1.28
+            ],
+            "fov": 48,
+            "spring": true
+          },
+          {
+            "u": 1.0,
+            "pos": [
+              0.15,
+              1.96,
+              3.05
+            ],
+            "lookAt": [
+              0.18,
+              1.94,
+              -1.32
+            ],
+            "fov": 46,
+            "roll": -0.04
+          }
+        ]
+      },
+      "actors": [
+        {
+          "id": "rex-l12",
+          "role": "big_rex",
+          "mood": "angry",
+          "action": "pry_billboard",
+          "pose": "sweat_panic",
+          "startPos": [
+            0.65,
+            0.0,
+            -0.38
+          ],
+          "endPos": [
+            0.65,
+            0.0,
+            -0.38
+          ],
+          "rotationY": -0.65,
+          "heldProp": "crowbar",
+          "floorY": 0.0
+        }
+      ]
+    },
+    {
+      "id": "shot-13-l13-phones-trap",
+      "startFrame": 885,
+      "endFrame": 1026,
+      "environment": "mega_tire_rooftop",
+      "lighting": {
+        "skyTop": "#060B1E",
+        "skyBottom": "#1E293B",
+        "fogColor": "#090D16",
+        "fogDensity": 0.012,
+        "moonVisible": true,
+        "sunriseProgress": 0.0
+      },
+      "camera": {
+        "from": [
+          -0.32,
+          0.96,
+          3.45
+        ],
+        "to": [
+          0.15,
+          1.16,
+          2.72
+        ],
+        "lookAtFrom": [
+          0.1,
+          1.54,
+          -0.2
+        ],
+        "lookAtTo": [
+          0.16,
+          1.6,
+          -0.2
+        ],
+        "fov": 52,
+        "shakeIntensity": 0.06,
+        "keyframes": [
+          {
+            "u": 0.0,
+            "pos": [
+              -0.32,
+              0.96,
+              3.48
+            ],
+            "lookAt": [
+              0.1,
+              1.54,
+              -0.2
+            ],
+            "fov": 52
+          },
+          {
+            "u": 0.42,
+            "pos": [
+              -0.02,
+              1.08,
+              2.98
+            ],
+            "lookAt": [
+              0.14,
+              1.58,
+              -0.2
+            ],
+            "fov": 50,
+            "spring": true
+          },
+          {
+            "u": 0.75,
+            "pos": [
+              0.1,
+              1.14,
+              2.78
+            ],
+            "lookAt": [
+              0.16,
+              1.6,
+              -0.2
+            ],
+            "fov": 48,
+            "spring": true
+          },
+          {
+            "u": 1.0,
+            "pos": [
+              0.16,
+              1.16,
+              2.68
+            ],
+            "lookAt": [
+              0.16,
+              1.62,
+              -0.2
+            ],
+            "fov": 47
+          }
+        ]
+      },
+      "foregroundSlots": [
+        {
+          "kind": "smartphones",
+          "side": "center",
+          "scale": 0.95
+        }
+      ],
+      "actors": [
+        {
+          "id": "rex-l13",
+          "role": "big_rex",
+          "mood": "shocked",
+          "action": "panic_flail",
+          "pose": "jaw_drop",
+          "talking": true,
+          "startPos": [
+            0.22,
+            0.45,
+            0.15
+          ],
+          "endPos": [
+            0.22,
+            0.45,
+            0.15
+          ],
+          "rotationY": -0.15,
+          "floorY": 0.45
+        }
+      ]
+    },
+    {
+      "id": "shot-14-l14-register-explode",
+      "startFrame": 1026,
+      "endFrame": 1151,
+      "environment": "mega_tire_showroom",
+      "lighting": {
+        "skyTop": "#060B1E",
+        "skyBottom": "#1E293B",
+        "fogColor": "#090D16",
+        "fogDensity": 0.012,
+        "moonVisible": true,
+        "sunriseProgress": 0.0
+      },
+      "camera": {
+        "from": [
+          0.18,
+          1.58,
+          3.05
+        ],
+        "to": [
+          -0.2,
+          1.65,
+          2.42
+        ],
+        "lookAtFrom": [
+          0.08,
+          1.3,
+          -0.15
+        ],
+        "lookAtTo": [
+          0.05,
+          1.34,
+          -0.18
+        ],
+        "fov": 48,
+        "shakeIntensity": 0.22,
+        "keyframes": [
+          {
+            "u": 0.0,
+            "pos": [
+              0.2,
+              1.56,
+              3.12
+            ],
+            "lookAt": [
+              0.08,
+              1.3,
+              -0.15
+            ],
+            "fov": 50
+          },
+          {
+            "u": 0.35,
+            "pos": [
+              -0.08,
+              1.62,
+              2.58
+            ],
+            "lookAt": [
+              0.06,
+              1.33,
+              -0.18
+            ],
+            "fov": 46,
+            "spring": true
+          },
+          {
+            "u": 1.0,
+            "pos": [
+              -0.22,
+              1.65,
+              2.38
+            ],
+            "lookAt": [
+              0.05,
+              1.35,
+              -0.18
+            ],
+            "fov": 44
+          }
+        ]
+      },
+      "actors": [
+        {
+          "id": "rex-l14",
+          "role": "big_rex",
+          "mood": "shocked",
+          "action": "panic_flail",
+          "pose": "jaw_drop",
+          "startPos": [
+            0.32,
+            0.0,
+            -0.45
+          ],
+          "endPos": [
+            0.36,
+            0.0,
+            -0.58
+          ],
+          "rotationY": -0.12,
+          "floorY": 0.0
+        }
+      ]
+    },
+    {
+      "id": "shot-15-l15-shutters-slam",
+      "startFrame": 1151,
+      "endFrame": 1250,
+      "environment": "mega_tire_shuttered",
+      "lighting": {
+        "skyTop": "#1E1B4B",
+        "skyBottom": "#F97316",
+        "fogColor": "#451A03",
+        "fogDensity": 0.01,
+        "moonVisible": false,
+        "sunriseProgress": 0.85
+      },
+      "camera": {
+        "from": [
+          0.15,
+          1.85,
+          3.55
+        ],
+        "to": [
+          -0.25,
+          2.25,
+          5.15
+        ],
+        "lookAtFrom": [
+          0.0,
+          1.72,
+          -1.6
+        ],
+        "lookAtTo": [
+          0.0,
+          1.92,
+          -1.8
+        ],
+        "fov": 54,
+        "shakeIntensity": 0.16,
+        "keyframes": [
+          {
+            "u": 0.0,
+            "pos": [
+              0.18,
+              1.82,
+              3.45
+            ],
+            "lookAt": [
+              0.0,
+              1.68,
+              -1.5
+            ],
+            "fov": 52
+          },
+          {
+            "u": 0.45,
+            "pos": [
+              -0.08,
+              2.08,
+              4.45
+            ],
+            "lookAt": [
+              0.0,
+              1.82,
+              -1.7
+            ],
+            "fov": 54,
+            "spring": true
+          },
+          {
+            "u": 1.0,
+            "pos": [
+              -0.28,
+              2.28,
+              5.18
+            ],
+            "lookAt": [
+              0.0,
+              1.92,
+              -1.8
+            ],
+            "fov": 55
+          }
+        ]
+      },
+      "actors": [
+        {
+          "id": "rex-l15",
+          "role": "big_rex",
+          "mood": "shocked",
+          "action": "crouch_freeze",
+          "pose": "jaw_drop",
+          "startPos": [
+            -0.72,
+            0.08,
+            -0.25
+          ],
+          "endPos": [
+            -0.72,
+            0.08,
+            -0.25
+          ],
+          "rotationY": 0.28,
+          "floorY": 0.08
+        }
+      ]
+    },
+    {
+      "id": "shot-16-l16-tim-toast",
+      "startFrame": 1250,
+      "endFrame": 1348,
+      "environment": "tim_garage_exterior",
+      "lighting": {
+        "skyTop": "#1E1B4B",
+        "skyBottom": "#F97316",
+        "fogColor": "#451A03",
+        "fogDensity": 0.01,
+        "moonVisible": false,
+        "sunriseProgress": 0.85
+      },
+      "camera": {
+        "from": [
+          -0.45,
+          1.52,
+          2.65
+        ],
+        "to": [
+          0.15,
+          1.48,
+          2.15
+        ],
+        "lookAtFrom": [
+          0.05,
+          1.32,
+          -0.45
+        ],
+        "lookAtTo": [
+          0.08,
+          1.35,
+          -0.45
+        ],
+        "fov": 48,
+        "shakeIntensity": 0.015,
+        "keyframes": [
+          {
+            "u": 0.0,
+            "pos": [
+              -0.48,
+              1.54,
+              2.72
+            ],
+            "lookAt": [
+              0.05,
+              1.32,
+              -0.45
+            ],
+            "fov": 49
+          },
+          {
+            "u": 0.5,
+            "pos": [
+              -0.06,
+              1.5,
+              2.35
+            ],
+            "lookAt": [
+              0.08,
+              1.34,
+              -0.45
+            ],
+            "fov": 46,
+            "spring": true
+          },
+          {
+            "u": 1.0,
+            "pos": [
+              0.18,
+              1.48,
+              2.12
+            ],
+            "lookAt": [
+              0.08,
+              1.35,
+              -0.45
+            ],
+            "fov": 44
+          }
+        ]
+      },
+      "foregroundSlots": [
+        {
+          "kind": "steering_wheel",
+          "side": "left",
+          "scale": 1.0
+        }
+      ],
+      "actors": [
+        {
+          "id": "tim-l16",
+          "role": "tim_mechanic",
+          "mood": "smug",
+          "action": "sip_coffee_toast",
+          "pose": "smirk",
+          "talking": false,
+          "startPos": [
+            0.05,
+            0.16,
+            -0.45
+          ],
+          "endPos": [
+            0.05,
+            0.16,
+            -0.45
+          ],
+          "rotationY": -0.12,
+          "heldProp": "coffee_mug",
+          "floorY": 0.16
+        }
+      ]
+    },
+    {
+      "id": "shot-19-l19-silhouettes",
+      "startFrame": 1348,
+      "endFrame": 1475,
+      "environment": "tim_vs_rex_silhouettes",
+      "lighting": {
+        "skyTop": "#1E1B4B",
+        "skyBottom": "#F97316",
+        "fogColor": "#451A03",
+        "fogDensity": 0.01,
+        "moonVisible": false,
+        "sunriseProgress": 0.85
+      },
+      "camera": {
+        "from": [
+          -1.25,
+          2.15,
+          5.85
+        ],
+        "to": [
+          1.25,
+          2.42,
+          4.45
+        ],
+        "lookAtFrom": [
+          0.0,
+          1.55,
+          -2.4
+        ],
+        "lookAtTo": [
+          0.0,
+          1.72,
+          -2.7
+        ],
+        "fov": 52,
+        "shakeIntensity": 0.02,
+        "keyframes": [
+          {
+            "u": 0.0,
+            "pos": [
+              -1.25,
+              2.15,
+              5.85
+            ],
+            "lookAt": [
+              0.0,
+              1.55,
+              -2.4
+            ],
+            "fov": 53,
+            "roll": -0.02
+          },
+          {
+            "u": 0.52,
+            "pos": [
+              0.05,
+              2.28,
+              5.15
+            ],
+            "lookAt": [
+              0.0,
+              1.64,
+              -2.55
+            ],
+            "fov": 51,
+            "spring": true,
+            "roll": 0.01
+          },
+          {
+            "u": 1.0,
+            "pos": [
+              1.25,
+              2.42,
+              4.45
+            ],
+            "lookAt": [
+              0.0,
+              1.72,
+              -2.7
+            ],
+            "fov": 49,
+            "roll": 0.02
+          }
+        ]
+      },
+      "actors": []
+    },
+    {
+      "id": "shot-20-l20-callback-wink",
+      "startFrame": 1475,
+      "endFrame": 1569,
+      "environment": "tim_garage_interior",
+      "lighting": {
+        "skyTop": "#1E140E",
+        "skyBottom": "#5C2D16",
+        "fogColor": "#2D160B",
+        "fogDensity": 0.008,
+        "moonVisible": false,
+        "sunriseProgress": 0.38
+      },
+      "camera": {
+        "from": [
+          -0.22,
+          1.52,
+          2.95
+        ],
+        "to": [
+          0.05,
+          1.55,
+          2.12
+        ],
+        "lookAtFrom": [
+          -0.12,
+          1.38,
+          0.16
+        ],
+        "lookAtTo": [
+          -0.14,
+          1.42,
+          0.18
+        ],
+        "fov": 46,
+        "shakeIntensity": 0.015,
+        "keyframes": [
+          {
+            "u": 0.0,
+            "pos": [
+              -0.24,
+              1.52,
+              3.02
+            ],
+            "lookAt": [
+              -0.12,
+              1.38,
+              0.16
+            ],
+            "fov": 47
+          },
+          {
+            "u": 0.5,
+            "pos": [
+              -0.04,
+              1.54,
+              2.42
+            ],
+            "lookAt": [
+              -0.14,
+              1.4,
+              0.18
+            ],
+            "fov": 44,
+            "spring": true
+          },
+          {
+            "u": 1.0,
+            "pos": [
+              0.06,
+              1.55,
+              2.08
+            ],
+            "lookAt": [
+              -0.14,
+              1.42,
+              0.18
+            ],
+            "fov": 42
+          }
+        ]
+      },
+      "actors": [
+        {
+          "id": "tim-l20",
+          "role": "tim_mechanic",
+          "mood": "smug",
+          "action": "flip_tag",
+          "poseBeats": [
+            {
+              "u": 0.0,
+              "pose": "smirk",
+              "mood": "smug"
+            },
+            {
+              "u": 0.42,
+              "pose": "smirk",
+              "mood": "wink"
+            }
+          ],
+          "poseBlendFrames": 6,
+          "startPos": [
+            -0.42,
+            0.0,
+            0.15
+          ],
+          "endPos": [
+            -0.42,
+            0.0,
+            0.15
+          ],
+          "rotationY": 0.18,
+          "heldProp": "price_tag_9",
+          "floorY": 0.0
+        }
+      ]
+    }
+  ]
+}

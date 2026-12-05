@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Balsa 3D Curved Cubic-Bezier Editorial World Map Template</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #d6c39c; }
+    canvas { display: block; width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <script type="module">
+    import { drawBezierWorldMap } from '../../../lib/maps/bezier_world_map.js';
+
+    const W = innerWidth || 1080;
+    const H = innerHeight || 1920;
+    window.DUR = 3.0;
+
+    const canvas = document.getElementById('c');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    window.render = function render(t) {
+      drawBezierWorldMap(ctx, {
+        width: W,
+        height: H,
+        t,
+        duration: window.DUR,
+        region: 'global',
+        theme: 'teal',
+        routes: [
+          { from: [258, 628], to: [755, 648], ctrl: [495, 510], color: '#DC2626', glow: 'rgba(220,38,38,0.28)', dashed: true, startP: 0.0, endP: 0.55 },
+          { from: [755, 648], to: [284, 960], ctrl: [560, 845], color: '#FACC15', glow: 'rgba(250,204,21,0.34)', startP: 0.25, endP: 0.92 },
+        ],
+        pins: [
+          { pos: [258, 628], label: 'NEW YORK', fill: '#1E3A8A' },
+          { pos: [755, 648], label: 'EUROPE', fill: '#B91C1C' },
+          { pos: [284, 960], label: 'ATLANTIC TRADE', fill: '#047857' },
+        ],
+      });
+    };
+
+    window.render(0);
+    window.READY = true;
+  </script>
+</body>
+</html>

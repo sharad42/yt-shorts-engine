@@ -1,0 +1,29 @@
+{
+  "slug": "_smoke_test",
+  "sample_rate": 24000,
+  "duration_s": 7.3713,
+  "lines": [
+    {
+      "line": 1,
+      "preset": "narrator_hook",
+      "voice": "am_adam",
+      "speed": 1.08,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.0,
+      "start_s": 0.0,
+      "end_s": 4.6422,
+      "text": "His competitors slashed prices to bury him, unaware every barrel funded his rise."
+    },
+    {
+      "line": 2,
+      "preset": "rival_gruff",
+      "voice": "am_onyx",
+      "speed": 0.99,
+      "pitch_semitones": -0.9,
+      "pre_pause_s": 0.13,
+      "start_s": 4.7722,
+      "end_s": 7.3713,
+      "text": "\"Crash those mills by winter, whatever the cost!\""
+    }
+  ]
+}

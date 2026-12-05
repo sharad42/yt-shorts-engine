@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .whip-band {
+      position: absolute; inset: -60px -140px; visibility: hidden; opacity: 0;
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0) 0%, rgba(250, 204, 21, 0.20) 38%, rgba(248, 250, 252, 0.30) 50%, rgba(56, 189, 248, 0.18) 64%, rgba(56, 189, 248, 0) 100%);
+      filter: blur(10px);
+    }
+    .whip-streak {
+      position: absolute; left: 0; right: 0; height: 12px; border-radius: 6px;
+      background: rgba(254, 240, 138, 0.44);
+    }
+    .s1 { top: 340px; } .s2 { top: 690px; width: 78%; left: 10%; } .s3 { top: 1080px; }
+  </style>
+  <div id="root" data-composition-id="ep02_whip_bridges" data-width="1080" data-height="1920">
+    <div id="whip-wrap" class="clip" data-start="0" data-duration="55.9333" data-track-index="0" style="position:absolute;inset:0;">
+      <div id="whip-flash" class="whip-band" data-layout-allow-overflow>
+        <div class="whip-streak s1"></div>
+        <div class="whip-streak s2"></div>
+        <div class="whip-streak s3"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    // Directional light streak echoes matching exact Stage-0 whip directions on v3 cuts
+    const bridges = [
+      [3.533, 1], [6.633, 1], [11.033, 1], [15.633, -1], [17.533, 1], [19.400, -1], [23.300, 1],
+      [27.733, 1], [35.133, -1], [37.233, 1], [42.300, 1], [45.900, -1], [48.367, 1],
+      [51.733, -1], [54.600, 1]
+    ];
+    bridges.forEach(([cut, dir]) => {
+      const t0 = Math.max(0.0, cut - 0.085);
+      tl.set("#whip-flash", { visibility: "visible", opacity: 0 }, t0);
+      tl.fromTo(
+        "#whip-flash",
+        { x: dir * -960, opacity: 0.14, skewX: dir * -14 },
+        { x: dir * 960, opacity: 0.62, skewX: dir * -14, duration: 0.16, ease: "power2.inOut" },
+        t0
+      );
+      tl.set("#whip-flash", { visibility: "hidden", opacity: 0 }, t0 + 0.17);
+    });
+    window.__timelines["ep02_whip_bridges"] = tl;
+  </script>
+</template>
+</html>

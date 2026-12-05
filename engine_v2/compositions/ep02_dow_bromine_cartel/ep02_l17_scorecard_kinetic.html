@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; overflow: hidden; }
+    .scrim-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 42%, rgba(6, 15, 34, 0.44) 0%, rgba(4, 10, 24, 0.72) 100%);
+    }
+    .stage-box {
+      position: absolute; left: 132px; right: 222px; top: 308px; bottom: 720px;
+      display: flex; flex-direction: column; align-items: center; gap: 16px;
+    }
+    .headline-pill {
+      padding: 14px 30px; border-radius: 14px; background: rgba(11, 17, 32, 0.92);
+      border: 2.5px solid rgba(250, 204, 21, 0.85); font-weight: 900; font-size: 36px;
+      color: #facc15; letter-spacing: 0.05em; box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+    }
+    .bp-card {
+      width: 100%; border-radius: 16px; padding: 26px 32px 28px 32px;
+      background: linear-gradient(160deg, rgba(16, 48, 92, 0.90) 0%, rgba(8, 25, 52, 0.92) 100%);
+      border: 3px solid rgba(125, 211, 252, 0.65); box-shadow: 0 22px 46px rgba(0, 0, 0, 0.68);
+      background-image: linear-gradient(rgba(147, 197, 253, 0.11) 1.5px, transparent 1.5px),
+        linear-gradient(90deg, rgba(147, 197, 253, 0.11) 1.5px, transparent 1.5px),
+        linear-gradient(160deg, rgba(16, 48, 92, 0.90) 0%, rgba(8, 25, 52, 0.92) 100%);
+      background-size: 48px 48px, 48px 48px, 100% 100%;
+    }
+    .bars-area {
+      position: relative; height: 420px; display: flex; align-items: flex-end; justify-content: space-around;
+      border-bottom: 4px solid #93c5fd; padding: 0 36px;
+    }
+    .col-wrap { display: flex; flex-direction: column; align-items: center; width: 215px; }
+    .loss-tag {
+      padding: 6px 18px; border-radius: 8px; background: #7f1d1d; border: 3px solid #f87171;
+      color: #fecaca; font-weight: 900; font-size: 32px; margin-bottom: 12px;
+    }
+    .victory-badge {
+      padding: 6px 18px; border-radius: 8px; background: #047857; border: 3px solid #facc15;
+      color: #fef08a; font-weight: 900; font-size: 30px; margin-bottom: 12px;
+    }
+    .bar-red {
+      width: 190px; height: 280px; background: rgba(220, 38, 38, 0.85); border: 4px solid #fecaca;
+      transform-origin: bottom center;
+    }
+    .bar-gold {
+      width: 190px; height: 310px; background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+      border: 4px solid #fef08a; transform-origin: bottom center;
+    }
+    .axis-row { display: flex; justify-content: space-around; padding: 14px 16px 0 16px; }
+    .ax-red { font-weight: 800; font-size: 28px; color: #fecaca; width: 250px; text-align: center; }
+    .ax-gold { font-weight: 900; font-size: 28px; color: #facc15; width: 250px; text-align: center; }
+  </style>
+  <div id="root" data-composition-id="ep02_l17_scorecard_kinetic" data-width="1080" data-height="1920">
+    <div class="scrim-bg" data-layout-ignore></div>
+    <div id="l17-cam" class="stage-box clip" data-start="0" data-duration="2.8667" data-track-index="0">
+      <div class="headline-pill">SELF-FUNDED DEFEAT</div>
+      <div class="bp-card">
+        <div class="bars-area">
+          <div class="col-wrap">
+            <div class="loss-tag">-$$$$</div>
+            <div id="bar-cartel" class="bar-red"></div>
+          </div>
+          <div class="col-wrap">
+            <div id="vic-tag" class="victory-badge">VICTORY ▲</div>
+            <div id="bar-dow" class="bar-gold"></div>
+          </div>
+        </div>
+        <div class="axis-row">
+          <div class="ax-red">CARTEL WAR CHEST</div>
+          <div class="ax-gold">HERBERT DOW</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    // Continuous 1s kinetic camera push & subtle orbital tilt across scorecard
+    tl.fromTo("#l17-cam", { opacity: 0, scale: 1.0, y: 10, rotation: -0.5 }, { opacity: 1, scale: 1.03, y: 2, rotation: 0.3, duration: 0.95, ease: "power2.out" }, 0);
+    tl.to("#l17-cam", { scale: 1.06, x: -6, y: -4, rotation: -0.4, duration: 1.0, ease: "sine.inOut" }, 0.95);
+    tl.to("#l17-cam", { scale: 1.08, x: 4, y: 2, rotation: 0.3, duration: 0.90, ease: "power2.inOut" }, 1.95);
+
+    tl.fromTo("#bar-cartel", { scaleY: 0.96 }, { scaleY: 0.25, duration: 1.75, ease: "power2.inOut" }, 0.35);
+    tl.fromTo("#bar-dow", { scaleY: 0.32 }, { scaleY: 1.0, duration: 1.65, ease: "back.out(1.2)" }, 0.20);
+    tl.fromTo("#vic-tag", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(1.8)" }, 0.15);
+    tl.to("#l17-cam", { opacity: 0, duration: 0.08 }, 2.76);
+    window.__timelines["ep02_l17_scorecard_kinetic"] = tl;
+  </script>
+</template>
+</html>

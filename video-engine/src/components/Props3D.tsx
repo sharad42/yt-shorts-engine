@@ -1,6 +1,7 @@
 import React, { useLayoutEffect, useMemo, useRef } from "react";
 import { random, useCurrentFrame } from "remotion";
 import * as THREE from "three";
+import { TireShopForegroundSlot } from "./TireShopProps3D";
 
 const OUTLINE = "#090D16";
 
@@ -1931,6 +1932,1418 @@ export const HarborPierAndCrane3D: React.FC<{
           </group>
         </group>
       </group>
+    </group>
+  );
+};
+
+/* ============================================================================
+ * HERBERT DOW / BROMINE CARTEL 1900s INDUSTRIAL, LAB & BOARDROOM 3D PROPS
+ * ========================================================================== */
+
+const LABEL_TEX_CACHE = new Map<string, THREE.CanvasTexture>();
+function getStencilLabelTexture(
+  text: string,
+  bg = "#FEF3C7",
+  fg = "#7F1D1D",
+  border = "#1E293B"
+): THREE.CanvasTexture {
+  const key = `${text}|${bg}|${fg}|${border}`;
+  const hit = LABEL_TEX_CACHE.get(key);
+  if (hit) return hit;
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 128;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 256, 128);
+    ctx.strokeStyle = border;
+    ctx.lineWidth = 8;
+    ctx.strokeRect(6, 6, 244, 116);
+    ctx.fillStyle = fg;
+    ctx.font = text.length > 7 ? "900 34px sans-serif" : "900 42px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, 128, 66, 210);
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  LABEL_TEX_CACHE.set(key, tex);
+  return tex;
+}
+
+let CACHED_CHALKBOARD_TEX: THREE.CanvasTexture | null = null;
+function getChalkboardTexture(): THREE.CanvasTexture {
+  if (CACHED_CHALKBOARD_TEX) return CACHED_CHALKBOARD_TEX;
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 384;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    ctx.fillStyle = "#111C18";
+    ctx.fillRect(0, 0, 512, 384);
+    ctx.strokeStyle = "rgba(255,255,255,0.12)";
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 6; i++) {
+      ctx.beginPath();
+      ctx.moveTo(20, 40 + i * 56);
+      ctx.lineTo(492, 36 + i * 56);
+      ctx.stroke();
+    }
+    // Bold "$0" chalk text
+    ctx.fillStyle = "#F8FAFC";
+    ctx.font = "900 124px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("$0", 160, 165);
+    // Stick-figure Dow factory on right
+    ctx.strokeStyle = "#FDE68A";
+    ctx.lineWidth = 7;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.strokeRect(290, 145, 150, 115);
+    // Factory sawtooth roof + smokestack
+    ctx.beginPath();
+    ctx.moveTo(290, 145);
+    ctx.lineTo(328, 100);
+    ctx.lineTo(365, 145);
+    ctx.lineTo(402, 100);
+    ctx.lineTo(440, 145);
+    ctx.stroke();
+    ctx.strokeRect(408, 60, 26, 48);
+    // Red X over factory
+    ctx.strokeStyle = "#EF4444";
+    ctx.lineWidth = 12;
+    ctx.beginPath();
+    ctx.moveTo(275, 80);
+    ctx.lineTo(455, 275);
+    ctx.moveTo(455, 80);
+    ctx.lineTo(275, 275);
+    ctx.stroke();
+    // Subtext "DOW CASH"
+    ctx.fillStyle = "#FCA5A5";
+    ctx.font = "800 36px sans-serif";
+    ctx.fillText("DOW: BANKRUPT", 256, 336);
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  CACHED_CHALKBOARD_TEX = tex;
+  return tex;
+}
+
+export const WoodenBarrel3D: React.FC<{
+  position: [number, number, number];
+  rotationY?: number;
+  scale?: number;
+  label?: string;
+  labelBg?: string;
+  labelFg?: string;
+  openLid?: boolean;
+  peeling?: boolean;
+  rolling?: boolean;
+  lyingDown?: boolean;
+  seed?: string;
+}> = ({
+  position,
+  rotationY = 0,
+  scale = 1,
+  label = "IMPORT",
+  labelBg = "#FEF3C7",
+  labelFg = "#991B1B",
+  openLid = false,
+  peeling = false,
+  rolling = false,
+  lyingDown = false,
+  seed = "brl",
+}) => {
+  const frame = useCurrentFrame();
+  const labelTex = useMemo(
+    () => (label ? getStencilLabelTexture(label, labelBg, labelFg) : null),
+    [label, labelBg, labelFg]
+  );
+  const peelAngle = peeling ? 0.25 + Math.abs(Math.sin(frame * 0.22)) * 0.55 : 0;
+  const rollAngle = rolling ? frame * 0.16 : 0;
+
+  return (
+    <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
+      <group
+        position={[0, lyingDown ? 0.42 : 0.56, 0]}
+        rotation={[lyingDown ? Math.PI / 2 : 0, rollAngle, 0]}
+      >
+        {/* Bulged Barrel Body */}
+        <mesh>
+          <cylinderGeometry args={[0.38, 0.36, 1.12, 16]} />
+          <meshStandardMaterial color="#854D0E" roughness={0.85} />
+        </mesh>
+        <mesh scale={[1.07, 1.03, 1.07]}>
+          <cylinderGeometry args={[0.38, 0.36, 1.12, 16]} />
+          <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+        </mesh>
+        {/* Steel Hoops */}
+        {[-0.4, -0.14, 0.14, 0.4].map((hy, i) => (
+          <mesh key={i} position={[0, hy, 0]}>
+            <cylinderGeometry args={[0.395, 0.395, 0.055, 16]} />
+            <meshStandardMaterial color="#334155" metalness={0.55} roughness={0.4} />
+          </mesh>
+        ))}
+        {/* Stenciled Front Label */}
+        {labelTex && (
+          <mesh position={[0, 0, 0.39]} rotation={[0, 0, peeling ? -peelAngle * 0.18 : 0]}>
+            <planeGeometry args={[0.52, 0.26]} />
+            <meshStandardMaterial map={labelTex} roughness={0.8} />
+          </mesh>
+        )}
+        {/* Open Lid Showing Dark Amber Liquid Inside */}
+        {openLid ? (
+          <>
+            <mesh position={[0, 0.555, 0]}>
+              <cylinderGeometry args={[0.33, 0.33, 0.03, 16]} />
+              <meshStandardMaterial color="#9A3412" roughness={0.3} />
+            </mesh>
+            <mesh position={[0.28, 0.62, -0.16]} rotation={[0.45, 0, -0.82]}>
+              <cylinderGeometry args={[0.36, 0.36, 0.04, 16]} />
+              <meshStandardMaterial color="#A16207" roughness={0.85} />
+            </mesh>
+          </>
+        ) : (
+          <mesh position={[0, 0.565, 0]}>
+            <cylinderGeometry args={[0.36, 0.36, 0.02, 16]} />
+            <meshStandardMaterial color="#A16207" roughness={0.85} />
+          </mesh>
+        )}
+      </group>
+    </group>
+  );
+};
+
+export const CashStackPile3D: React.FC<{
+  position: [number, number, number];
+  scale?: number;
+  stacks?: number;
+  seed?: string;
+}> = ({ position, scale = 1, stacks = 4, seed = "cash" }) => {
+  return (
+    <group position={position} scale={scale}>
+      {Array.from({ length: stacks }).map((_, i) => {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const h = 0.09 + (i % 3) * 0.04;
+        const yaw = (random(`${seed}-yaw-${i}`) - 0.5) * 0.32;
+        return (
+          <group
+            key={i}
+            position={[(col - 0.5) * 0.28, h * 0.5 + Math.floor(i / 4) * 0.12, row * 0.18]}
+            rotation={[0, yaw, 0]}
+          >
+            <mesh>
+              <boxGeometry args={[0.25, h, 0.14]} />
+              <meshStandardMaterial color="#16A34A" roughness={0.68} />
+            </mesh>
+            <mesh scale={[1.07, 1.12, 1.07]}>
+              <boxGeometry args={[0.25, h, 0.14]} />
+              <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+            </mesh>
+            <mesh>
+              <boxGeometry args={[0.07, h + 0.008, 0.148]} />
+              <meshStandardMaterial color="#FACC15" roughness={0.45} />
+            </mesh>
+          </group>
+        );
+      })}
+    </group>
+  );
+};
+
+export const ExportCrate3D: React.FC<{
+  position: [number, number, number];
+  rotationY?: number;
+  scale?: number;
+  stampText?: string;
+}> = ({ position, rotationY = 0, scale = 1, stampText = "36¢" }) => {
+  const tex = useMemo(
+    () => getStencilLabelTexture(stampText, "#FDE68A", "#1E3A8A", "#78350F"),
+    [stampText]
+  );
+  return (
+    <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
+      <mesh position={[0, 0.42, 0]}>
+        <boxGeometry args={[0.88, 0.84, 0.88]} />
+        <meshStandardMaterial color="#B45309" roughness={0.86} />
+      </mesh>
+      <mesh position={[0, 0.42, 0]} scale={[1.05, 1.05, 1.05]}>
+        <boxGeometry args={[0.88, 0.84, 0.88]} />
+        <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+      </mesh>
+      {/* Cross slats */}
+      <mesh position={[0, 0.42, 0.45]} rotation={[0, 0, Math.PI / 4]}>
+        <boxGeometry args={[0.1, 0.96, 0.04]} />
+        <meshStandardMaterial color="#78350F" roughness={0.88} />
+      </mesh>
+      <mesh position={[0, 0.42, 0.46]}>
+        <planeGeometry args={[0.56, 0.28]} />
+        <meshStandardMaterial map={tex} roughness={0.8} />
+      </mesh>
+    </group>
+  );
+};
+
+export const ChemLabBench3D: React.FC<{
+  position: [number, number, number];
+  rotationY?: number;
+  showLedger?: boolean;
+}> = ({ position, rotationY = 0, showLedger = false }) => {
+  const frame = useCurrentFrame();
+  return (
+    <group position={position} rotation={[0, rotationY, 0]}>
+      {/* Sturdy Oak Workbench */}
+      <mesh position={[0, 0.9, 0]}>
+        <boxGeometry args={[2.8, 0.12, 1.25]} />
+        <meshStandardMaterial color="#78350F" roughness={0.8} />
+      </mesh>
+      <mesh position={[0, 0.9, 0]} scale={[1.02, 1.15, 1.04]}>
+        <boxGeometry args={[2.8, 0.12, 1.25]} />
+        <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+      </mesh>
+      {[
+        [-1.22, -0.48],
+        [1.22, -0.48],
+        [-1.22, 0.48],
+        [1.22, 0.48],
+      ].map(([lx, lz], i) => (
+        <mesh key={i} position={[lx, 0.45, lz]}>
+          <boxGeometry args={[0.14, 0.9, 0.14]} />
+          <meshStandardMaterial color="#451A03" roughness={0.85} />
+        </mesh>
+      ))}
+
+      {/* Bubbling Cyan/Blue Glass Chemistry Flasks (placed neatly clear of foreground faces) */}
+      {[
+        { x: -0.22, z: 0.14, r: 0.16, col: "#0EA5E9" },
+        { x: 0.22, z: -0.18, r: 0.14, col: "#38BDF8" },
+        { x: 0.85, z: -0.12, r: 0.17, col: "#0284C7" },
+      ].map((fl, idx) => {
+        const bubbleY = ((frame * 0.03 + idx * 0.4) % 1.0) * 0.22;
+        return (
+          <group key={idx} position={[fl.x, 0.96, fl.z]}>
+            {/* Flask Bulb */}
+            <mesh position={[0, fl.r, 0]}>
+              <sphereGeometry args={[fl.r, 14, 12]} />
+              <meshStandardMaterial color={fl.col} roughness={0.18} metalness={0.1} transparent opacity={0.88} />
+            </mesh>
+            <mesh position={[0, fl.r, 0]} scale={1.08}>
+              <sphereGeometry args={[fl.r, 14, 12]} />
+              <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+            </mesh>
+            {/* Flask Neck */}
+            <mesh position={[0, fl.r * 2 + 0.08, 0]}>
+              <cylinderGeometry args={[0.045, 0.058, 0.18, 10]} />
+              <meshStandardMaterial color="#BAE6FD" roughness={0.15} transparent opacity={0.75} />
+            </mesh>
+            {/* Animated Rising Bubbles */}
+            <mesh position={[0.02, fl.r + 0.08 + bubbleY, 0.02]}>
+              <sphereGeometry args={[0.035, 8, 8]} />
+              <meshBasicMaterial color="#E0F2FE" />
+            </mesh>
+          </group>
+        );
+      })}
+
+      {/* Copper Condenser Coil */}
+      <mesh position={[0.15, 1.24, -0.22]} rotation={[0, 0, Math.PI / 2]}>
+        <torusGeometry args={[0.14, 0.024, 8, 18]} />
+        <meshStandardMaterial color="#D97706" metalness={0.65} roughness={0.3} />
+      </mesh>
+
+      {/* Open Leather Cartel Ledger on L5 */}
+      {showLedger && (
+        <group position={[0.1, 0.99, 0.24]} rotation={[0, -0.15, 0]}>
+          <mesh>
+            <boxGeometry args={[0.56, 0.06, 0.4]} />
+            <meshStandardMaterial color="#451A03" roughness={0.8} />
+          </mesh>
+          <mesh position={[0, 0.035, 0]}>
+            <boxGeometry args={[0.5, 0.02, 0.35]} />
+            <meshStandardMaterial color="#FEF3C7" roughness={0.9} />
+          </mesh>
+        </group>
+      )}
+    </group>
+  );
+};
+
+export const OakLabDoor3D: React.FC<{
+  position: [number, number, number];
+  rotationY?: number;
+  shotStartFrame: number;
+  shotEndFrame: number;
+  animateOpen?: boolean;
+}> = ({ position, rotationY = 0, shotStartFrame, shotEndFrame, animateOpen = true }) => {
+  const frame = useCurrentFrame();
+  const u = Math.max(
+    0,
+    Math.min(1, (frame - shotStartFrame) / Math.max(1, shotEndFrame - shotStartFrame))
+  );
+  // Barges open abruptly halfway through L4
+  const swing = animateOpen
+    ? u < 0.38
+      ? 0
+      : Math.min(1, (u - 0.38) / 0.16) * 1.25
+    : 0;
+
+  return (
+    <group position={position} rotation={[0, rotationY, 0]}>
+      {/* Door Frame */}
+      <mesh position={[-0.7, 1.3, 0]}>
+        <boxGeometry args={[0.14, 2.6, 0.24]} />
+        <meshStandardMaterial color="#451A03" roughness={0.85} />
+      </mesh>
+      <mesh position={[0.7, 1.3, 0]}>
+        <boxGeometry args={[0.14, 2.6, 0.24]} />
+        <meshStandardMaterial color="#451A03" roughness={0.85} />
+      </mesh>
+      <mesh position={[0, 2.55, 0]}>
+        <boxGeometry args={[1.54, 0.16, 0.24]} />
+        <meshStandardMaterial color="#451A03" roughness={0.85} />
+      </mesh>
+      {/* Swinging Oak Door Leaf Pivoted at Left Hinge */}
+      <group position={[-0.62, 0, 0]} rotation={[0, -swing, 0]}>
+        <mesh position={[0.62, 1.25, 0]}>
+          <boxGeometry args={[1.22, 2.45, 0.1]} />
+          <meshStandardMaterial color="#78350F" roughness={0.82} />
+        </mesh>
+        <mesh position={[0.62, 1.25, 0]} scale={[1.03, 1.02, 1.25]}>
+          <boxGeometry args={[1.22, 2.45, 0.1]} />
+          <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+        </mesh>
+        {/* Brass Doorknob */}
+        <mesh position={[1.08, 1.15, 0.08]}>
+          <sphereGeometry args={[0.065, 10, 10]} />
+          <meshStandardMaterial color="#FACC15" metalness={0.6} roughness={0.3} />
+        </mesh>
+      </group>
+    </group>
+  );
+};
+
+export const Chalkboard3D: React.FC<{
+  position: [number, number, number];
+  rotationY?: number;
+  scale?: number;
+}> = ({ position, rotationY = 0, scale = 1 }) => {
+  const tex = useMemo(() => getChalkboardTexture(), []);
+  return (
+    <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
+      <mesh>
+        <boxGeometry args={[2.1, 1.55, 0.08]} />
+        <meshStandardMaterial color="#78350F" roughness={0.82} />
+      </mesh>
+      <mesh scale={[1.04, 1.05, 1.2]}>
+        <boxGeometry args={[2.1, 1.55, 0.08]} />
+        <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+      </mesh>
+      <mesh position={[0, 0, 0.048]}>
+        <planeGeometry args={[1.9, 1.36]} />
+        <meshBasicMaterial map={tex} />
+      </mesh>
+    </group>
+  );
+};
+
+export const BoardroomTable3D: React.FC<{
+  position: [number, number, number];
+  shotStartFrame?: number;
+  shotEndFrame?: number;
+  bounceInkwell?: boolean;
+  hideInkwell?: boolean;
+  woodColor?: string;
+}> = ({
+  position,
+  shotStartFrame = 0,
+  shotEndFrame = 60,
+  bounceInkwell = false,
+  hideInkwell = false,
+  woodColor = "#5C2D16",
+}) => {
+  const frame = useCurrentFrame();
+  const u = Math.max(
+    0,
+    Math.min(1, (frame - shotStartFrame) / Math.max(1, shotEndFrame - shotStartFrame))
+  );
+  const inkBounce =
+    bounceInkwell && u > 0.35 ? Math.abs(Math.sin((u - 0.35) * Math.PI * 3.5)) * 0.28 : 0;
+
+  return (
+    <group position={position}>
+      {/* Polished Balsa / Mahogany Tabletop */}
+      <mesh position={[0, 0.86, 0]}>
+        <boxGeometry args={[3.4, 0.14, 1.65]} />
+        <meshStandardMaterial color={woodColor} roughness={0.48} />
+      </mesh>
+      <mesh position={[0, 0.86, 0]} scale={[1.02, 1.15, 1.03]}>
+        <boxGeometry args={[3.4, 0.14, 1.65]} />
+        <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+      </mesh>
+      {/* Subtle Horizontal Wood Grain / Plank Join Lines (adds close-up tactile texture) */}
+      {[-0.45, 0.0, 0.45].map((gz, i) => (
+        <mesh key={i} position={[0, 0.931, gz]} rotation={[-Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[3.28, 0.018]} />
+          <meshBasicMaterial color="#7C3E18" transparent opacity={0.42} />
+        </mesh>
+      ))}
+      {/* Heavy Pedestal Legs */}
+      {[-1.1, 1.1].map((px, i) => (
+        <mesh key={i} position={[px, 0.42, 0]}>
+          <boxGeometry args={[0.36, 0.84, 0.95]} />
+          <meshStandardMaterial color={woodColor === "#5C2D16" ? "#3F1D0E" : "#8B4A1E"} roughness={0.65} />
+        </mesh>
+      ))}
+      {/* Brass Inkwell & Ledger Prop */}
+      {!hideInkwell && (
+        <group position={[0.45, 0.93 + inkBounce, 0.32]} rotation={[inkBounce * 0.5, 0, inkBounce * 0.8]}>
+          <mesh position={[0, 0.06, 0]}>
+            <cylinderGeometry args={[0.08, 0.1, 0.12, 12]} />
+            <meshStandardMaterial color="#FACC15" metalness={0.6} roughness={0.3} />
+          </mesh>
+          <mesh position={[0.04, 0.18, 0]} rotation={[0, 0, -0.35]}>
+            <cylinderGeometry args={[0.012, 0.016, 0.28, 6]} />
+            <meshStandardMaterial color="#F8FAFC" />
+          </mesh>
+        </group>
+      )}
+    </group>
+  );
+};
+
+export const StorefrontSign3D: React.FC<{
+  position: [number, number, number];
+  shotStartFrame: number;
+  shotEndFrame: number;
+}> = ({ position, shotStartFrame, shotEndFrame }) => {
+  const frame = useCurrentFrame();
+  const closedTex = useMemo(
+    () => getStencilLabelTexture("FACTORY CLOSED", "#B91C1C", "#FFFFFF", "#FEF08A"),
+    []
+  );
+  const openTex = useMemo(
+    () => getStencilLabelTexture("OPEN", "#ECFDF5", "#047857", "#064E3B"),
+    []
+  );
+  const u = Math.max(
+    0,
+    Math.min(1, (frame - shotStartFrame) / Math.max(1, shotEndFrame - shotStartFrame))
+  );
+  // Flip briskly from OPEN (0) -> FACTORY CLOSED (PI) early (0.01..0.10 = ~0.04..0.39s)
+  // and pop outward (+Z) mid-spin so card edges NEVER clip into the wooden door planks!
+  const flipProgress = Math.min(1, Math.max(0, (u - 0.01) / 0.09));
+  const easeFlip = 1 - Math.pow(1 - flipProgress, 3);
+  const pendulumZ =
+    u > 0.10 ? Math.sin((u - 0.10) * 32) * Math.exp(-(u - 0.10) * 14) * 0.06 : 0.0;
+  const flipRot = easeFlip * Math.PI;
+  const swingPopZ = Math.sin(flipRot) * 0.50;
+
+  return (
+    <group position={[position[0], position[1], position[2] + swingPopZ]}>
+      {/* Brass Door Mount Pin & Twin V-Chains */}
+      <mesh position={[0, 0.42, 0.015]}>
+        <sphereGeometry args={[0.042, 10, 10]} />
+        <meshStandardMaterial color="#FACC15" metalness={0.65} roughness={0.28} />
+      </mesh>
+      {[-1, 1].map((side) => (
+        <group key={side}>
+          <mesh position={[side * 0.145, 0.32, 0.008]} rotation={[0, 0, side * 0.96]}>
+            <cylinderGeometry args={[0.012, 0.012, 0.35, 8]} />
+            <meshStandardMaterial color="#D97706" metalness={0.55} roughness={0.35} />
+          </mesh>
+          <mesh position={[side * 0.29, 0.22, 0.008]}>
+            <sphereGeometry args={[0.022, 8, 8]} />
+            <meshStandardMaterial color="#1E293B" metalness={0.6} roughness={0.4} />
+          </mesh>
+        </group>
+      ))}
+      <group rotation={[0, flipRot, pendulumZ]}>
+        {/* Carved Dark Oak Enamel Plaque Body */}
+        <mesh>
+          <boxGeometry args={[0.96, 0.46, 0.048]} />
+          <meshStandardMaterial color="#451A03" roughness={0.78} />
+        </mesh>
+        <mesh scale={[1.05, 1.08, 1.35]}>
+          <boxGeometry args={[0.96, 0.46, 0.048]} />
+          <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+        </mesh>
+        {/* Front Face: OPEN */}
+        <mesh position={[0, 0, 0.028]}>
+          <planeGeometry args={[0.88, 0.38]} />
+          <meshBasicMaterial map={openTex} />
+        </mesh>
+        {/* Back Face: Bold Red FACTORY CLOSED Enamel Sign */}
+        <mesh position={[0, 0, -0.028]} rotation={[0, Math.PI, 0]}>
+          <planeGeometry args={[0.88, 0.38]} />
+          <meshBasicMaterial map={closedTex} />
+        </mesh>
+      </group>
+    </group>
+  );
+};
+
+export const GiantBalanceScale3D: React.FC<{
+  position: [number, number, number];
+  shotStartFrame: number;
+  shotEndFrame: number;
+}> = ({ position, shotStartFrame, shotEndFrame }) => {
+  const frame = useCurrentFrame();
+  const u = Math.max(
+    0,
+    Math.min(1, (frame - shotStartFrame) / Math.max(1, shotEndFrame - shotStartFrame))
+  );
+  const cyc = 0.5 - 0.5 * Math.cos(u * Math.PI * 3);
+  const beamTilt = 0.18 + cyc * 0.25;
+
+  return (
+    <group position={position}>
+      {/* Brass Pedestal Column */}
+      <mesh position={[0, 0.14, 0]}>
+        <cylinderGeometry args={[0.56, 0.68, 0.28, 16]} />
+        <meshStandardMaterial color="#B45309" metalness={0.55} roughness={0.35} />
+      </mesh>
+      <mesh position={[0, 1.25, 0]}>
+        <cylinderGeometry args={[0.1, 0.15, 2.2, 12]} />
+        <meshStandardMaterial color="#FACC15" metalness={0.65} roughness={0.28} />
+      </mesh>
+      <mesh position={[0, 1.25, 0]} scale={[1.15, 1.02, 1.15]}>
+        <cylinderGeometry args={[0.1, 0.15, 2.2, 12]} />
+        <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+      </mesh>
+
+      {/* Tilting Beam (Right Gold Pan Rises High!) */}
+      <group position={[0, 2.3, 0]} rotation={[0, 0, beamTilt]}>
+        <mesh>
+          <boxGeometry args={[2.5, 0.12, 0.12]} />
+          <meshStandardMaterial color="#FACC15" metalness={0.65} roughness={0.28} />
+        </mesh>
+        {/* Left Pan (Cartel Cuts) */}
+        <group position={[-1.12, -0.75, 0]} rotation={[0, 0, -beamTilt]}>
+          <mesh position={[0, 0.38, 0]}>
+            <cylinderGeometry args={[0.02, 0.02, 0.75, 6]} />
+            <meshStandardMaterial color="#94A3B8" metalness={0.6} />
+          </mesh>
+          <mesh>
+            <cylinderGeometry args={[0.45, 0.34, 0.12, 14]} />
+            <meshStandardMaterial color="#DC2626" roughness={0.5} />
+          </mesh>
+        </group>
+        {/* Right Pan (Dow Gold Profit Mountain!) */}
+        <group position={[1.12, -0.75, 0]} rotation={[0, 0, -beamTilt]}>
+          <mesh position={[0, 0.38, 0]}>
+            <cylinderGeometry args={[0.02, 0.02, 0.75, 6]} />
+            <meshStandardMaterial color="#94A3B8" metalness={0.6} />
+          </mesh>
+          <mesh>
+            <cylinderGeometry args={[0.52, 0.4, 0.14, 16]} />
+            <meshStandardMaterial color="#FACC15" metalness={0.65} roughness={0.25} />
+          </mesh>
+          {/* Gleaming Gold Coins Piled High */}
+          {[
+            [-0.18, 0.12, 0.08],
+            [0.16, 0.12, -0.06],
+            [0.0, 0.18, 0.0],
+            [-0.08, 0.26, 0.05],
+            [0.12, 0.24, 0.08],
+            [0.02, 0.34, -0.04],
+          ].map(([cx, cy, cz], ci) => (
+            <mesh key={ci} position={[cx, cy, cz]}>
+              <cylinderGeometry args={[0.14, 0.14, 0.08, 12]} />
+              <meshStandardMaterial color="#FDE047" metalness={0.6} roughness={0.22} />
+            </mesh>
+          ))}
+        </group>
+      </group>
+    </group>
+  );
+};
+
+export const PriceCutLever3D: React.FC<{
+  position: [number, number, number];
+  shotStartFrame: number;
+  shotEndFrame: number;
+}> = ({ position, shotStartFrame, shotEndFrame }) => {
+  const frame = useCurrentFrame();
+  const plaqueTex = useMemo(
+    () => getStencilLabelTexture("PRICE CUT", "#FEF2F2", "#DC2626", "#7F1D1D"),
+    []
+  );
+  const u = Math.max(
+    0,
+    Math.min(1, (frame - shotStartFrame) / Math.max(1, shotEndFrame - shotStartFrame))
+  );
+  const cyc = 0.5 - 0.5 * Math.cos(u * Math.PI * 3);
+  const leverAngle = -0.35 + cyc * 1.15;
+
+  return (
+    <group position={position}>
+      {/* Heavy Cast Iron Floor Pedestal */}
+      <mesh position={[0, 0.26, 0]}>
+        <boxGeometry args={[0.75, 0.52, 0.75]} />
+        <meshStandardMaterial color="#1E293B" roughness={0.65} metalness={0.35} />
+      </mesh>
+      <mesh position={[0, 0.26, 0]} scale={[1.05, 1.06, 1.05]}>
+        <boxGeometry args={[0.75, 0.52, 0.75]} />
+        <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+      </mesh>
+      <mesh position={[0, 0.32, 0.39]}>
+        <planeGeometry args={[0.64, 0.32]} />
+        <meshBasicMaterial map={plaqueTex} />
+      </mesh>
+      {/* Pivoting Red Mechanical Lever (compact height clear of character face) */}
+      <group position={[0, 0.48, 0]} rotation={[leverAngle, 0, 0]}>
+        <mesh position={[0, 0.42, 0]}>
+          <cylinderGeometry args={[0.042, 0.05, 0.84, 10]} />
+          <meshStandardMaterial color="#CBD5E1" metalness={0.75} />
+        </mesh>
+        <mesh position={[0, 0.84, 0]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.075, 0.075, 0.34, 12]} />
+          <meshStandardMaterial color="#DC2626" roughness={0.45} />
+        </mesh>
+        <mesh position={[0, 0.84, 0]} rotation={[0, 0, Math.PI / 2]} scale={1.1}>
+          <cylinderGeometry args={[0.075, 0.075, 0.34, 12]} />
+          <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+        </mesh>
+      </group>
+    </group>
+  );
+};
+
+export const ForSaleStand3D: React.FC<{
+  position: [number, number, number];
+  rotationY?: number;
+}> = ({ position, rotationY = 0 }) => {
+  const tex = useMemo(
+    () => getStencilLabelTexture("FOR SALE", "#FEF08A", "#991B1B", "#78350F"),
+    []
+  );
+  return (
+    <group position={position} rotation={[0, rotationY, 0]}>
+      {/* Wooden Market Counter */}
+      <mesh position={[0, 0.45, 0]}>
+        <boxGeometry args={[1.55, 0.9, 0.75]} />
+        <meshStandardMaterial color="#92400E" roughness={0.85} />
+      </mesh>
+      <mesh position={[0, 0.45, 0]} scale={[1.04, 1.05, 1.06]}>
+        <boxGeometry args={[1.55, 0.9, 0.75]} />
+        <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+      </mesh>
+      {/* Support Poles & FOR SALE Signboard */}
+      {[-0.64, 0.64].map((px, i) => (
+        <mesh key={i} position={[px, 1.45, -0.25]}>
+          <cylinderGeometry args={[0.045, 0.05, 1.2, 8]} />
+          <meshStandardMaterial color="#78350F" />
+        </mesh>
+      ))}
+      <mesh position={[0, 1.95, -0.25]}>
+        <boxGeometry args={[1.45, 0.56, 0.08]} />
+        <meshStandardMaterial color="#78350F" />
+      </mesh>
+      <mesh position={[0, 1.95, -0.2]}>
+        <planeGeometry args={[1.34, 0.46]} />
+        <meshBasicMaterial map={tex} />
+      </mesh>
+      {/* Bundle of Golden Arrows Displayed on Counter */}
+      {[-0.35, -0.1, 0.15, 0.4].map((ax, i) => (
+        <group key={i} position={[ax, 0.96, 0.05]} rotation={[0.15, 0.1, Math.PI / 2 - 0.15]}>
+          <mesh>
+            <cylinderGeometry args={[0.02, 0.02, 0.75, 6]} />
+            <meshStandardMaterial color="#FACC15" metalness={0.5} />
+          </mesh>
+          <mesh position={[0, 0.4, 0]}>
+            <coneGeometry args={[0.05, 0.12, 6]} />
+            <meshBasicMaterial color="#FEF08A" />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+};
+
+/* ============================================================================
+ * HOOK #2 PLUNGER / GOLDEN PROFIT ROCKET / STUDIO WALL DRESSING 3D PROPS
+ * ========================================================================== */
+
+export const PriceCutPlunger3D: React.FC<{
+  position: [number, number, number];
+  scale?: number;
+  shotStartFrame?: number;
+  shotEndFrame?: number;
+}> = ({ position, scale = 1, shotStartFrame = 0, shotEndFrame = 130 }) => {
+  const frame = useCurrentFrame();
+  const plaqueTex = useMemo(
+    () => getStencilLabelTexture("PRICE CUT", "#FEF2F2", "#DC2626", "#7F1D1D"),
+    []
+  );
+  const priceTex = useMemo(
+    () => getStencilLabelTexture("15¢", "#7F1D1D", "#FEF08A", "#FACC15"),
+    []
+  );
+  const cyc = 0.5 - 0.5 * Math.cos(Math.max(0, frame - shotStartFrame) * 0.34);
+  const drop = cyc * 0.18;
+
+  return (
+    <group position={position} scale={scale}>
+      {/* Heavy Wooden & Iron Crate Base */}
+      <mesh position={[0, 0.42, 0]}>
+        <boxGeometry args={[0.92, 0.84, 0.82]} />
+        <meshStandardMaterial color="#1E293B" roughness={0.62} metalness={0.3} />
+      </mesh>
+      <mesh position={[0, 0.42, 0]} scale={[1.05, 1.05, 1.05]}>
+        <boxGeometry args={[0.92, 0.84, 0.82]} />
+        <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+      </mesh>
+      <mesh position={[0, 0.52, 0.42]}>
+        <planeGeometry args={[0.78, 0.34]} />
+        <meshBasicMaterial map={plaqueTex} />
+      </mesh>
+      <mesh position={[0, 0.2, 0.42]}>
+        <planeGeometry args={[0.42, 0.22]} />
+        <meshBasicMaterial map={priceTex} />
+      </mesh>
+      {/* Plunger Collar */}
+      <mesh position={[0, 0.88, 0]}>
+        <cylinderGeometry args={[0.26, 0.3, 0.08, 14]} />
+        <meshStandardMaterial color="#64748B" metalness={0.65} roughness={0.35} />
+      </mesh>
+      {/* Animated Crimson Dome Cap & Handle */}
+      <group position={[0, 1.08 - drop, 0]}>
+        <mesh position={[0, 0, 0]}>
+          <cylinderGeometry args={[0.05, 0.05, 0.34, 10]} />
+          <meshStandardMaterial color="#CBD5E1" metalness={0.75} />
+        </mesh>
+        <mesh position={[0, 0.18, 0]}>
+          <cylinderGeometry args={[0.28, 0.28, 0.16, 16]} />
+          <meshBasicMaterial color="#EF4444" />
+        </mesh>
+        <mesh position={[0, 0.18, 0]} scale={[1.09, 1.15, 1.09]}>
+          <cylinderGeometry args={[0.28, 0.28, 0.16, 16]} />
+          <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+        </mesh>
+      </group>
+    </group>
+  );
+};
+
+export const ProfitArrowRocket3D: React.FC<{
+  position: [number, number, number];
+  scale?: number;
+  shotStartFrame?: number;
+  shotEndFrame?: number;
+}> = ({ position, scale = 1, shotStartFrame = 0, shotEndFrame = 130 }) => {
+  const frame = useCurrentFrame();
+  const signTex = useMemo(
+    () => getStencilLabelTexture("PROFIT", "#064E3B", "#FEF08A", "#FACC15"),
+    []
+  );
+  const u = Math.max(
+    0,
+    Math.min(1, (frame - shotStartFrame) / Math.max(1, shotEndFrame - shotStartFrame))
+  );
+  const surge = Math.sin(u * Math.PI * 0.5) * 0.95;
+
+  return (
+    <group position={position} scale={scale}>
+      {/* Golden Coin Stack Base */}
+      {[0, 1, 2, 3, 4].map((ci) => (
+        <group key={ci} position={[0, 0.08 + ci * 0.13, 0]}>
+          <mesh>
+            <cylinderGeometry args={[0.42 - ci * 0.02, 0.44 - ci * 0.02, 0.11, 16]} />
+            <meshStandardMaterial color="#FACC15" metalness={0.55} roughness={0.28} />
+          </mesh>
+          <mesh scale={[1.07, 1.15, 1.07]}>
+            <cylinderGeometry args={[0.42 - ci * 0.02, 0.44 - ci * 0.02, 0.11, 16]} />
+            <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+          </mesh>
+        </group>
+      ))}
+      {/* Ascending Soaring PROFIT Arrow */}
+      <group position={[0, 0.95 + surge, -0.05]} rotation={[0, 0, -0.14]}>
+        <mesh position={[0, 0.55, 0]}>
+          <boxGeometry args={[0.28, 1.45, 0.16]} />
+          <meshBasicMaterial color="#FACC15" />
+        </mesh>
+        <mesh position={[0, 0.55, 0]} scale={[1.12, 1.05, 1.25]}>
+          <boxGeometry args={[0.28, 1.45, 0.16]} />
+          <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+        </mesh>
+        {/* Arrowhead Cone */}
+        <mesh position={[0, 1.48, 0]} rotation={[0, Math.PI / 4, 0]}>
+          <coneGeometry args={[0.42, 0.65, 4]} />
+          <meshBasicMaterial color="#FEF08A" />
+        </mesh>
+        <mesh position={[0, 1.48, 0]} rotation={[0, Math.PI / 4, 0]} scale={1.12}>
+          <coneGeometry args={[0.42, 0.65, 4]} />
+          <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+        </mesh>
+        {/* Profit Banner Plaque */}
+        <mesh position={[0, 0.45, 0.1]}>
+          <planeGeometry args={[0.68, 0.28]} />
+          <meshBasicMaterial map={signTex} />
+        </mesh>
+      </group>
+    </group>
+  );
+};
+
+export const LabApothecaryShelf3D: React.FC<{
+  position: [number, number, number];
+  rotationY?: number;
+  scale?: number;
+}> = ({ position, rotationY = 0, scale = 1 }) => {
+  const bottleColors = ["#0EA5E9", "#F59E0B", "#10B981", "#EF4444", "#38BDF8", "#FACC15"];
+  return (
+    <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
+      <mesh position={[0, 1.3, 0]}>
+        <boxGeometry args={[1.65, 2.5, 0.45]} />
+        <meshStandardMaterial color="#451A03" roughness={0.85} />
+      </mesh>
+      <mesh position={[0, 1.3, 0]} scale={[1.03, 1.02, 1.08]}>
+        <boxGeometry args={[1.65, 2.5, 0.45]} />
+        <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+      </mesh>
+      {[0.65, 1.35, 2.05].map((sy, r) => (
+        <group key={r} position={[0, sy, 0.14]}>
+          <mesh position={[0, -0.06, 0]}>
+            <boxGeometry args={[1.5, 0.07, 0.35]} />
+            <meshStandardMaterial color="#78350F" roughness={0.8} />
+          </mesh>
+          {[-0.5, -0.16, 0.18, 0.52].map((bx, c) => (
+            <group key={c} position={[bx, 0.12, 0.02]}>
+              <mesh>
+                <cylinderGeometry args={[0.075, 0.085, 0.26, 8]} />
+                <meshStandardMaterial color={bottleColors[(r * 4 + c) % bottleColors.length]} roughness={0.22} />
+              </mesh>
+              <mesh position={[0, 0.17, 0]}>
+                <cylinderGeometry args={[0.032, 0.04, 0.09, 6]} />
+                <meshStandardMaterial color="#E2E8F0" />
+              </mesh>
+            </group>
+          ))}
+        </group>
+      ))}
+    </group>
+  );
+};
+
+let CACHED_FORMULA_TEX: THREE.CanvasTexture | null = null;
+function getFormulaBoardTexture(): THREE.CanvasTexture {
+  if (CACHED_FORMULA_TEX) return CACHED_FORMULA_TEX;
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 320;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    ctx.fillStyle = "#0F241D";
+    ctx.fillRect(0, 0, 512, 320);
+    ctx.strokeStyle = "#FACC15";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(12, 12, 488, 296);
+    ctx.fillStyle = "#F8FAFC";
+    ctx.font = "900 44px sans-serif";
+    ctx.fillText("2NaBr + Cl2 -> Br2", 34, 86);
+    ctx.fillStyle = "#7DD3FC";
+    ctx.font = "800 32px sans-serif";
+    ctx.fillText("CARTEL: 49c / LB", 34, 168);
+    ctx.fillStyle = "#34D399";
+    ctx.fillText("DOW EXPORT: 36c", 34, 224);
+    ctx.strokeStyle = "#FDE047";
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(395, 130);
+    ctx.lineTo(445, 160);
+    ctx.lineTo(445, 215);
+    ctx.lineTo(395, 245);
+    ctx.lineTo(345, 215);
+    ctx.lineTo(345, 160);
+    ctx.closePath();
+    ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  CACHED_FORMULA_TEX = tex;
+  return tex;
+}
+
+export const WallFormulaBoard3D: React.FC<{
+  position: [number, number, number];
+  rotationY?: number;
+  scale?: number;
+}> = ({ position, rotationY = 0, scale = 1 }) => {
+  const tex = useMemo(() => getFormulaBoardTexture(), []);
+  return (
+    <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
+      <mesh>
+        <boxGeometry args={[1.95, 1.25, 0.08]} />
+        <meshStandardMaterial color="#78350F" roughness={0.8} />
+      </mesh>
+      <mesh position={[0, 0, 0.048]}>
+        <planeGeometry args={[1.78, 1.08]} />
+        <meshBasicMaterial map={tex} />
+      </mesh>
+    </group>
+  );
+};
+
+export const WarmWallSconce3D: React.FC<{
+  position: [number, number, number];
+  rotationY?: number;
+}> = ({ position, rotationY = 0 }) => (
+  <group position={position} rotation={[0, rotationY, 0]}>
+    <mesh position={[0, 0, 0]}>
+      <boxGeometry args={[0.16, 0.28, 0.14]} />
+      <meshStandardMaterial color="#B45309" metalness={0.65} roughness={0.35} />
+    </mesh>
+    <mesh position={[0, 0.2, 0.14]}>
+      <sphereGeometry args={[0.12, 10, 10]} />
+      <meshBasicMaterial color="#FEF08A" />
+    </mesh>
+  </group>
+);
+
+export const StreetGasLamp3D: React.FC<{
+  position: [number, number, number];
+}> = ({ position }) => (
+  <group position={position}>
+    <mesh position={[0, 1.55, 0]}>
+      <cylinderGeometry args={[0.05, 0.09, 3.1, 10]} />
+      <meshStandardMaterial color="#1E293B" metalness={0.5} roughness={0.6} />
+    </mesh>
+    <mesh position={[0, 3.25, 0]}>
+      <cylinderGeometry args={[0.22, 0.15, 0.38, 8]} />
+      <meshBasicMaterial color="#FDE047" />
+    </mesh>
+    <mesh position={[0, 3.5, 0]}>
+      <coneGeometry args={[0.26, 0.22, 8]} />
+      <meshStandardMaterial color="#0F172A" />
+    </mesh>
+  </group>
+);
+
+export const CutMoreNote3D: React.FC<{
+  position: [number, number, number];
+  scale?: number;
+  shotStartFrame?: number;
+  shotEndFrame?: number;
+  slideActive?: boolean;
+}> = ({ position, scale = 1, shotStartFrame = 0, shotEndFrame = 100, slideActive = true }) => {
+  const frame = useCurrentFrame();
+  const noteTex = useMemo(
+    () => getStencilLabelTexture("CUT MORE!", "#FFFBEB", "#B91C1C", "#78350F"),
+    []
+  );
+  const u = Math.max(
+    0,
+    Math.min(1, (frame - shotStartFrame) / Math.max(1, shotEndFrame - shotStartFrame))
+  );
+  // Active ease-out physical desk slide right from frame 0 (0.00 -> 0.28 = ~0.0 -> 0.99s)
+  const slideP = slideActive ? 1 - Math.pow(1 - Math.min(1, u / 0.28), 3) : 1.0;
+  const dx = slideActive ? (1 - slideP) * 0.72 : 0.0;
+  const dz = slideActive ? (1 - slideP) * 0.16 : 0.0;
+  // Gloved hand visibly pushes the right border of the note during 0..1.05s without covering "E!"
+  const retract = Math.min(1, Math.max(0, (u - 0.28) / 0.12));
+  const showHand = slideActive && retract < 0.98;
+  const handOffsetX = 0.54 + retract * 0.65;
+  const handOffsetY = 0.06 + retract * 0.18;
+  const handOffsetZ = 0.04 - retract * 0.45;
+  const handScale = 1 - retract * 0.85;
+
+  return (
+    <group position={[position[0] + dx, position[1], position[2] + dz]} rotation={[0, -0.10, 0]} scale={scale}>
+      {/* Crisp Parchment Card Note resting flat-tilted toward viewer */}
+      <mesh position={[0, 0.032, 0]} rotation={[0.24, 0, 0]}>
+        <boxGeometry args={[0.92, 0.032, 0.50]} />
+        <meshStandardMaterial color="#FFFBEB" roughness={0.75} />
+      </mesh>
+      <mesh position={[0, 0.032, 0]} rotation={[0.24, 0, 0]} scale={[1.03, 1.15, 1.04]}>
+        <boxGeometry args={[0.92, 0.032, 0.50]} />
+        <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+      </mesh>
+      <mesh position={[0, 0.052, 0.008]} rotation={[-Math.PI / 2 + 0.24, 0, 0]}>
+        <planeGeometry args={[0.86, 0.45]} />
+        <meshBasicMaterial map={noteTex} />
+      </mesh>
+
+      {/* Hero Animated Gloved Pushing Hand & Suit Sleeve (visible during 0.0..1.1s slide) */}
+      {showHand && (
+        <group position={[handOffsetX, handOffsetY, handOffsetZ]} scale={handScale}>
+          {/* Cream-Gloved Palm resting firmly on right paper border */}
+          <mesh position={[-0.02, 0.0, 0.0]} scale={[1.25, 0.62, 1.0]}>
+            <sphereGeometry args={[0.11, 14, 10]} />
+            <meshStandardMaterial color="#FEF3C7" roughness={0.6} />
+          </mesh>
+          <mesh position={[-0.02, 0.0, 0.0]} scale={[1.38, 0.72, 1.12]}>
+            <sphereGeometry args={[0.11, 14, 10]} />
+            <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+          </mesh>
+          {/* Gloved Thumb & Index Fingers pressing parchment card */}
+          <mesh position={[-0.10, -0.005, 0.07]} rotation={[0, 0.25, 0]} scale={[1.1, 0.55, 0.72]}>
+            <sphereGeometry args={[0.055, 10, 8]} />
+            <meshStandardMaterial color="#FEF3C7" roughness={0.6} />
+          </mesh>
+          <mesh position={[-0.12, 0.005, -0.02]} rotation={[0, -0.1, 0]} scale={[1.3, 0.55, 0.65]}>
+            <sphereGeometry args={[0.052, 10, 8]} />
+            <meshStandardMaterial color="#FEF3C7" roughness={0.6} />
+          </mesh>
+          {/* Crisp White Shirt Cuff */}
+          <mesh position={[0.14, 0.03, -0.05]} rotation={[0.18, 0.35, -1.32]}>
+            <cylinderGeometry args={[0.09, 0.095, 0.12, 12]} />
+            <meshStandardMaterial color="#F8FAFC" roughness={0.55} />
+          </mesh>
+          {/* Navy Herbert Dow Suit Sleeve extending toward Dow */}
+          <mesh position={[0.42, 0.11, -0.18]} rotation={[0.18, 0.35, -1.32]}>
+            <cylinderGeometry args={[0.105, 0.12, 0.55, 14]} />
+            <meshStandardMaterial color="#1E40AF" roughness={0.72} />
+          </mesh>
+          <mesh position={[0.42, 0.11, -0.18]} rotation={[0.18, 0.35, -1.32]} scale={[1.08, 1.03, 1.08]}>
+            <cylinderGeometry args={[0.105, 0.12, 0.55, 14]} />
+            <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+          </mesh>
+        </group>
+      )}
+    </group>
+  );
+};
+
+export const PanedFactoryWindow3D: React.FC<{
+  position: [number, number, number];
+  size?: [number, number];
+  paneColor?: string;
+}> = ({ position, size = [1.8, 1.45], paneColor = "#FDE68A" }) => {
+  const [w, h] = size;
+  return (
+    <group position={position}>
+      {/* Outer Dark Timber / Iron Sill Frame */}
+      <mesh position={[0, 0, 0]}>
+        <boxGeometry args={[w + 0.16, h + 0.16, 0.08]} />
+        <meshStandardMaterial color="#2D160B" roughness={0.85} />
+      </mesh>
+      <mesh position={[0, -h * 0.5 - 0.06, 0.06]}>
+        <boxGeometry args={[w + 0.26, 0.10, 0.18]} />
+        <meshStandardMaterial color="#451A03" roughness={0.82} />
+      </mesh>
+      {/* Glowing Paned Glass */}
+      <mesh position={[0, 0, 0.046]}>
+        <planeGeometry args={[w, h]} />
+        <meshBasicMaterial color={paneColor} transparent opacity={0.78} />
+      </mesh>
+      {/* Cross Mullions (2x3 grid so window reads crisply, never a blank gray slab) */}
+      {[-w * 0.17, w * 0.17].map((mx, i) => (
+        <mesh key={`v-${i}`} position={[mx, 0, 0.06]}>
+          <boxGeometry args={[0.065, h, 0.04]} />
+          <meshStandardMaterial color="#1E293B" roughness={0.75} />
+        </mesh>
+      ))}
+      <mesh position={[0, 0, 0.06]}>
+        <boxGeometry args={[w, 0.065, 0.04]} />
+        <meshStandardMaterial color="#1E293B" roughness={0.75} />
+      </mesh>
+    </group>
+  );
+};
+
+let CACHED_MANIFEST_TEX: THREE.CanvasTexture | null = null;
+function getManifestBoardTexture(): THREE.CanvasTexture {
+  if (CACHED_MANIFEST_TEX) return CACHED_MANIFEST_TEX;
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 320;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    ctx.fillStyle = "#5C3D24";
+    ctx.fillRect(0, 0, 512, 320);
+    ctx.strokeStyle = "#F59E0B";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(12, 12, 488, 296);
+    // Pinned cream manifests
+    ctx.fillStyle = "#FEF3C7";
+    ctx.fillRect(36, 44, 195, 224);
+    ctx.fillRect(268, 44, 208, 224);
+    ctx.fillStyle = "#991B1B";
+    ctx.font = "900 26px sans-serif";
+    ctx.fillText("IMPORT LOG", 54, 84);
+    ctx.fillText("SHIPPING MANIFEST", 280, 84);
+    ctx.fillStyle = "#334155";
+    for (let y = 112; y <= 232; y += 30) {
+      ctx.fillRect(54, y, 152, 8);
+      ctx.fillRect(284, y, 168, 8);
+    }
+    ctx.strokeStyle = "#DC2626";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(62, 175, 130, 52);
+    ctx.fillStyle = "#DC2626";
+    ctx.font = "900 22px sans-serif";
+    ctx.fillText("15c BARREL", 68, 208);
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  CACHED_MANIFEST_TEX = tex;
+  return tex;
+}
+
+export const WarehouseManifestBoard3D: React.FC<{
+  position: [number, number, number];
+  rotationY?: number;
+  scale?: number;
+}> = ({ position, rotationY = 0, scale = 1 }) => {
+  const tex = useMemo(() => getManifestBoardTexture(), []);
+  return (
+    <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
+      <mesh>
+        <boxGeometry args={[2.0, 1.28, 0.08]} />
+        <meshStandardMaterial color="#451A03" roughness={0.85} />
+      </mesh>
+      <mesh position={[0, 0, 0.048]}>
+        <planeGeometry args={[1.82, 1.1]} />
+        <meshBasicMaterial map={tex} />
+      </mesh>
+    </group>
+  );
+};
+
+let CACHED_EXEC_PRICE_TEX: THREE.CanvasTexture | null = null;
+function getExecPriceTexture(): THREE.CanvasTexture {
+  if (CACHED_EXEC_PRICE_TEX) return CACHED_EXEC_PRICE_TEX;
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 320;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    ctx.fillStyle = "#1E1B18";
+    ctx.fillRect(0, 0, 512, 320);
+    ctx.strokeStyle = "#D97706";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(12, 12, 488, 296);
+    ctx.fillStyle = "#FACC15";
+    ctx.font = "900 30px sans-serif";
+    ctx.fillText("CARTEL TARIFF EXCHANGE", 42, 66, 424);
+    ctx.fillStyle = "#F8FAFC";
+    ctx.font = "800 30px sans-serif";
+    ctx.fillText("EUROPE FIX:  49c / LB", 42, 134, 424);
+    ctx.fillStyle = "#F87171";
+    ctx.fillText("U.S. FLOOR:  15c DUMP", 42, 188, 424);
+    // Crashing trend line graphic
+    ctx.strokeStyle = "#EF4444";
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(42, 232);
+    ctx.lineTo(155, 240);
+    ctx.lineTo(255, 266);
+    ctx.lineTo(445, 286);
+    ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  CACHED_EXEC_PRICE_TEX = tex;
+  return tex;
+}
+
+export const ExecutivePriceBoard3D: React.FC<{
+  position: [number, number, number];
+  rotationY?: number;
+  scale?: number;
+}> = ({ position, rotationY = 0, scale = 1 }) => {
+  const tex = useMemo(() => getExecPriceTexture(), []);
+  return (
+    <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
+      <mesh>
+        <boxGeometry args={[2.0, 1.28, 0.08]} />
+        <meshStandardMaterial color="#78350F" roughness={0.68} />
+      </mesh>
+      <mesh scale={[1.03, 1.04, 1.2]}>
+        <boxGeometry args={[2.0, 1.28, 0.08]} />
+        <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+      </mesh>
+      <mesh position={[0, 0, 0.048]}>
+        <planeGeometry args={[1.82, 1.1]} />
+        <meshBasicMaterial map={tex} />
+      </mesh>
+    </group>
+  );
+};
+
+/**
+ * Reusable near-lens 2.5D/3D foreground parallax anchor so every shot has depth cues
+ * near the viewport frame corners without blocking characters or captions.
+ */
+export const ForegroundParallaxSlot: React.FC<{
+  kind:
+    | "desk_edge"
+    | "barrel"
+    | "coins"
+    | "bookshelf"
+    | "flasks"
+    | "crate"
+    | "wrench"
+    | "espresso_cup"
+    | "steering_wheel"
+    | "smartphones";
+  side?: "left" | "right" | "center";
+  label?: string;
+  scale?: number;
+}> = ({ kind, side = "left", label, scale = 1 }) => {
+  if (
+    kind === "wrench" ||
+    kind === "espresso_cup" ||
+    kind === "steering_wheel" ||
+    kind === "smartphones"
+  ) {
+    return <TireShopForegroundSlot kind={kind} side={side} scale={scale} />;
+  }
+  const xPos = side === "center" ? 0.0 : side === "left" ? -1.95 : 1.95;
+  const rotY = side === "left" ? 0.34 : side === "right" ? -0.34 : 0.0;
+
+  if (kind === "barrel") {
+    return (
+      <WoodenBarrel3D
+        position={[xPos, 0, 2.28]}
+        rotationY={rotY}
+        scale={scale}
+        label={label ?? "IMPORT"}
+      />
+    );
+  }
+  if (kind === "crate") {
+    return (
+      <ExportCrate3D
+        position={[xPos, 0, 2.24]}
+        rotationY={rotY}
+        scale={scale}
+        stampText={label ?? "CARGO"}
+      />
+    );
+  }
+  if (kind === "coins") {
+    return (
+      <CashStackPile3D
+        position={[xPos * 0.65, 0.92, 1.65]}
+        scale={scale * 1.1}
+        stacks={5}
+        seed={`fg-coins-${side}`}
+      />
+    );
+  }
+  if (kind === "flasks") {
+    return (
+      <group position={[xPos * 0.72, 0, 2.05]} scale={scale * 0.85}>
+        <ChemLabBench3D
+          position={[0, 0, 0]}
+          rotationY={rotY}
+        />
+      </group>
+    );
+  }
+  if (kind === "bookshelf") {
+    return (
+      <LabApothecaryShelf3D
+        position={[xPos * 1.08, 1.45, 2.1]}
+        rotationY={rotY}
+        scale={scale * 0.9}
+      />
+    );
+  }
+  // desk_edge foreground balsa wood frame bar
+  return (
+    <group position={[0, 0.88, 1.95]} scale={scale}>
+      <mesh>
+        <boxGeometry args={[3.8, 0.12, 0.75]} />
+        <meshStandardMaterial color="#B46936" roughness={0.58} />
+      </mesh>
+      <mesh scale={[1.02, 1.15, 1.05]}>
+        <boxGeometry args={[3.8, 0.12, 0.75]} />
+        <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+      </mesh>
+    </group>
+  );
+};
+
+export const HangingSignFlip3D = StorefrontSign3D;
+export const SlidingDeskNote3D = CutMoreNote3D;
+
+let CACHED_NEWSPAPER_TEX: THREE.CanvasTexture | null = null;
+function getNewspaperCardTexture(headline: string, subhead: string): THREE.CanvasTexture {
+  if (CACHED_NEWSPAPER_TEX && headline === "BREAKING EXTRA!") return CACHED_NEWSPAPER_TEX;
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 384;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    ctx.fillStyle = "#F5EEDB";
+    ctx.fillRect(0, 0, 512, 384);
+    ctx.strokeStyle = "#1E293B";
+    ctx.lineWidth = 8;
+    ctx.strokeRect(10, 10, 492, 364);
+    ctx.fillStyle = "#0F172A";
+    ctx.fillRect(24, 24, 464, 42);
+    ctx.fillStyle = "#FEF08A";
+    ctx.font = "900 22px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("DAILY LEDGER & GAZETTE", 256, 52);
+    ctx.fillStyle = "#991B1B";
+    ctx.font = "900 44px sans-serif";
+    ctx.fillText(headline, 256, 122, 460);
+    ctx.fillStyle = "#334155";
+    ctx.font = "700 24px sans-serif";
+    ctx.fillText(subhead, 256, 162, 460);
+    // Crisp editorial crash-chart illustration (never a blank orange box!)
+    ctx.fillStyle = "#FFFFFF";
+    ctx.strokeStyle = "#475569";
+    ctx.lineWidth = 4;
+    ctx.fillRect(42, 186, 428, 158);
+    ctx.strokeRect(42, 186, 428, 158);
+    ctx.strokeStyle = "#DC2626";
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.moveTo(64, 212);
+    ctx.lineTo(165, 224);
+    ctx.lineTo(255, 266);
+    ctx.lineTo(355, 252);
+    ctx.lineTo(445, 326);
+    ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  if (headline === "BREAKING EXTRA!") CACHED_NEWSPAPER_TEX = tex;
+  return tex;
+}
+
+/** Diegetic illustrated broadsheet prop with crisp toon headline & editorial graphic. */
+export const IllustratedNewspaperCard3D: React.FC<{
+  position: [number, number, number];
+  rotation?: [number, number, number];
+  headline?: string;
+  subhead?: string;
+  scale?: number;
+}> = ({
+  position,
+  rotation = [0, 0, 0],
+  headline = "BREAKING EXTRA!",
+  subhead = "MONOPOLY COLLAPSES IN PRICE WAR",
+  scale = 1,
+}) => {
+  const tex = useMemo(() => getNewspaperCardTexture(headline, subhead), [headline, subhead]);
+  return (
+    <group position={position} rotation={rotation} scale={scale}>
+      <mesh>
+        <boxGeometry args={[1.15, 0.86, 0.03]} />
+        <meshStandardMaterial color="#E7DFC6" roughness={0.85} />
+      </mesh>
+      <mesh scale={[1.03, 1.04, 1.3]}>
+        <boxGeometry args={[1.15, 0.86, 0.03]} />
+        <meshBasicMaterial color={OUTLINE} side={THREE.BackSide} />
+      </mesh>
+      <mesh position={[0, 0, 0.018]}>
+        <planeGeometry args={[1.08, 0.80]} />
+        <meshBasicMaterial map={tex} />
+      </mesh>
     </group>
   );
 };

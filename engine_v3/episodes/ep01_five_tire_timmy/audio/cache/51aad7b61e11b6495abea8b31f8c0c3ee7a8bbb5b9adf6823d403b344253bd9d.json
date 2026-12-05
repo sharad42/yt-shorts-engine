@@ -1,0 +1,8 @@
+{
+  "character_id": "narrator",
+  "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+  "model_id": "eleven_v4",
+  "text": "Hour two, honking cars jammed three blocks for nine dollar tires.",
+  "stability": 0.55,
+  "similarity_boost": 0.8
+}

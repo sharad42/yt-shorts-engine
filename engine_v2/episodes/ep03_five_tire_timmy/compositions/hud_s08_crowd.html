@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; color: #f8fafc; overflow: hidden; }
+    .top-scrim { position: absolute; top: 0; left: 0; right: 0; height: 540px; background: linear-gradient(180deg, rgba(4, 11, 22, 0.72) 0%, rgba(4, 11, 22, 0.34) 60%, rgba(4, 11, 22, 0.0) 100%); }
+    .hud { position: absolute; top: 282px; left: 120px; right: 200px; display: flex; justify-content: center; }
+    .card { padding: 18px 28px; border-radius: 16px; background: rgba(6, 78, 59, 0.92); border: 3px solid #4ADE80; font-family: 'JetBrains Mono', monospace; font-size: 36px; font-weight: 900; color: #ECFDF5; box-shadow: 0 12px 28px rgba(0,0,0,0.6); }
+  </style>
+  <div id="root" data-composition-id="hud_s08_crowd" data-width="1080" data-height="1920">
+    <div class="top-scrim" data-layout-ignore></div>
+    <div id="hud_s08_crowd-clip" class="clip" data-start="0" data-duration="3.0333" data-track-index="0" style="position: absolute; inset: 0;">
+      <div class="hud"><div id="s08-card" class="card">+0 CUSTOMERS</div></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    const el = document.getElementById("s08-card"); const st = { c: 0 };
+    tl.fromTo("#s08-card", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.20 }, 0.02);
+    tl.to(st, { c: 120, duration: 2.366, ease: "power2.out", onUpdate: () => { el.textContent = "+" + Math.round(st.c) + " CUSTOMERS"; } }, 0.10);
+    tl.to("#s08-card", { opacity: 0, duration: 0.09 }, 2.933);
+    window.__timelines["hud_s08_crowd"] = tl;
+  </script>
+</template>
+</html>

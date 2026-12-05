@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; color: #f8fafc; overflow: hidden; }
+    .vf { position: absolute; top: 284px; left: 120px; right: 200px; height: 340px; }
+    .c { position: absolute; width: 42px; height: 42px; border-color: #EF4444; border-style: solid; }
+    .tl { top: 0; left: 0; border-width: 6px 0 0 6px; } .tr { top: 0; right: 0; border-width: 6px 6px 0 0; }
+    .bl { bottom: 0; left: 0; border-width: 0 0 6px 6px; } .br { bottom: 0; right: 0; border-width: 0 6px 6px 0; }
+    .rec { position: absolute; top: 22px; left: 22px; display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 30px; font-weight: 900; color: #EF4444; text-shadow: 0 3px 0 #090D16; }
+    .dot { width: 18px; height: 18px; border-radius: 50%; background: #EF4444; }
+  </style>
+  <div id="root" data-composition-id="hud_s13_rec" data-width="1080" data-height="1920">
+    <div id="hud_s13_rec-clip" class="clip" data-start="0" data-duration="4.2333" data-track-index="0" style="position: absolute; inset: 0;">
+      <div id="s13-vf" class="vf"><div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div><div class="rec"><div id="s13-dot" class="dot"></div><span>REC</span></div></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s13-vf", { opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1.0, duration: 0.18 }, 0.02);
+    tl.to("#s13-dot", { opacity: 0.2, duration: 0.26, yoyo: true, repeat: 8 }, 0.10);
+    tl.to("#s13-vf", { opacity: 0, duration: 0.09 }, 4.133);
+    window.__timelines["hud_s13_rec"] = tl;
+  </script>
+</template>
+</html>

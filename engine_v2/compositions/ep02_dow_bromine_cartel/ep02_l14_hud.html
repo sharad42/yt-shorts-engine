@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .badge-wrap {
+      position: absolute;
+      top: 294px;
+      left: 120px;
+      right: 200px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .morph-box {
+      position: relative;
+      padding: 14px 24px;
+      border-radius: 14px;
+      background: rgba(6, 18, 34, 0.92);
+      border: 2px solid #facc15;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.62);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .tag-a { color: #fca5a5; }
+    .tag-b { color: #34d399; display: none; }
+  </style>
+  <div id="root" data-composition-id="ep02_l14_hud" data-width="1080" data-height="1920">
+    <div id="l14-wrap" class="badge-wrap clip" data-start="0" data-duration="5.0667" data-track-index="0">
+      <div id="l14-card" class="morph-box">
+        <span id="l14-a" class="tag-a">GERMAN LABEL → STRIPPED</span>
+        <span id="l14-b" class="tag-b">REPACKED • 15¢ COST</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#l14-card", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.22, ease: "power3.out" }, 0);
+    tl.set("#l14-a", { display: "none" }, 2.25);
+    tl.set("#l14-b", { display: "inline" }, 2.25);
+    tl.fromTo("#l14-card", { scale: 1.0 }, { scale: 1.05, duration: 0.16, yoyo: true, repeat: 1 }, 2.25);
+    tl.to("#l14-card", { opacity: 0, duration: 0.09, ease: "power2.in" }, 4.96);
+    window.__timelines["ep02_l14_hud"] = tl;
+  </script>
+</template>
+</html>

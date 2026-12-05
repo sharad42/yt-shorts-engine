@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>L14 — Atlantic Boomerang Geographic SVG Vector Map</title>
+  <link rel="stylesheet" href="/core/fonts/fonts.css" />
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #d6c39c; }
+    canvas { display: block; width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <script type="module">
+    import { clamp, lerp, seg, eo, spring, mulberry } from '/core/lib.js';
+
+    const W = innerWidth || 1080;
+    const H = innerHeight || 1920;
+    window.DUR = 3.6000;
+
+    const canvas = document.getElementById('c');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    const rand = mulberry(190815);
+    const fibers = Array.from({ length: 340 }, () => ({
+      x: rand() * W, y: rand() * H, len: 10 + rand() * 30,
+      ang: rand() * Math.PI * 2, a: 0.05 + rand() * 0.08,
+    }));
+
+    const NA_SVG = new Path2D(
+      "M -30 430 C 42 428, 108 426, 148 442 C 176 454, 184 470, 212 464 C 242 456, 268 486, 294 500 " +
+      "C 314 510, 300 532, 272 536 C 248 540, 254 558, 282 558 C 314 558, 344 552, 358 566 " +
+      "C 368 578, 342 594, 320 584 C 296 576, 290 598, 298 610 C 306 622, 282 622, 266 634 " +
+      "C 250 646, 250 660, 256 676 C 262 692, 240 714, 226 742 C 218 760, 232 794, 216 814 " +
+      "C 202 820, 198 784, 192 758 C 184 736, 148 742, 118 750 C 86 760, 82 794, 92 824 " +
+      "C 100 848, 66 878, 22 890 C -8 894, -22 884, -30 875 Z"
+    );
+    const NEWFOUNDLAND_SVG = new Path2D(
+      "M 326 518 C 344 504, 368 514, 372 532 C 374 548, 346 554, 328 542 C 320 534, 318 524, 326 518 Z"
+    );
+    const CUBA_SVG = new Path2D("M 206 838 C 234 830, 266 838, 290 852 C 272 864, 238 860, 212 852 C 204 848, 200 840, 206 838 Z");
+    const LAKES_SVG = new Path2D(
+      "M 102 588 C 126 570, 152 574, 168 584 C 154 600, 126 606, 102 588 Z " +
+      "M 152 608 C 166 610, 168 638, 164 654 C 152 658, 146 632, 152 608 Z " +
+      "M 172 606 C 190 606, 200 622, 196 638 C 184 648, 170 630, 172 606 Z " +
+      "M 188 648 C 208 644, 222 636, 228 632 C 224 648, 204 658, 188 648 Z"
+    );
+    const GB_SVG = new Path2D(
+      "M 546 504 C 562 512, 578 528, 576 544 C 574 556, 566 560, 582 574 C 594 584, 586 594, 598 606 " +
+      "C 604 614, 590 626, 566 632 C 542 638, 524 646, 520 638 C 524 628, 540 620, 534 608 " +
+      "C 526 596, 548 592, 542 574 C 534 552, 522 536, 524 514 C 526 504, 538 500, 546 504 Z"
+    );
+    const IE_SVG = new Path2D(
+      "M 484 576 C 502 568, 518 576, 518 594 C 518 612, 508 626, 488 628 C 474 626, 470 590, 484 576 Z"
+    );
+    const EU_SVG = new Path2D(
+      "M 702 430 C 684 460, 666 492, 656 530 C 652 552, 664 568, 692 568 C 712 568, 720 584, 708 602 " +
+      "C 700 612, 722 618, 738 612 C 748 606, 730 590, 730 578 C 730 564, 756 548, 766 516 " +
+      "C 776 488, 804 486, 822 518 C 836 544, 824 578, 796 592 C 770 604, 736 608, 708 614 " +
+      "C 684 618, 658 624, 634 640 C 612 652, 598 656, 610 670 C 624 684, 628 706, 608 712 " +
+      "C 586 716, 558 712, 548 724 C 538 742, 542 778, 556 792 C 572 802, 602 790, 620 770 " +
+      "C 638 748, 656 732, 686 724 C 708 718, 722 746, 742 778 C 756 802, 764 824, 778 810 " +
+      "C 790 798, 774 764, 756 736 C 746 720, 764 726, 778 750 C 792 776, 796 814, 814 812 " +
+      "C 832 810, 838 784, 864 776 C 908 766, 998 762, 1110 752 L 1110 430 Z"
+    );
+    const ITALY_ISL_SVG = new Path2D(
+      "M 738 824 C 752 818, 766 822, 762 834 C 756 842, 736 838, 738 824 Z " +
+      "M 692 752 C 702 748, 706 766, 702 782 C 696 790, 688 776, 692 752 Z"
+    );
+    const AFRICA_EDGE_SVG = new Path2D(
+      "M 544 828 C 586 820, 648 822, 696 830 C 736 838, 752 856, 804 866 C 878 878, 992 882, 1110 886 " +
+      "L 1110 1085 L 520 1085 C 524 980, 526 878, 544 828 Z"
+    );
+
+    function quadPt(p0, p1, p2, u) {
+      const m = 1 - u;
+      return [
+        m * m * p0[0] + 2 * m * u * p1[0] + u * u * p2[0],
+        m * m * p0[1] + 2 * m * u * p1[1] + u * u * p2[1],
+      ];
+    }
+
+    window.render = function render(t) {
+      const p = clamp(t / window.DUR, 0, 1);
+
+      const ny = [262, 628];
+      const eu = [748, 650];
+      const leg2P = eo(seg(p, 0.25, 0.80));
+      const [shipX, shipY] = quadPt(ny, [495, 815], eu, leg2P);
+
+      // Continuous kinetic camera tracking ship across NY -> Europe
+      let camScale = 1.48, camFx = 285, camFy = 645, camRot = -0.02;
+      if (p < 0.28) {
+        const u = eo(p / 0.28);
+        camScale = lerp(1.52, 1.32, u);
+        camFx = lerp(285, 360, u);
+        camFy = lerp(645, 675, u);
+        camRot = lerp(-0.025, 0.0, u);
+      } else if (p < 0.72) {
+        const u = (p - 0.28) / 0.44;
+        camScale = lerp(1.32, 1.24, Math.sin(u * Math.PI) * 0.8);
+        camFx = lerp(360, 645, u);
+        camFy = lerp(675, 665, u);
+        camRot = lerp(0.0, 0.025, u);
+      } else {
+        const u = eo((p - 0.72) / 0.28);
+        camScale = lerp(1.26, 1.56, u);
+        camFx = lerp(645, 740, u);
+        camFy = lerp(665, 645, u);
+        camRot = lerp(0.025, 0.0, u);
+      }
+
+      const bg = ctx.createRadialGradient(W * 0.5, H * 0.45, 90, W * 0.5, H * 0.5, 1180);
+      bg.addColorStop(0, '#E9DEC4');
+      bg.addColorStop(0.6, '#CFE0DB');
+      bg.addColorStop(1, '#8CA5A8');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.save();
+      ctx.translate(W * 0.5, H * 0.43);
+      ctx.rotate(camRot);
+      ctx.scale(camScale, camScale);
+      ctx.translate(-camFx, -camFy);
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(-350, -350, W + 700, H + 700);
+
+      fibers.forEach((f) => {
+        ctx.strokeStyle = `rgba(92, 52, 18, ${f.a})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(f.x, f.y);
+        ctx.lineTo(f.x + Math.cos(f.ang) * f.len, f.y + Math.sin(f.ang) * f.len);
+        ctx.stroke();
+      });
+
+      ctx.strokeStyle = 'rgba(30, 58, 138, 0.20)';
+      ctx.lineWidth = 1.5;
+      for (let x = -120; x < W + 240; x += 95) {
+        ctx.beginPath(); ctx.moveTo(x, -100); ctx.lineTo(x, H + 100); ctx.stroke();
+      }
+      for (let y = 120; y < H + 120; y += 95) {
+        ctx.beginPath(); ctx.moveTo(-120, y); ctx.lineTo(W + 120, y); ctx.stroke();
+      }
+
+      const drawGeo = (path2d, fill, stroke, lw = 3.2) => {
+        ctx.fillStyle = fill; ctx.fill(path2d);
+        ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.stroke(path2d);
+      };
+      drawGeo(NA_SVG, '#D9C398', '#4A2E14', 3.4);
+      drawGeo(NEWFOUNDLAND_SVG, '#D9C398', '#4A2E14', 2.8);
+      drawGeo(CUBA_SVG, '#D9C398', '#4A2E14', 2.6);
+      drawGeo(LAKES_SVG, '#8DBAC6', '#4A2E14', 2.2);
+      drawGeo(AFRICA_EDGE_SVG, '#CBB384', '#4A2E14', 3.0);
+      drawGeo(EU_SVG, '#D9C398', '#4A2E14', 3.4);
+      drawGeo(ITALY_ISL_SVG, '#D9C398', '#4A2E14', 2.6);
+      drawGeo(GB_SVG, '#D9C398', '#4A2E14', 3.0);
+      drawGeo(IE_SVG, '#D9C398', '#4A2E14', 2.8);
+
+      // Leg 1: Germany -> New York (15c red import arc)
+      const leg1P = eo(seg(p, 0.01, 0.36));
+      ctx.save();
+      ctx.setLineDash([12, 10]);
+      ctx.lineDashOffset = -t * 95;
+      ctx.strokeStyle = '#DC2626';
+      ctx.lineWidth = 5.5;
+      ctx.beginPath();
+      ctx.moveTo(eu[0], eu[1]);
+      for (let s = 0; s <= 24; s++) {
+        const u = (s / 24) * leg1P;
+        const [qx, qy] = quadPt(eu, [505, 515], ny, u);
+        ctx.lineTo(qx, qy);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Leg 2: Boomerang Gold Arrow New York -> Europe (27c Resell)
+      if (leg2P > 0) {
+        ctx.strokeStyle = '#92400E';
+        ctx.lineWidth = 16;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(ny[0], ny[1]);
+        for (let s = 0; s <= 32; s++) {
+          const u = (s / 32) * leg2P;
+          const [qx, qy] = quadPt(ny, [495, 815], eu, u);
+          ctx.lineTo(qx, qy);
+        }
+        ctx.stroke();
+        ctx.strokeStyle = '#FACC15';
+        ctx.lineWidth = 9.5;
+        ctx.stroke();
+
+        const [px0, py0] = quadPt(ny, [495, 815], eu, Math.max(0, leg2P - 0.04));
+        const ang = Math.atan2(shipY - py0, shipX - px0);
+        ctx.save();
+        ctx.translate(shipX, shipY);
+        ctx.rotate(ang);
+        ctx.fillStyle = '#FACC15';
+        ctx.strokeStyle = '#090D16';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(22, 0);
+        ctx.lineTo(-14, -14);
+        ctx.lineTo(-8, 0);
+        ctx.lineTo(-14, 14);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.fillStyle = '#0F172A';
+      ctx.font = '700 24px "Fredoka", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('NEW YORK', ny[0] - 28, ny[1] + 48);
+      ctx.fillStyle = '#1E3A8A';
+      ctx.fillRect(ny[0] - 68, ny[1] + 58, 82, 34);
+      ctx.fillStyle = '#FEF08A';
+      ctx.font = '700 26px "Lilita One", sans-serif';
+      ctx.fillText('15c', ny[0] - 28, ny[1] + 84);
+
+      ctx.fillStyle = '#0F172A';
+      ctx.font = '700 24px "Fredoka", sans-serif';
+      ctx.fillText('EUROPE', eu[0] + 45, eu[1] - 45);
+
+      if (p > 0.72) {
+        const bp = spring((p - 0.72) * 4.5, 7, 0.38);
+        ctx.save();
+        ctx.translate(eu[0] + 35, eu[1] + 54);
+        ctx.scale(bp, bp);
+        ctx.fillStyle = '#047857';
+        ctx.strokeStyle = '#FACC15';
+        ctx.lineWidth = 5;
+        ctx.fillRect(-85, -34, 170, 68);
+        ctx.strokeRect(-85, -34, 170, 68);
+        ctx.fillStyle = '#FEF08A';
+        ctx.font = '700 38px "Lilita One", sans-serif';
+        ctx.fillText('SELL 27c', 0, 14);
+        ctx.restore();
+      }
+
+      ctx.restore();
+
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(28, 36, W - 56, H - 72);
+      const vig = ctx.createRadialGradient(W * 0.5, H * 0.45, 350, W * 0.5, H * 0.5, 1140);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(15, 23, 42, 0.46)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, W, H);
+    };
+
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      window.render(0);
+      window.READY = true;
+    });
+  </script>
+</body>
+</html>

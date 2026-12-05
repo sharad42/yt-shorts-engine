@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>L11 — 3-Block City Gridlock: Bumper-to-Bumper Red Car Chains</title>
+  <link rel="stylesheet" href="/core/fonts/fonts.css" />
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #141b26; }
+    canvas { display: block; width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <script type="module">
+    import { clamp, lerp, eo, mulberry } from '/core/lib.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const W = innerWidth || 1080;
+    const H = innerHeight || 1920;
+    const durParam = parseFloat(params.get('dur') || '3.8');
+    window.DUR = Number.isFinite(durParam) && durParam > 0 ? durParam : 3.8;
+
+    const canvas = document.getElementById('c');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    const rand = mulberry(31101);
+    const trees = Array.from({ length: 28 }, () => ({
+      x: 100 + rand() * 880,
+      y: 320 + rand() * 820,
+      r: 12 + rand() * 10
+    }));
+
+    window.render = function render(t) {
+      const p = clamp(t / window.DUR, 0, 1);
+
+      // Stylized Urban City Grid Canvas (zero dead void!)
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#182232');
+      bg.addColorStop(0.5, '#1E293B');
+      bg.addColorStop(1, '#0F172A');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Continuous kinetic pull-back & tilt reveal across 3 jammed city blocks (high visual sweep!)
+      const camScale = lerp(1.38, 0.94, eo(p));
+      const camRot = lerp(-0.10, 0.05, p);
+      const camX = lerp(475, 575, p);
+      const camY = lerp(675, 815, p);
+
+      ctx.save();
+      ctx.translate(W * 0.5, H * 0.43);
+      ctx.rotate(camRot);
+      ctx.scale(camScale, camScale);
+      ctx.translate(-camX, -camY);
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(-350, -350, W + 700, H + 700);
+
+      // Expanding bright red gridlock shockwave pulses radiating from Mega-Tire Lot (470, 730)
+      for (let ring = 0; ring < 3; ring++) {
+        const rp = (p * 2.2 + ring * 0.33) % 1.0;
+        const rad = 110 + rp * 580;
+        ctx.strokeStyle = `rgba(248, 113, 113, ${0.68 * (1 - rp)})`;
+        ctx.lineWidth = 18;
+        ctx.beginPath(); ctx.arc(470, 730, rad, 0, Math.PI * 2); ctx.stroke();
+      }
+
+      // City Blocks (3x5 architectural rooftops & green park medians spanning top-to-bottom edges)
+      const colX = [85, 365, 645];
+      const rowY = [165, 410, 645, 880, 1120];
+      const blkW = 210, blkH = 170;
+
+      rowY.forEach((by, r) => {
+        colX.forEach((bx, c) => {
+          const isMega = (r === 2 && c === 1);
+          ctx.fillStyle = isMega ? '#0F172A' : ((r + c) % 2 === 0 ? '#33445E' : '#3B4E6B');
+          ctx.strokeStyle = isMega ? '#FACC15' : '#475569';
+          ctx.lineWidth = isMega ? 6 : 3;
+          ctx.fillRect(bx, by, blkW, blkH);
+          ctx.strokeRect(bx, by, blkW, blkH);
+
+          if (isMega) {
+            ctx.fillStyle = '#EF4444';
+            ctx.fillRect(bx + 18, by + 18, blkW - 36, 36);
+            ctx.fillStyle = '#FEF08A';
+            ctx.font = '700 24px "Lilita One", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('MEGA-TIRE LOT', bx + blkW * 0.5, by + 44);
+            ctx.fillStyle = '#F87171';
+            ctx.font = '700 22px "Fredoka", sans-serif';
+            ctx.fillText('GRIDLOCKED', bx + blkW * 0.5, by + 115);
+          } else {
+            // Rooftop HVAC & skylight details
+            ctx.fillStyle = '#1E293B';
+            ctx.fillRect(bx + 24, by + 26, 62, 46);
+            ctx.fillRect(bx + 115, by + 84, 68, 52);
+            ctx.fillStyle = '#14532D';
+            ctx.beginPath(); ctx.arc(bx + 165, by + 42, 16, 0, Math.PI * 2); ctx.fill();
+          }
+        });
+      });
+
+      // Street Lanes & Crosswalks spanning top-to-bottom full frame
+      const streetXs = [330, 610, 890];
+      const streetYs = [135, 380, 612, 846, 1082, 1320];
+      ctx.fillStyle = '#0F172A';
+      streetXs.forEach((sx) => ctx.fillRect(sx - 30, -40, 60, H + 80));
+      streetYs.forEach((sy) => ctx.fillRect(-40, sy - 28, W + 80, 56));
+
+      // Yellow dashed lane markings
+      ctx.save();
+      ctx.setLineDash([16, 14]);
+      ctx.strokeStyle = 'rgba(250, 204, 21, 0.55)';
+      ctx.lineWidth = 3;
+      streetXs.forEach((sx) => {
+        ctx.beginPath(); ctx.moveTo(sx, -40); ctx.lineTo(sx, H + 40); ctx.stroke();
+      });
+      streetYs.forEach((sy) => {
+        ctx.beginPath(); ctx.moveTo(-40, sy); ctx.lineTo(W + 40, sy); ctx.stroke();
+      });
+      ctx.restore();
+
+      // Glowing Red Bumper-to-Bumper Car Chains Snaking Block by Block!
+      const snakeSegs = [
+        [120, 612, 860, 612],
+        [890, 612, 890, 846],
+        [860, 846, 140, 846],
+        [330, 380, 330, 1080],
+        [610, 380, 610, 1080],
+        [140, 1082, 860, 1082],
+      ];
+      const blink = 0.65 + 0.35 * Math.sin(t * 14);
+
+      snakeSegs.forEach(([x1, y1, x2, y2], sIdx) => {
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        const ang = Math.atan2(dy, dx);
+        const nCars = Math.floor(len / 34);
+        const growLimit = clamp((p * 1.35) - sIdx * 0.12, 0.15, 1.0);
+        const activeCars = Math.floor(nCars * growLimit);
+
+        for (let k = 0; k < activeCars; k++) {
+          const u = (k / nCars + (t * 0.06)) % 1.0;
+          const cx = x1 + dx * u;
+          const cy = y1 + dy * u;
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(ang);
+          // Glowing red brake halo
+          ctx.fillStyle = `rgba(239, 68, 68, ${0.35 * blink})`;
+          ctx.fillRect(-17, -11, 34, 22);
+          ctx.fillStyle = '#EF4444';
+          ctx.strokeStyle = '#090D16';
+          ctx.lineWidth = 2;
+          ctx.fillRect(-12, -7, 24, 14);
+          ctx.strokeRect(-12, -7, 24, 14);
+          ctx.fillStyle = '#FEF08A';
+          ctx.fillRect(9, -5, 3, 10);
+          ctx.restore();
+        }
+      });
+
+      // Street Trees for warmth
+      trees.forEach((tr) => {
+        if (tr.x > 340 && tr.x < 640 && tr.y > 600 && tr.y < 860) return;
+        ctx.fillStyle = 'rgba(22, 163, 74, 0.45)';
+        ctx.beginPath(); ctx.arc(tr.x, tr.y, tr.r * 0.55, 0, Math.PI * 2); ctx.fill();
+      });
+
+      ctx.restore();
+
+      const vig = ctx.createRadialGradient(W * 0.5, H * 0.45, 340, W * 0.5, H * 0.5, 1140);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(6, 9, 20, 0.55)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, W, H);
+    };
+
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      window.render(0);
+      window.READY = true;
+    });
+  </script>
+</body>
+</html>

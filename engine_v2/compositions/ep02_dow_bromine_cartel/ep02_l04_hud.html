@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .badge-wrap {
+      position: absolute;
+      top: 294px;
+      left: 120px;
+      right: 200px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .crate-badge {
+      padding: 12px 22px;
+      border-radius: 12px;
+      background: rgba(7, 22, 46, 0.90);
+      border: 2px solid #38bdf8;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .crate-badge b {
+      color: #facc15;
+    }
+  </style>
+  <div id="root" data-composition-id="ep02_l04_hud" data-width="1080" data-height="1920">
+    <div id="l04-wrap" class="badge-wrap clip" data-start="0" data-duration="4.4000" data-track-index="0">
+      <div id="l04-badge" class="crate-badge">DOW EXPORT: <b>36¢</b></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#l04-badge", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.24, ease: "power3.out" }, 0);
+    tl.to("#l04-badge", { opacity: 0, duration: 0.09, ease: "power2.in" }, 4.29);
+    window.__timelines["ep02_l04_hud"] = tl;
+  </script>
+</template>
+</html>

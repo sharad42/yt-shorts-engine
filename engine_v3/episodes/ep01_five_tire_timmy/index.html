@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="lib/whip_transitions.js"></script>
+    <script src="lib/parallax_25d.js"></script>
+    <script src="lib/captions.js"></script>
+    <script src="lib/data_cards.js"></script>
+    <style>
+      :root {
+        --v3-ground: #060914;
+        --v3-teal: #0b2239;
+        --v3-amber: #facc15;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--v3-ground);
+        font-family: 'Montserrat', 'Segoe UI', 'Arial Black', sans-serif;
+      }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .cam-rig {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        visibility: hidden;
+      }
+      .cam-inner {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      .v3-media-fill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+      }
+
+      /* Captions: hard-cut 0ms lag, bottom: 540px, left: 165px, right: 205px, soft 25% scrim */
+      .v3-cap-scrim {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 420px;
+        height: 340px;
+        pointer-events: none;
+        z-index: 34;
+        background: linear-gradient(
+          180deg,
+          rgba(4, 11, 22, 0.0) 0%,
+          rgba(4, 11, 22, 0.25) 38%,
+          rgba(4, 11, 22, 0.25) 72%,
+          rgba(4, 11, 22, 0.0) 100%
+        );
+      }
+      .v3-cap-layer {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 540px;
+        padding: 0 205px 0 165px;
+        overflow: visible;
+        text-align: center;
+        pointer-events: none;
+        z-index: 35;
+      }
+      .v3-cap-group {
+        position: absolute;
+        left: 165px;
+        right: 205px;
+        bottom: 0;
+        visibility: hidden;
+        opacity: 0;
+        transition: none !important;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 10px 20px;
+        overflow: visible;
+      }
+      .v3-cap-word {
+        display: inline-block;
+        font-size: 50px;
+        font-weight: 900;
+        line-height: 1.12;
+        color: #ffffff;
+        transition: none !important;
+        -webkit-text-stroke: 8px #000000;
+        paint-order: stroke fill;
+        text-shadow: 0 5px 0 #000000, 0 10px 22px rgba(0, 0, 0, 0.92);
+      }
+
+      /* Upper HUD cards: top 280-285px (text >= 298px inside Shorts safe zone), left >= 120px, right >= 200px, font >= 28px */
+      .v3-hud-zone {
+        position: absolute;
+        top: 280px;
+        left: 120px;
+        right: 200px;
+        pointer-events: none;
+        z-index: 25;
+      }
+      .v3-hud-card {
+        border-radius: 20px;
+        padding: 18px 24px;
+        background: rgba(6, 12, 26, 0.88);
+        border: 3px solid #facc15;
+        box-shadow: 0 16px 34px rgba(0, 0, 0, 0.52);
+        color: #f8fafc;
+      }
+      .v3-hud-kicker {
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+      .v3-hud-metric {
+        font-size: 38px;
+        font-weight: 900;
+        line-height: 1.1;
+        color: #ffffff;
+      }
+      .v3-hud-sub {
+        font-size: 30px;
+        font-weight: 600;
+        color: #cbd5e1;
+        margin-top: 4px;
+      }
+
+      /* Tier 3 Data/Map Stage grounded in rich dark-teal Balsa stage */
+      .v3-tier3-stage {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 38%, #10324d 0%, #08182a 58%, #040914 100%);
+      }
+      .v3-t3-grid {
+        position: absolute;
+        inset: -560px;
+        background-image:
+          linear-gradient(rgba(45, 212, 191, 0.36) 2.5px, transparent 2.5px),
+          linear-gradient(90deg, rgba(45, 212, 191, 0.36) 2.5px, transparent 2.5px);
+        background-size: 64px 64px;
+      }
+      .v3-t3-sweep {
+        position: absolute;
+        inset: -320px;
+        pointer-events: none;
+        background: linear-gradient(
+          112deg,
+          rgba(45, 212, 191, 0.0) 22%,
+          rgba(45, 212, 191, 0.24) 45%,
+          rgba(250, 204, 21, 0.22) 53%,
+          rgba(45, 212, 191, 0.0) 76%
+        );
+      }
+      .v3-t3-panel {
+        position: absolute;
+        left: 128px;
+        right: 204px;
+        top: 300px;
+        min-height: 820px;
+        max-height: 890px;
+        padding: 28px 26px;
+        border-radius: 26px;
+        background: rgba(6, 13, 28, 0.78);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 3px solid rgba(250, 204, 21, 0.85);
+        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.70);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .v3-t3-header {
+        font-size: 34px;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        color: #fde047;
+        border-bottom: 2px solid rgba(250, 204, 21, 0.35);
+        padding-bottom: 12px;
+        margin-bottom: 18px;
+      }
+      .v3-t3-cards-row {
+        display: flex;
+        gap: 16px;
+        justify-content: space-between;
+      }
+      .v3-t3-metric-box {
+        flex: 1;
+        padding: 18px 14px;
+        border-radius: 18px;
+        background: rgba(15, 23, 42, 0.88);
+        border: 3px solid #facc15;
+        text-align: center;
+      }
+      .v3-t3-m-lbl {
+        font-size: 32px;
+        font-weight: 800;
+        color: #cbd5e1;
+        margin-bottom: 8px;
+      }
+      .v3-t3-m-val {
+        font-family: 'JetBrains Mono', 'Consolas', monospace;
+        font-size: 50px;
+        font-weight: 900;
+        line-height: 1.05;
+      }
+      .v3-t3-bar-wrap { margin-top: 18px; }
+      .v3-t3-bar-label {
+        font-size: 32px;
+        font-weight: 800;
+        color: #f8fafc;
+        margin-bottom: 10px;
+      }
+      .v3-t3-bar-track {
+        width: 100%;
+        height: 28px;
+        border-radius: 14px;
+        background: rgba(30, 41, 59, 0.95);
+        overflow: hidden;
+        border: 2px solid rgba(148, 163, 184, 0.45);
+      }
+      .v3-t3-bar-fill {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(90deg, #f59e0b 0%, #ef4444 100%);
+      }
+      .v3-judo-banner-wrap {
+        position: absolute;
+        left: 128px;
+        right: 204px;
+        top: 635px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+      }
+      .v3-judo-banner {
+        width: 100%;
+        padding: 42px 28px;
+        border-radius: 26px;
+        text-align: center;
+        background: rgba(6, 13, 28, 0.80);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 4px solid #facc15;
+        box-shadow: 0 28px 68px rgba(0, 0, 0, 0.78), 0 0 42px rgba(250, 204, 21, 0.22);
+        font-size: 64px;
+        font-weight: 900;
+        letter-spacing: 0.07em;
+        line-height: 1.1;
+        color: #facc15;
+        text-shadow: 0 4px 16px rgba(0, 0, 0, 0.9);
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+      <defs>
+        <filter id="v3-blur-x" x="-25%" y="0%" width="150%" height="100%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="34 0" />
+        </filter>
+        <filter id="v3-blur-y" x="0%" y="-25%" width="100%" height="150%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="0 38" />
+        </filter>
+        <filter id="v3-blur-zoom" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="16 16" />
+        </filter>
+      </defs>
+    </svg>
+
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="64.7667"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <div id="video-stage" data-motion-blur="on" data-motion-blur-shutter="240" data-layout-allow-overflow style="position: absolute; inset: 0; overflow: hidden; z-index: 1;">
+        <div id="cam-01" class="cam-rig" data-layout-allow-overflow data-layout-allow-occlusion data-layout-allow-safe-zone style="z-index: 2;">
+          <div id="cam-inner-01" class="cam-inner" data-layout-allow-overflow>
+            <video id="vid-01" class="clip v3-media-fill" data-start="0.0000" data-duration="3.0083" data-playback-rate="0.9873" data-track-index="0" src="i2v_clips/shot_01.mp4" muted playsinline></video>
+          </div>
+        </div>
+        <div id="cam-02" class="cam-rig" data-layout-allow-overflow data-layout-allow-occlusion data-layout-allow-safe-zone style="z-index: 1;">
+          <div id="cam-inner-02" class="cam-inner" data-layout-allow-overflow>
+            <div id="t3-02" class="clip v3-media-fill" data-start="2.8583" data-duration="3.4833" data-track-index="0"></div>
+          </div>
+        </div>
+        <div id="cam-03" class="cam-rig" data-layout-allow-overflow data-layout-allow-occlusion data-layout-allow-safe-zone style="z-index: 1;">
+          <div id="cam-inner-03" class="cam-inner" data-layout-allow-overflow>
+            <img id="img-03" class="clip v3-media-fill" data-start="6.1917" data-duration="2.9500" data-track-index="0" src="keyframes_clean/shot_03.png" alt="shot_03" />
+          </div>
+        </div>
+        <div id="cam-04" class="cam-rig" data-layout-allow-overflow data-layout-allow-occlusion data-layout-allow-safe-zone style="z-index: 1;">
+          <div id="cam-inner-04" class="cam-inner" data-layout-allow-overflow>
+            <img id="img-04" class="clip v3-media-fill" data-start="8.9917" data-duration="4.5167" data-track-index="0" src="keyframes_clean/shot_04.png" alt="shot_04" />
+          </div>
+        </div>
+        <div id="cam-05" class="cam-rig" data-layout-allow-overflow data-layout-allow-occlusion data-layout-allow-safe-zone style="z-index: 1;">
+          <div id="cam-inner-05" class="cam-inner" data-layout-allow-overflow>
+            <img id="img-05" class="clip v3-media-fill" data-start="13.3583" data-duration="3.9167" data-track-index="0" src="keyframes_clean/shot_05.png" alt="shot_05" />
+          </div>
+        </div>
+        <div id="cam-06" class="cam-rig" data-layout-allow-overflow data-layout-allow-occlusion data-layout-allow-safe-zone style="z-index: 1;">
+          <div id="cam-inner-06" class="cam-inner" data-layout-allow-overflow>
+            <img id="img-06" class="clip v3-media-fill" data-start="17.1250" data-duration="2.1500" data-track-index="0" src="keyframes_clean/shot_06.png" alt="shot_06" />
+          </div>
+        </div>
+        <div id="cam-07" class="cam-rig" data-layout-allow-overflow data-layout-allow-occlusion data-layout-allow-safe-zone style="z-index: 1;">
+          <div id="cam-inner-07" class="cam-inner" data-layout-allow-overflow>
+            <img id="img-07" class="clip v3-media-fill" data-start="19.1250" data-duration="3.0833" data-track-index="0" src="keyframes_clean/shot_07.png" alt="shot_07" />
+          </div>
+        </div>
+        <div id="cam-08" class="cam-rig" data-layout-allow-overflow data-layout-allow-occlusion data-layout-allow-safe-zone style="z-index: 1;">
+          <div id="cam-inner-08" class="cam-inner" data-layout-allow-overflow>
+            <div id="t3-08" class="clip v3-media-fill" data-start="22.0583" data-duration="3.5167" data-track-index="0"></div>
+          </div>
+        </div>
+        <div id="cam-09" class="cam-rig" data-layout-allow-overflow data-layout-allow-occlusion data-layout-allow-safe-zone style="z-index: 1;">
+          <div id="cam-inner-09" class="cam-inner" data-layout-allow-overflow>
+            <img id="img-09" class="clip v3-media-fill" data-start="25.4250" data-duration="3.0500" data-track-index="0" src="keyframes_clean/shot_09.png" alt="shot_09" />
+          </div>
+        </div>
+        <div id="cam-10" class="cam-rig" data-layout-allow-overflow data-layout-allow-occlusion data-layout-allow-safe-zone style="z-index: 1;">
+          <div id="cam-inner-10" class="cam-inner" data-layout-allow-overflow>
+            <img id="img-10" class="clip v3-media-fill" data-start="28.3250" data-duration="3.8833" data-track-index="0" src="keyframes_clean/shot_10.png" alt="shot_10" />
+          </div>
+        </div>
+        <div id="cam-11" class="cam-rig" data-layout-allow-overflow data-layout-allow-occlusion data-layout-allow-safe-zone style="z-index: 1;">
+          <div id="cam-inner-11" class="cam-inner" data-layout-allow-overflow>
+            <div id="t3-11" class="clip v3-media-fill" data-start="32.0583" data-duration="3.8500" data-track-index="0"></div>
+          </div>
+        </div>
+        <div id="cam-12" class="cam-rig" data-layout-allow-overflow data-layout-allow-occlusion data-layout-allow-safe-zone style="z-index: 1;">
+          <div id="cam-inner-12" class="cam-inner" data-layout-allow-overflow>
+            <img id="img-12" class="clip v3-media-fill" data-start="35.7583" data-duration="3.1500" data-track-index="0" src="keyframes_clean/shot_12.png" alt="shot_12" />
+          </div>
+        </div>
+        <div id="cam-13" class="cam-rig" data-layout-allow-overflow data-layout-allow-occlusion data-layout-allow-safe-zone style="z-index: 1;">
+          <div id="cam-inner-13" class="cam-inner" data-layout-allow-overflow>
+            <img id="img-13" class="clip v3-media-fill" data-start="38.7583" data-duration="4.6167" data-track-index="0" src="keyframes_clean/shot_13.png" alt="shot_13" />
+          </div>
+        </div>
+        <div id="cam-14" class="cam-rig" data-layout-allow-overflow data-layout-allow-occlusion data-layout-allow-safe-zone style="z-index: 1;">
+          <div id="cam-inner-14" class="cam-inner" data-layout-allow-overflow>
+            <img id="img-14" class="clip v3-media-fill" data-start="43.2250" data-duration="3.9167" data-track-index="0" src="keyframes_clean/shot_14.png" alt="shot_14" />
+          </div>
+        </div>
+        <div id="cam-15" class="cam-rig" data-layout-allow-overflow data-layout-allow-occlusion data-layout-allow-safe-zone style="z-index: 1;">
+          <div id="cam-inner-15" class="cam-inner" data-layout-allow-overflow>
+            <img id="img-15" class="clip v3-media-fill" data-start="46.9917" data-duration="3.2833" data-track-index="0" src="keyframes_clean/shot_15.png" alt="shot_15" />
+          </div>
+        </div>
+        <div id="cam-16" class="cam-rig" data-layout-allow-overflow data-layout-allow-occlusion data-layout-allow-safe-zone style="z-index: 1;">
+          <div id="cam-inner-16" class="cam-inner" data-layout-allow-overflow>
+            <img id="img-16" class="clip v3-media-fill" data-start="50.1250" data-duration="2.8833" data-track-index="0" src="keyframes_clean/shot_16.png" alt="shot_16" />
+          </div>
+        </div>
+        <div id="cam-17" class="cam-rig" data-layout-allow-overflow data-layout-allow-occlusion data-layout-allow-safe-zone style="z-index: 1;">
+          <div id="cam-inner-17" class="cam-inner" data-layout-allow-overflow>
+            <img id="img-17" class="clip v3-media-fill" data-start="52.8583" data-duration="3.0500" data-track-index="0" src="keyframes_clean/shot_17.png" alt="shot_17" />
+          </div>
+        </div>
+        <div id="cam-18" class="cam-rig" data-layout-allow-overflow data-layout-allow-occlusion data-layout-allow-safe-zone style="z-index: 1;">
+          <div id="cam-inner-18" class="cam-inner" data-layout-allow-overflow>
+            <div id="t3-18" class="clip v3-media-fill" data-start="55.7583" data-duration="2.5500" data-track-index="0"></div>
+          </div>
+        </div>
+        <div id="cam-19" class="cam-rig" data-layout-allow-overflow data-layout-allow-occlusion data-layout-allow-safe-zone style="z-index: 1;">
+          <div id="cam-inner-19" class="cam-inner" data-layout-allow-overflow>
+            <div id="t3-19" class="clip v3-media-fill" data-start="58.1583" data-duration="4.0167" data-track-index="0"></div>
+          </div>
+        </div>
+        <div id="cam-20" class="cam-rig" data-layout-allow-overflow data-layout-allow-occlusion data-layout-allow-safe-zone style="z-index: 1;">
+          <div id="cam-inner-20" class="cam-inner" data-layout-allow-overflow>
+            <img id="img-20" class="clip v3-media-fill" data-start="62.0250" data-duration="2.6417" data-track-index="0" src="keyframes_clean/shot_20.png" alt="shot_20" />
+          </div>
+        </div>
+      </div>
+      <img id="cover-thumbnail" class="clip" data-motion-blur="off" data-start="64.66570" data-duration="0.1030" data-track-index="0" src="assets/thumbnail.png" alt="ep01_five_tire_timmy" style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 99; visibility: hidden;" />
+      <div id="hud-overlay-stage" data-motion-blur="off" style="position: absolute; inset: 0; pointer-events: none; z-index: 25;"></div>
+      <div id="captions-stage" data-motion-blur="off" style="position: absolute; inset: 0; pointer-events: none; z-index: 35;"></div>
+      <audio id="audio-voice" data-start="0" data-duration="64.6667" data-track-index="3" data-volume="0.92" data-fade-out="0.015" src="audio/voice.wav"></audio>
+      <audio id="audio-bed" data-start="0" data-duration="64.7667" data-track-index="4" data-volume="0.26" data-fade-in="0.03" data-fade-out="0.08" src="audio/bed_bgm.wav"></audio>
+      <audio id="sfx-whip-01" data-start="2.8683" data-duration="0.1800" data-track-index="6" data-volume="0.20" data-fade-in="0.010" data-fade-out="0.045" src="audio/sfx/sfx_whip_01.wav"></audio>
+      <audio id="sfx-whip-02" data-start="6.2017" data-duration="0.2600" data-track-index="6" data-volume="0.20" data-fade-in="0.010" data-fade-out="0.065" src="audio/sfx/sfx_whip_02.wav"></audio>
+      <audio id="sfx-whip-03" data-start="9.0017" data-duration="0.2400" data-track-index="6" data-volume="0.20" data-fade-in="0.010" data-fade-out="0.060" src="audio/sfx/sfx_whip_03.wav"></audio>
+      <audio id="sfx-whip-04" data-start="13.3683" data-duration="0.3000" data-track-index="6" data-volume="0.20" data-fade-in="0.010" data-fade-out="0.070" src="audio/sfx/sfx_whip_04.wav"></audio>
+      <audio id="sfx-whip-05" data-start="17.1350" data-duration="0.2800" data-track-index="6" data-volume="0.20" data-fade-in="0.010" data-fade-out="0.070" src="audio/sfx/sfx_whip_05.wav"></audio>
+      <audio id="sfx-whip-06" data-start="19.1350" data-duration="0.1800" data-track-index="6" data-volume="0.20" data-fade-in="0.010" data-fade-out="0.045" src="audio/sfx/sfx_whip_06.wav"></audio>
+      <audio id="sfx-whip-07" data-start="22.0683" data-duration="0.2600" data-track-index="6" data-volume="0.20" data-fade-in="0.010" data-fade-out="0.065" src="audio/sfx/sfx_whip_07.wav"></audio>
+      <audio id="sfx-whip-08" data-start="25.4350" data-duration="0.2400" data-track-index="6" data-volume="0.20" data-fade-in="0.010" data-fade-out="0.060" src="audio/sfx/sfx_whip_08.wav"></audio>
+      <audio id="sfx-whip-09" data-start="28.3350" data-duration="0.3000" data-track-index="6" data-volume="0.20" data-fade-in="0.010" data-fade-out="0.070" src="audio/sfx/sfx_whip_09.wav"></audio>
+      <audio id="sfx-whip-10" data-start="32.0683" data-duration="0.2800" data-track-index="6" data-volume="0.20" data-fade-in="0.010" data-fade-out="0.070" src="audio/sfx/sfx_whip_10.wav"></audio>
+      <audio id="sfx-whip-11" data-start="35.7683" data-duration="0.1800" data-track-index="6" data-volume="0.20" data-fade-in="0.010" data-fade-out="0.045" src="audio/sfx/sfx_whip_11.wav"></audio>
+      <audio id="sfx-whip-12" data-start="38.7683" data-duration="0.2600" data-track-index="6" data-volume="0.20" data-fade-in="0.010" data-fade-out="0.065" src="audio/sfx/sfx_whip_12.wav"></audio>
+      <audio id="sfx-whip-14" data-start="47.0017" data-duration="0.3000" data-track-index="6" data-volume="0.20" data-fade-in="0.010" data-fade-out="0.070" src="audio/sfx/sfx_whip_14.wav"></audio>
+      <audio id="sfx-whip-15" data-start="50.1350" data-duration="0.2800" data-track-index="6" data-volume="0.20" data-fade-in="0.010" data-fade-out="0.070" src="audio/sfx/sfx_whip_15.wav"></audio>
+      <audio id="sfx-whip-16" data-start="52.8683" data-duration="0.1800" data-track-index="6" data-volume="0.20" data-fade-in="0.010" data-fade-out="0.045" src="audio/sfx/sfx_whip_16.wav"></audio>
+      <audio id="sfx-whip-17" data-start="55.7683" data-duration="0.2600" data-track-index="6" data-volume="0.20" data-fade-in="0.010" data-fade-out="0.065" src="audio/sfx/sfx_whip_17.wav"></audio>
+      <audio id="sfx-whip-18" data-start="58.1683" data-duration="0.2400" data-track-index="6" data-volume="0.20" data-fade-in="0.010" data-fade-out="0.060" src="audio/sfx/sfx_whip_18.wav"></audio>
+      <audio id="sfx-whip-19" data-start="62.0350" data-duration="0.3000" data-track-index="6" data-volume="0.20" data-fade-in="0.010" data-fade-out="0.070" src="audio/sfx/sfx_whip_19.wav"></audio>
+      <audio id="sfx-rubber-tag" data-start="0.0800" data-duration="0.6200" data-track-index="5" data-volume="0.36" data-fade-in="0.010" data-fade-out="0.070" src="audio/sfx/sfx_rubber_tag.wav"></audio>
+      <audio id="sfx-five-dings" data-start="3.0933" data-duration="1.4500" data-track-index="5" data-volume="0.32" data-fade-in="0.010" data-fade-out="0.070" src="audio/sfx/sfx_five_dings.wav"></audio>
+      <audio id="sfx-spit-take" data-start="9.6167" data-duration="0.6800" data-track-index="5" data-volume="0.34" data-fade-in="0.010" data-fade-out="0.070" src="audio/sfx/sfx_spit_take.wav"></audio>
+      <audio id="sfx-gate-mob" data-start="19.3400" data-duration="1.2500" data-track-index="5" data-volume="0.34" data-fade-in="0.010" data-fade-out="0.070" src="audio/sfx/sfx_gate_mob.wav"></audio>
+      <audio id="sfx-car-horns" data-start="32.2933" data-duration="1.2800" data-track-index="5" data-volume="0.30" data-fade-in="0.010" data-fade-out="0.070" src="audio/sfx/sfx_car_horns.wav"></audio>
+      <audio id="sfx-crowbar-snap" data-start="36.0533" data-duration="0.9500" data-track-index="5" data-volume="0.34" data-fade-in="0.010" data-fade-out="0.070" src="audio/sfx/sfx_crowbar_snap.wav"></audio>
+      <audio id="sfx-shutter-burst" data-start="41.8800" data-duration="0.9800" data-track-index="5" data-volume="0.32" data-fade-in="0.010" data-fade-out="0.070" src="audio/sfx/sfx_shutter_burst.wav"></audio>
+      <audio id="sfx-climax-heartbeat" data-start="42.9500" data-duration="0.2800" data-track-index="5" data-volume="0.28" data-fade-in="0.010" data-fade-out="0.070" src="audio/sfx/sfx_climax_heartbeat.wav"></audio>
+      <audio id="sfx-zap-shatter" data-start="43.3200" data-duration="1.4500" data-track-index="5" data-volume="0.42" data-fade-in="0.010" data-fade-out="0.070" src="audio/sfx/sfx_zap_shatter.wav"></audio>
+      <audio id="sfx-shutter-slam" data-start="47.2067" data-duration="1.0500" data-track-index="5" data-volume="0.38" data-fade-in="0.010" data-fade-out="0.070" src="audio/sfx/sfx_shutter_slam.wav"></audio>
+    </div>
+
+    <script id="episode-manifest" type="application/json">{"slug": "ep01_five_tire_timmy", "title": "Five-Tire Timmy (Caperbox Ep 01)", "has_thumbnail": true, "thumbnail_src": "assets/ep03_five_tire_timmy_thumbnail.png", "hero_prop_appearance": "THE 5-TIRE STACK: Five chunky black rubber tires stacked neatly with a bright neon-yellow hang tag displaying '$200' crossed out in red and bold '$9' in black.", "cast": {"narrator": {"voice_id": "TX3LPaxmHKxFdv7VOQHJ", "label": "Liam (Crisp Engaging Storyteller)", "model_id": "eleven_v4", "stability": 0.55, "similarity_boost": 0.8, "appearance": "Off-screen storyteller."}, "big_rex": {"voice_id": "pNInz6obpgDQGcFmaJgB", "label": "Adam (Deep Booming Corporate Boss)", "model_id": "eleven_v4", "stability": 0.25, "similarity_boost": 0.78, "appearance": "BIG REX: Stout loud corporate tire mogul in dark charcoal pinstripe suit jacket over a gold-trimmed vest, crisp white dress shirt, bright red tie, expressive bushy eyebrows, round vinyl/clay head."}, "tim": {"voice_id": "bIHbv24MWmeRgasZH58o", "label": "Will (Calm Witty Male)", "model_id": "eleven_v4", "stability": 0.5, "similarity_boost": 0.82, "appearance": "TIM: Relaxed clever young mechanic in faded blue denim coveralls over a white tee, dark navy mechanic cap, holding a warm ceramic coffee mug, calm confident smirk."}}, "dialogue": [{"line": 1, "shot_id": "shot_01", "character_id": "narrator", "text": "Tim sold two hundred dollar tires for nine bucks.", "pre_pause_s": 0.0}, {"line": 2, "shot_id": "shot_02", "character_id": "narrator", "text": "He stocked just five, burning nine hundred fifty-five dollars.", "pre_pause_s": 0.04}, {"line": 3, "shot_id": "shot_03", "character_id": "narrator", "text": "Then he locked up and taped one yellow receipt outside.", "pre_pause_s": 0.04}, {"line": 4, "shot_id": "shot_04", "character_id": "narrator", "text": "Across the road, Mega-Tire boss Rex spat coffee laughing.", "pre_pause_s": 0.04}, {"line": 5, "shot_id": "shot_05", "character_id": "big_rex", "emotion_tag": "[laughing loudly]", "stability": 0.22, "text": "\"Five-Tire Timmy just went broke!\"", "pre_pause_s": 0.05}, {"line": 5, "shot_id": "shot_05", "character_id": "narrator", "text": "Rex roared.", "pre_pause_s": 0.03}, {"line": 6, "shot_id": "shot_06", "character_id": "big_rex", "emotion_tag": "[arrogant]", "stability": 0.35, "text": "\"Send his leftovers straight to me!\"", "pre_pause_s": 0.05}, {"line": 7, "shot_id": "shot_07", "character_id": "narrator", "text": "By eight ten, a mob jammed Tim's locked gate.", "pre_pause_s": 0.04}, {"line": 8, "shot_id": "shot_08", "character_id": "narrator", "text": "Angry drivers flooded straight into Rex's giant warehouse.", "pre_pause_s": 0.04}, {"line": 9, "shot_id": "shot_09", "character_id": "narrator", "text": "Rex grinned behind his register while Tim sipped coffee.", "pre_pause_s": 0.04}, {"line": 10, "shot_id": "shot_10", "character_id": "narrator", "text": "Hour one, forty drivers flashed photos of Tim's receipt at Rex's counter.", "pre_pause_s": 0.04}, {"line": 11, "shot_id": "shot_11", "character_id": "narrator", "text": "Hour two, honking cars jammed three blocks for nine dollar tires.", "pre_pause_s": 0.04}, {"line": 12, "shot_id": "shot_12", "character_id": "narrator", "text": "Hour three, Rex took a crowbar to his price match billboard.", "pre_pause_s": 0.04}, {"line": 13, "shot_id": "shot_13", "character_id": "big_rex", "emotion_tag": "[panicked, shouting]", "stability": 0.2, "text": "\"Stop selling tires!\"", "pre_pause_s": 0.05}, {"line": 13, "shot_id": "shot_13", "character_id": "narrator", "text": "Rex shrieked as fifty phones zoomed in.", "pre_pause_s": 0.03}, {"line": 14, "shot_id": "shot_14", "character_id": "narrator", "text": "By sunset, his register bled nearly three hundred thousand dollars.", "pre_pause_s": 0.33}, {"line": 15, "shot_id": "shot_15", "character_id": "narrator", "text": "Rex's flagship warehouse slammed its steel shutters dead.", "pre_pause_s": 0.04}, {"line": 16, "shot_id": "shot_16", "character_id": "tim", "emotion_tag": "[smug, calm]", "stability": 0.48, "text": "\"Tough day, Rex?\"", "pre_pause_s": 0.05}, {"line": 16, "shot_id": "shot_16", "character_id": "narrator", "text": "Tim smirked from across the street.", "pre_pause_s": 0.03}, {"line": 17, "shot_id": "shot_17", "character_id": "narrator", "text": "Never wrestle a giant, just drop a marble under his boots.", "pre_pause_s": 0.04}, {"line": 18, "shot_id": "shot_18", "character_id": "narrator", "text": "In business, that is Judo Economics.", "pre_pause_s": 0.04}, {"line": 19, "shot_id": "shot_19", "character_id": "narrator", "text": "Tim capped his hit at five tires, while Rex bled on fifteen hundred.", "pre_pause_s": 0.04}, {"line": 20, "shot_id": "shot_20", "character_id": "narrator", "text": "Turns out, Five-Tire Timmy only ever needed five.", "pre_pause_s": 0.04}], "shared_math": {"retail_price": 200, "promo_price": 9, "loss_per_tire": "retail_price - promo_price", "tim_tires": 5, "tim_total_loss": "-(tim_tires * loss_per_tire)", "rex_tires": 1500, "rex_total_loss": "-(rex_tires * loss_per_tire)", "leverage_ratio": "round(rex_tires / tim_tires)", "s02_tires_left": "round(tim_tires * (1 - u))", "s02_tires_sold": "tim_tires - s02_tires_left", "s02_loss": "-(s02_tires_sold * loss_per_tire)", "s08_customers": "round(120 * u)", "s11_bleed": "-round(48000 + 64000 * u)", "s11_tires_est": "round(abs(s11_bleed) / loss_per_tire)", "s19_tim_loss": "round(tim_total_loss * min(1, u * 1.4))", "s19_rex_loss": "round(rex_total_loss * u)"}, "shots": [{"id": "shot_01", "line": 1, "tier": 1, "parallax": "spring_push_in", "prompt": "Medium close-up of TIM in his cozy warm-lit tire garage slapping a bright neon yellow '$9' price tag (showing '$200' crossed out in red above bold black '$9') onto a neat stack of five chunky black rubber tires, workbench and wrenches softly lit behind him", "motion_prompt": "Tim smoothly slaps the bright yellow $9 price tag onto the stack of five tires with a confident smirk while warm shop lights glow behind him", "micro_vfx": [{"type": "sparkle_pop", "x": 640, "y": 720, "offset": 0.35, "duration": 1.1}], "start": 0.0, "duration": 2.9333}, {"id": "shot_02", "line": 2, "tier": 3, "transitionIn": "whip_right_blur", "tier3_card": {"card_style": "stock_cutaway", "bg_image": "keyframes_clean/shot_01.png", "header": "TIM'S LOSS-LEADER CAP (5 TIRES)", "animate_delay": 0.08, "finish_frac": 0.74, "bindings": [{"label": "STOCK LEFT", "math_ref": "s02_tires_left", "format": "int", "tone": "teal", "expected_start": 5, "expected_end": 0}, {"label": "CAPPED HIT", "math_ref": "s02_loss", "format": "currency", "tone": "danger", "expected_start": 0, "expected_end": -955}], "progress_bar": {"label": "FIVE TIRES SOLD", "math_ref": "s02_tires_sold", "max_value": 5}}, "start": 2.9333, "duration": 3.3333, "cutAt": 2.9333}, {"id": "shot_03", "line": 3, "tier": 2, "transitionIn": "whip_left_blur", "parallax": "spring_push_in", "prompt": "Medium shot outside the small brick tire shop at dawn: the ribbed steel roll-up garage door is closed all the way down to the sidewalk and locked securely at its bottom center with a heavy metal padlock latched directly onto a bolted steel door bracket; the mechanic character from the attached cast sheet stands beside the front shop window taping one bright yellow '$9' paper receipt flat against the glass", "start": 6.2667, "duration": 2.8, "cutAt": 6.2667}, {"id": "shot_04", "line": 4, "tier": 2, "transitionIn": "whip_right_blur", "parallax": "impact_shake", "prompt": "Tight medium close-up inside a bright large tire warehouse showroom: the red-faced boss character in the dark charcoal gold-trimmed suit and red tie from the attached cast sheet bursts out laughing in surprise while holding a ceramic coffee mug, accidentally spluttering a comical splash of coffee droplets into the air as he looks out the window across the street", "start": 9.0667, "duration": 4.3667, "cutAt": 9.0667}, {"id": "shot_05", "line": 5, "tier": 2, "transitionIn": "crash_zoom_blur", "parallax": "spring_pull_back", "prompt": "Wide low-angle dynamic shot inside the giant Mega-Tire warehouse: BIG REX leaning back slapping his belly and roaring with open-mouthed mocking laughter, rows of towering tire racks stretching behind him", "start": 13.4333, "duration": 3.7667, "cutAt": 13.4333}, {"id": "shot_06", "line": 6, "tier": 2, "transitionIn": "whip_left_blur", "parallax": "dolly_right", "prompt": "Three-quarter smug over-the-shoulder angle of BIG REX grinning arrogantly and pointing his thumb across the street through the showroom glass toward Tim's tiny locked garage across the road", "start": 17.2, "duration": 2.0, "cutAt": 17.2}, {"id": "shot_07", "line": 7, "tier": 2, "transitionIn": "whip_right_blur", "parallax": "impact_shake", "prompt": "Street-level shot of everyday angry drivers shaking TIM's locked chain-link garage gate and pointing impatiently at the yellow receipt taped in the closed shop window", "start": 19.2, "duration": 2.9333, "cutAt": 19.2}, {"id": "shot_08", "line": 8, "tier": 3, "transitionIn": "whip_down_blur", "tier3_card": {"card_style": "street_map", "bg_image": "keyframes_clean/shot_03.png", "header": "MEGA-TIRE WAREHOUSE", "animate_delay": 0.08, "finish_frac": 0.74, "bindings": [{"label": "DIVERTED BUYERS", "math_ref": "s08_customers", "format": "plus_int", "tone": "green", "expected_start": 0, "expected_end": 120}]}, "start": 22.1333, "duration": 3.3667, "cutAt": 22.1333}, {"id": "shot_09", "line": 9, "tier": 2, "transitionIn": "whip_right_blur", "parallax": "dolly_left", "prompt": "Split-depth cinematic frame: in warm foreground BIG REX greedily rubs his hands behind a shiny vintage brass cash register inside Mega-Tire; visible across the street through the glass window, TIM sits peacefully outside his tiny shop sipping his coffee mug", "micro_vfx": [{"type": "coffee_steam", "x": 750, "y": 650}], "start": 25.5, "duration": 2.9, "cutAt": 25.5}, {"id": "shot_10", "line": 10, "tier": 2, "transitionIn": "whip_left_blur", "parallax": "spring_push_in", "prompt": "Dramatic counter perspective: a wall of outstretched customer hands thrusting glowing smartphone screens displaying Tim's bright yellow '$9' receipt directly into BIG REX's stunned face behind the Mega-Tire counter", "micro_vfx": [{"type": "camera_flash", "offset": 0.35}], "start": 28.4, "duration": 3.7333, "cutAt": 28.4}, {"id": "shot_11", "line": 11, "tier": 3, "transitionIn": "whip_up_blur", "tier3_card": {"card_style": "traffic_grid", "bg_image": "keyframes_clean/shot_10.png", "header": "HOUR 2 \u2014 3-BLOCK TRAFFIC GRIDLOCK", "animate_delay": 0.08, "finish_frac": 0.74, "bindings": [{"label": "WAREHOUSE BLEED", "math_ref": "s11_bleed", "format": "currency", "tone": "danger", "expected_start": -48000, "expected_end": -112000}, {"label": "MATCHED TIRES", "math_ref": "s11_tires_est", "format": "int", "tone": "amber", "expected_start": 251, "expected_end": 586}]}, "start": 32.1333, "duration": 3.7, "cutAt": 32.1333}, {"id": "shot_12", "line": 12, "tier": 2, "transitionIn": "whip_down_blur", "parallax": "impact_shake", "prompt": "Action shot on the Mega-Tire storefront roof at golden dusk: sweating, red-faced BIG REX perched on a metal ladder frantically prying a fully visible, uncropped glowing neon sign reading 'WE MATCH ANY LOCAL RECEIPT!' in the middle frame band with a red steel crowbar", "start": 35.8333, "duration": 3.0, "cutAt": 35.8333}, {"id": "shot_13", "line": 13, "tier": 2, "transitionIn": "crash_zoom_blur", "parallax": "spring_push_in", "prompt": "High-tension comedic reaction close-up: the panicked, wide-eyed red-faced boss character in the dark charcoal gold-trimmed suit and red tie from the attached cast sheet frozen partway up a metal ladder, illuminated by bright camera flashes and dozens of glowing handheld screen lights held up by an excited crowd standing below", "micro_vfx": [{"type": "rec_viewfinder"}, {"type": "camera_flash", "offset": 0.3}, {"type": "camera_flash", "offset": 0.85}], "start": 38.8333, "duration": 4.4667, "cutAt": 38.8333}, {"id": "shot_14", "line": 14, "tier": 2, "transitionIn": "crash_zoom_blur", "parallax": "impact_shake", "prompt": "Explosive climax close-up on the Mega-Tire counter: the vintage brass cash register short-circuiting and bursting open with red electric sparks, coiled springs, and flying green dollar bills under dramatic dark-teal and red rim light", "start": 43.3, "duration": 3.7667, "cutAt": 43.3}, {"id": "shot_15", "line": 15, "tier": 2, "transitionIn": "whip_down_blur", "parallax": "spring_pull_back", "prompt": "Melancholy wide sunset shot outside the Mega-Tire flagship warehouse: heavy corrugated steel security shutters slammed completely shut over the storefront while defeated BIG REX sits slumped on the concrete curb holding his head", "start": 47.0667, "duration": 3.1333, "cutAt": 47.0667}, {"id": "shot_16", "line": 16, "tier": 2, "transitionIn": "whip_right_blur", "parallax": "dolly_left", "prompt": "Warm sunset medium shot of TIM leaning calmly outside his tidy little garage raising a steaming ceramic coffee mug in a cool smug toast toward Rex across the street", "micro_vfx": [{"type": "coffee_steam", "x": 620, "y": 640}], "start": 50.2, "duration": 2.7333, "cutAt": 50.2}, {"id": "shot_17", "line": 17, "tier": 2, "transitionIn": "whip_right_blur", "parallax": "spring_push_impact", "prompt": "Dynamic medium shot of panicked BIG REX in dark charcoal gold-trimmed pinstripe suit slipping backward in shock as his boot steps onto one tiny glowing yellow marble on polished wooden floorboards against a dark teal backdrop", "start": 52.9333, "duration": 2.9, "cutAt": 52.9333}, {"id": "shot_18", "line": 18, "tier": 3, "transitionIn": "crash_zoom_blur", "tier3_card": {"card_style": "judo_banner", "banner_only": true, "bg_image": "keyframes_clean/shot_17.png", "header": "JUDO ECONOMICS", "bindings": []}, "start": 55.8333, "duration": 2.4, "cutAt": 55.8333}, {"id": "shot_19", "line": 19, "tier": 3, "transitionIn": "whip_left_blur", "tier3_card": {"card_style": "comparison_split", "header": "TIM (5 TIRES) VS. REX (1,500 TIRES)", "left_bg": "keyframes_clean/shot_01.png", "right_bg": "keyframes_clean/shot_15.png", "animate_delay": 0.08, "finish_frac": 0.74, "bindings": [{"label": "TIM: 5 TIRES", "math_ref": "s19_tim_loss", "format": "currency", "tone": "amber", "expected_start": 0, "expected_end": -955}, {"label": "REX: 1,500 TIRES", "math_ref": "s19_rex_loss", "format": "currency", "tone": "danger", "expected_start": 0, "expected_end": -286500}]}, "start": 58.2333, "duration": 3.8667, "cutAt": 58.2333}, {"id": "shot_20", "line": 20, "tier": 2, "transitionIn": "whip_right_blur", "parallax": "spring_push_in", "prompt": "Tight charismatic hero close-up of TIM inside his warm garage flipping the bright yellow '$9' tag effortlessly between his fingers and giving a knowing wink straight at the camera", "start": 62.1, "duration": 2.5667, "cutAt": 62.1}], "huds": [{"id": "hud_04_rex", "shot_id": "shot_04", "title": "", "metric": "BIG REX \u2014 MEGA-TIRE", "top_px": 268, "accent": "#FACC15", "start": 9.1067, "duration": 4.2267}, {"id": "hud_05_nick", "shot_id": "shot_05", "title": "", "metric": "\"FIVE-TIRE TIMMY\"", "top_px": 268, "accent": "#EF4444", "start": 13.4733, "duration": 3.6267}, {"id": "hud_07_soldout", "shot_id": "shot_07", "title": "8:10 AM", "metric": "SOLD OUT \u2014 LOCKED", "top_px": 268, "accent": "#EF4444", "start": 19.24, "duration": 2.7933}, {"id": "hud_10_hr1", "shot_id": "shot_10", "title": "HOUR 1", "metric": "40 PHONE RECEIPTS", "top_px": 268, "accent": "#EF4444", "start": 28.44, "duration": 3.5933}, {"id": "hud_12_hr3", "shot_id": "shot_12", "title": "HOUR 3", "metric": "PRYING THE SIGN", "top_px": 268, "accent": "#EF4444", "start": 35.8733, "duration": 2.86}, {"id": "hud_14_bleed", "shot_id": "shot_14", "title": "SUNSET DAMAGE", "metric": "-$286,500", "subtitle": "1,500 Tires Matched", "top_px": 268, "accent": "#EF4444", "start": 43.34, "duration": 3.6267}, {"id": "hud_15_closed", "shot_id": "shot_15", "title": "", "metric": "CLOSED FOR GOOD", "top_px": 268, "accent": "#EF4444", "start": 47.1067, "duration": 2.9933}, {"id": "hud_20_loop", "shot_id": "shot_20", "title": "", "metric": "FIVE-TIRE TIMMY \u2713", "top_px": 268, "accent": "#FACC15", "start": 62.14, "duration": 2.4267}], "audio_plan": {"crisis_mood": "minor_ticking_tension", "act1_shots": 3, "climax_dropout_shot_id": "shot_13", "climax_dropout_s": 1.5, "voice_tempo": 1.17, "compress_internal_pauses": true, "sfx_cues": [{"shot_id": "shot_01", "category": "rubber_tag_slap", "offset_s": 0.08, "volume": 0.36, "tag": "sfx_rubber_tag"}, {"shot_id": "shot_02", "category": "five_cash_dings", "offset_s": 0.16, "volume": 0.32, "tag": "sfx_five_dings"}, {"shot_id": "shot_04", "category": "spit_take", "offset_s": 0.55, "volume": 0.34, "tag": "sfx_spit_take"}, {"shot_id": "shot_07", "category": "gate_mob_rattle", "offset_s": 0.14, "volume": 0.34, "tag": "sfx_gate_mob"}, {"shot_id": "shot_11", "category": "car_horns", "offset_s": 0.16, "volume": 0.3, "tag": "sfx_car_horns"}, {"shot_id": "shot_12", "category": "crowbar_snap", "offset_s": 0.22, "volume": 0.34, "tag": "sfx_crowbar_snap"}, {"shot_id": "shot_13", "category": "shutter_burst", "end_before_shot_end_s": 0.44, "volume": 0.32, "tag": "sfx_shutter_burst"}, {"shot_id": "shot_13", "category": "heartbeat_thump", "in_climax_gap": true, "volume": 0.28, "tag": "sfx_climax_heartbeat"}, {"shot_id": "shot_14", "category": "zap_shatter", "offset_s": 0.02, "volume": 0.42, "tag": "sfx_zap_shatter"}, {"shot_id": "shot_15", "category": "shutter_slam", "offset_s": 0.14, "volume": 0.38, "tag": "sfx_shutter_slam"}]}, "cuts": [2.9333, 6.2667, 9.0667, 13.4333, 17.2, 19.2, 22.1333, 25.5, 28.4, 32.1333, 35.8333, 38.8333, 43.3, 47.0667, 50.2, 52.9333, 55.8333, 58.2333, 62.1], "story_dur": 64.6667, "total_dur": 64.7667, "audio": {"voice_rel": "audio/voice.wav", "voice_dur": 64.674, "bgm_rel": "audio/bed_bgm.wav", "dropout_start": 41.78, "dropout_end": 43.28, "act4_drop": 43.3, "sfx": [{"id": "sfx-whip-01", "category": "whip", "variant": "whip_air", "start": 2.8683, "duration": 0.18, "volume": 0.2, "fade_in": 0.01, "fade_out": 0.045, "track_index": 6, "rel": "audio/sfx/sfx_whip_01.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_01.wav"}, {"id": "sfx-whip-02", "category": "paper_slide", "variant": "ledger_slide", "start": 6.2017, "duration": 0.26, "volume": 0.2, "fade_in": 0.01, "fade_out": 0.065, "track_index": 6, "rel": "audio/sfx/sfx_whip_02.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_02.wav"}, {"id": "sfx-whip-03", "category": "bass_swipe", "variant": "taut_bass_whip", "start": 9.0017, "duration": 0.24, "volume": 0.2, "fade_in": 0.01, "fade_out": 0.06, "track_index": 6, "rel": "audio/sfx/sfx_whip_03.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_03.wav"}, {"id": "sfx-whip-04", "category": "wood_thump", "variant": "gavel_slam", "start": 13.3683, "duration": 0.3, "volume": 0.2, "fade_in": 0.01, "fade_out": 0.07, "track_index": 6, "rel": "audio/sfx/sfx_whip_04.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_04.wav"}, {"id": "sfx-whip-05", "category": "sign_flip", "variant": "hinge_creak_snap", "start": 17.135, "duration": 0.28, "volume": 0.2, "fade_in": 0.01, "fade_out": 0.07, "track_index": 6, "rel": "audio/sfx/sfx_whip_05.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_05.wav"}, {"id": "sfx-whip-06", "category": "whip", "variant": "whip_cloth", "start": 19.135, "duration": 0.18, "volume": 0.2, "fade_in": 0.01, "fade_out": 0.045, "track_index": 6, "rel": "audio/sfx/sfx_whip_06.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_06.wav"}, {"id": "sfx-whip-07", "category": "paper_slide", "variant": "paper_flick", "start": 22.0683, "duration": 0.26, "volume": 0.2, "fade_in": 0.01, "fade_out": 0.065, "track_index": 6, "rel": "audio/sfx/sfx_whip_07.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_07.wav"}, {"id": "sfx-whip-08", "category": "bass_swipe", "variant": "low_impact_sweep", "start": 25.435, "duration": 0.24, "volume": 0.2, "fade_in": 0.01, "fade_out": 0.06, "track_index": 6, "rel": "audio/sfx/sfx_whip_08.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_08.wav"}, {"id": "sfx-whip-09", "category": "wood_thump", "variant": "crate_bump", "start": 28.335, "duration": 0.3, "volume": 0.2, "fade_in": 0.01, "fade_out": 0.07, "track_index": 6, "rel": "audio/sfx/sfx_whip_09.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_09.wav"}, {"id": "sfx-whip-10", "category": "sign_flip", "variant": "wood_clack", "start": 32.0683, "duration": 0.28, "volume": 0.2, "fade_in": 0.01, "fade_out": 0.07, "track_index": 6, "rel": "audio/sfx/sfx_whip_10.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_10.wav"}, {"id": "sfx-whip-11", "category": "whip", "variant": "whip_paper", "start": 35.7683, "duration": 0.18, "volume": 0.2, "fade_in": 0.01, "fade_out": 0.045, "track_index": 6, "rel": "audio/sfx/sfx_whip_11.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_11.wav"}, {"id": "sfx-whip-12", "category": "paper_slide", "variant": "parchment_snap", "start": 38.7683, "duration": 0.26, "volume": 0.2, "fade_in": 0.01, "fade_out": 0.065, "track_index": 6, "rel": "audio/sfx/sfx_whip_12.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_12.wav"}, {"id": "sfx-whip-14", "category": "wood_thump", "variant": "gavel_slam", "start": 47.0017, "duration": 0.3, "volume": 0.2, "fade_in": 0.01, "fade_out": 0.07, "track_index": 6, "rel": "audio/sfx/sfx_whip_14.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_14.wav"}, {"id": "sfx-whip-15", "category": "sign_flip", "variant": "hinge_creak_snap", "start": 50.135, "duration": 0.28, "volume": 0.2, "fade_in": 0.01, "fade_out": 0.07, "track_index": 6, "rel": "audio/sfx/sfx_whip_15.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_15.wav"}, {"id": "sfx-whip-16", "category": "whip", "variant": "whip_paper", "start": 52.8683, "duration": 0.18, "volume": 0.2, "fade_in": 0.01, "fade_out": 0.045, "track_index": 6, "rel": "audio/sfx/sfx_whip_16.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_16.wav"}, {"id": "sfx-whip-17", "category": "paper_slide", "variant": "paper_flick", "start": 55.7683, "duration": 0.26, "volume": 0.2, "fade_in": 0.01, "fade_out": 0.065, "track_index": 6, "rel": "audio/sfx/sfx_whip_17.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_17.wav"}, {"id": "sfx-whip-18", "category": "bass_swipe", "variant": "low_impact_sweep", "start": 58.1683, "duration": 0.24, "volume": 0.2, "fade_in": 0.01, "fade_out": 0.06, "track_index": 6, "rel": "audio/sfx/sfx_whip_18.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_18.wav"}, {"id": "sfx-whip-19", "category": "wood_thump", "variant": "crate_bump", "start": 62.035, "duration": 0.3, "volume": 0.2, "fade_in": 0.01, "fade_out": 0.07, "track_index": 6, "rel": "audio/sfx/sfx_whip_19.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_whip_19.wav"}, {"id": "sfx-rubber-tag", "category": "rubber_tag_slap", "variant": "rubber_thud_sticker_slap", "start": 0.08, "duration": 0.62, "volume": 0.36, "fade_in": 0.01, "fade_out": 0.07, "track_index": 5, "rel": "audio/sfx/sfx_rubber_tag.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_rubber_tag.wav"}, {"id": "sfx-five-dings", "category": "five_cash_dings", "variant": "five_brass_pings", "start": 3.0933, "duration": 1.45, "volume": 0.32, "fade_in": 0.01, "fade_out": 0.07, "track_index": 5, "rel": "audio/sfx/sfx_five_dings.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_five_dings.wav"}, {"id": "sfx-spit-take", "category": "spit_take", "variant": "coffee_spit_spray", "start": 9.6167, "duration": 0.68, "volume": 0.34, "fade_in": 0.01, "fade_out": 0.07, "track_index": 5, "rel": "audio/sfx/sfx_spit_take.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_spit_take.wav"}, {"id": "sfx-gate-mob", "category": "gate_mob_rattle", "variant": "iron_gate_crowd", "start": 19.34, "duration": 1.25, "volume": 0.34, "fade_in": 0.01, "fade_out": 0.07, "track_index": 5, "rel": "audio/sfx/sfx_gate_mob.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_gate_mob.wav"}, {"id": "sfx-car-horns", "category": "car_horns", "variant": "gridlock_horns_chord", "start": 32.2933, "duration": 1.28, "volume": 0.3, "fade_in": 0.01, "fade_out": 0.07, "track_index": 5, "rel": "audio/sfx/sfx_car_horns.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_car_horns.wav"}, {"id": "sfx-crowbar-snap", "category": "crowbar_snap", "variant": "iron_pry_bolt_crack", "start": 36.0533, "duration": 0.95, "volume": 0.34, "fade_in": 0.01, "fade_out": 0.07, "track_index": 5, "rel": "audio/sfx/sfx_crowbar_snap.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_crowbar_snap.wav"}, {"id": "sfx-shutter-burst", "category": "shutter_burst", "variant": "paparazzi_shutter_burst", "start": 41.88, "duration": 0.98, "volume": 0.32, "fade_in": 0.01, "fade_out": 0.07, "track_index": 5, "rel": "audio/sfx/sfx_shutter_burst.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_shutter_burst.wav"}, {"id": "sfx-climax-heartbeat", "category": "heartbeat_thump", "variant": "muted_pulse_thump", "start": 42.95, "duration": 0.28, "volume": 0.28, "fade_in": 0.01, "fade_out": 0.07, "track_index": 5, "rel": "audio/sfx/sfx_climax_heartbeat.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_climax_heartbeat.wav"}, {"id": "sfx-zap-shatter", "category": "zap_shatter", "variant": "register_zap_boom_shatter", "start": 43.32, "duration": 1.45, "volume": 0.42, "fade_in": 0.01, "fade_out": 0.07, "track_index": 5, "rel": "audio/sfx/sfx_zap_shatter.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_zap_shatter.wav"}, {"id": "sfx-shutter-slam", "category": "shutter_slam", "variant": "steel_roll_door_crash", "start": 47.2067, "duration": 1.05, "volume": 0.38, "fade_in": 0.01, "fade_out": 0.07, "track_index": 5, "rel": "audio/sfx/sfx_shutter_slam.wav", "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v3\\episodes\\ep01_five_tire_timmy\\audio\\sfx\\sfx_shutter_slam.wav"}]}}</script>
+    <script id="captions-data" type="application/json">{"fps": 30, "durationSeconds": 64.674, "durationInFrames": 1941, "words": [{"word": "Tim", "shot_id": "shot_01", "character_id": "narrator", "start": 0.04, "end": 0.281, "startFrame": 1, "endFrame": 8}, {"word": "sold", "shot_id": "shot_01", "character_id": "narrator", "start": 0.321, "end": 0.541, "startFrame": 10, "endFrame": 16}, {"word": "two", "shot_id": "shot_01", "character_id": "narrator", "start": 0.641, "end": 0.822, "startFrame": 19, "endFrame": 25}, {"word": "hundred", "shot_id": "shot_01", "character_id": "narrator", "start": 0.862, "end": 1.062, "startFrame": 26, "endFrame": 32}, {"word": "dollar", "shot_id": "shot_01", "character_id": "narrator", "start": 1.102, "end": 1.343, "startFrame": 33, "endFrame": 40}, {"word": "tires", "shot_id": "shot_01", "character_id": "narrator", "start": 1.383, "end": 1.783, "startFrame": 41, "endFrame": 53}, {"word": "for", "shot_id": "shot_01", "character_id": "narrator", "start": 1.844, "end": 1.964, "startFrame": 55, "endFrame": 59}, {"word": "nine", "shot_id": "shot_01", "character_id": "narrator", "start": 2.084, "end": 2.324, "startFrame": 63, "endFrame": 70}, {"word": "bucks.", "shot_id": "shot_01", "character_id": "narrator", "start": 2.405, "end": 2.745, "startFrame": 72, "endFrame": 82}, {"word": "He", "shot_id": "shot_02", "character_id": "narrator", "start": 2.9655, "end": 3.0455, "startFrame": 89, "endFrame": 91}, {"word": "stocked", "shot_id": "shot_02", "character_id": "narrator", "start": 3.1065, "end": 3.3875, "startFrame": 93, "endFrame": 102}, {"word": "just", "shot_id": "shot_02", "character_id": "narrator", "start": 3.4675, "end": 3.6685, "startFrame": 104, "endFrame": 110}, {"word": "five,", "shot_id": "shot_02", "character_id": "narrator", "start": 3.7485, "end": 4.0695, "startFrame": 112, "endFrame": 122}, {"word": "burning", "shot_id": "shot_02", "character_id": "narrator", "start": 4.1705, "end": 4.4315, "startFrame": 125, "endFrame": 133}, {"word": "nine", "shot_id": "shot_02", "character_id": "narrator", "start": 4.5315, "end": 4.7525, "startFrame": 136, "endFrame": 143}, {"word": "hundred", "shot_id": "shot_02", "character_id": "narrator", "start": 4.8125, "end": 5.0535, "startFrame": 144, "endFrame": 152}, {"word": "fifty-five", "shot_id": "shot_02", "character_id": "narrator", "start": 5.1535, "end": 5.6755, "startFrame": 155, "endFrame": 170}, {"word": "dollars.", "shot_id": "shot_02", "character_id": "narrator", "start": 5.7155, "end": 6.0775, "startFrame": 171, "endFrame": 182}, {"word": "Then", "shot_id": "shot_03", "character_id": "narrator", "start": 6.3175, "end": 6.4785, "startFrame": 190, "endFrame": 194}, {"word": "he", "shot_id": "shot_03", "character_id": "narrator", "start": 6.5195, "end": 6.6195, "startFrame": 196, "endFrame": 199}, {"word": "locked", "shot_id": "shot_03", "character_id": "narrator", "start": 6.6805, "end": 6.9415, "startFrame": 200, "endFrame": 208}, {"word": "up", "shot_id": "shot_03", "character_id": "narrator", "start": 7.0625, "end": 7.1225, "startFrame": 212, "endFrame": 214}, {"word": "and", "shot_id": "shot_03", "character_id": "narrator", "start": 7.2635, "end": 7.3645, "startFrame": 218, "endFrame": 221}, {"word": "taped", "shot_id": "shot_03", "character_id": "narrator", "start": 7.4045, "end": 7.6265, "startFrame": 222, "endFrame": 229}, {"word": "one", "shot_id": "shot_03", "character_id": "narrator", "start": 7.8075, "end": 7.9275, "startFrame": 234, "endFrame": 238}, {"word": "yellow", "shot_id": "shot_03", "character_id": "narrator", "start": 7.9885, "end": 8.2495, "startFrame": 240, "endFrame": 247}, {"word": "receipt", "shot_id": "shot_03", "character_id": "narrator", "start": 8.2905, "end": 8.5715, "startFrame": 249, "endFrame": 257}, {"word": "outside.", "shot_id": "shot_03", "character_id": "narrator", "start": 8.6525, "end": 9.0145, "startFrame": 260, "endFrame": 270}, {"word": "Across", "shot_id": "shot_04", "character_id": "narrator", "start": 9.1345, "end": 9.4165, "startFrame": 274, "endFrame": 282}, {"word": "the", "shot_id": "shot_04", "character_id": "narrator", "start": 9.4365, "end": 9.5165, "startFrame": 283, "endFrame": 285}, {"word": "road,", "shot_id": "shot_04", "character_id": "narrator", "start": 9.5565, "end": 9.8185, "startFrame": 287, "endFrame": 295}, {"word": "Mega-Tire", "shot_id": "shot_04", "character_id": "narrator", "start": 10.0195, "end": 10.4615, "startFrame": 301, "endFrame": 314}, {"word": "boss", "shot_id": "shot_04", "character_id": "narrator", "start": 10.5015, "end": 10.7625, "startFrame": 315, "endFrame": 323}, {"word": "Rex", "shot_id": "shot_04", "character_id": "narrator", "start": 10.8835, "end": 11.1645, "startFrame": 327, "endFrame": 335}, {"word": "spat", "shot_id": "shot_04", "character_id": "narrator", "start": 11.3455, "end": 11.6465, "startFrame": 340, "endFrame": 349}, {"word": "coffee", "shot_id": "shot_04", "character_id": "narrator", "start": 11.7675, "end": 12.1895, "startFrame": 353, "endFrame": 366}, {"word": "laughing.", "shot_id": "shot_04", "character_id": "narrator", "start": 12.3495, "end": 12.7925, "startFrame": 370, "endFrame": 384}, {"word": "Five-Tire", "shot_id": "shot_05", "character_id": "big_rex", "start": 14.0103, "end": 14.6343, "startFrame": 420, "endFrame": 439}, {"word": "Timmy", "shot_id": "shot_05", "character_id": "big_rex", "start": 14.6753, "end": 14.9773, "startFrame": 440, "endFrame": 449}, {"word": "just", "shot_id": "shot_05", "character_id": "big_rex", "start": 14.9973, "end": 15.1783, "startFrame": 450, "endFrame": 455}, {"word": "went", "shot_id": "shot_05", "character_id": "big_rex", "start": 15.2193, "end": 15.4003, "startFrame": 457, "endFrame": 462}, {"word": "broke!", "shot_id": "shot_05", "character_id": "big_rex", "start": 15.4803, "end": 15.8433, "startFrame": 464, "endFrame": 475}, {"word": "Rex", "shot_id": "shot_05", "character_id": "narrator", "start": 16.1352, "end": 16.3962, "startFrame": 484, "endFrame": 492}, {"word": "roared.", "shot_id": "shot_05", "character_id": "narrator", "start": 16.5572, "end": 16.9992, "startFrame": 497, "endFrame": 510}, {"word": "Send", "shot_id": "shot_06", "character_id": "big_rex", "start": 17.2893, "end": 17.5103, "startFrame": 519, "endFrame": 525}, {"word": "his", "shot_id": "shot_06", "character_id": "big_rex", "start": 17.5503, "end": 17.6703, "startFrame": 527, "endFrame": 530}, {"word": "leftovers", "shot_id": "shot_06", "character_id": "big_rex", "start": 17.7713, "end": 18.3123, "startFrame": 533, "endFrame": 549}, {"word": "straight", "shot_id": "shot_06", "character_id": "big_rex", "start": 18.4323, "end": 18.7333, "startFrame": 553, "endFrame": 562}, {"word": "to", "shot_id": "shot_06", "character_id": "big_rex", "start": 18.7733, "end": 18.8743, "startFrame": 563, "endFrame": 566}, {"word": "me!", "shot_id": "shot_06", "character_id": "big_rex", "start": 18.9343, "end": 19.0343, "startFrame": 568, "endFrame": 571}, {"word": "By", "shot_id": "shot_07", "character_id": "narrator", "start": 19.2557, "end": 19.3767, "startFrame": 578, "endFrame": 581}, {"word": "eight", "shot_id": "shot_07", "character_id": "narrator", "start": 19.4567, "end": 19.6187, "startFrame": 584, "endFrame": 589}, {"word": "ten,", "shot_id": "shot_07", "character_id": "narrator", "start": 19.6587, "end": 19.9817, "startFrame": 590, "endFrame": 599}, {"word": "a", "shot_id": "shot_07", "character_id": "narrator", "start": 20.2237, "end": 20.2837, "startFrame": 607, "endFrame": 609}, {"word": "mob", "shot_id": "shot_07", "character_id": "narrator", "start": 20.3647, "end": 20.6877, "startFrame": 611, "endFrame": 621}, {"word": "jammed", "shot_id": "shot_07", "character_id": "narrator", "start": 20.8287, "end": 21.2127, "startFrame": 625, "endFrame": 636}, {"word": "Tim's", "shot_id": "shot_07", "character_id": "narrator", "start": 21.2727, "end": 21.5357, "startFrame": 638, "endFrame": 646}, {"word": "locked", "shot_id": "shot_07", "character_id": "narrator", "start": 21.5757, "end": 21.8177, "startFrame": 647, "endFrame": 655}, {"word": "gate.", "shot_id": "shot_07", "character_id": "narrator", "start": 21.8577, "end": 22.0396, "startFrame": 656, "endFrame": 661}, {"word": "Angry", "shot_id": "shot_08", "character_id": "narrator", "start": 22.2006, "end": 22.4416, "startFrame": 666, "endFrame": 673}, {"word": "drivers", "shot_id": "shot_08", "character_id": "narrator", "start": 22.4816, "end": 22.8636, "startFrame": 674, "endFrame": 686}, {"word": "flooded", "shot_id": "shot_08", "character_id": "narrator", "start": 22.9836, "end": 23.3056, "startFrame": 690, "endFrame": 699}, {"word": "straight", "shot_id": "shot_08", "character_id": "narrator", "start": 23.4456, "end": 23.7876, "startFrame": 703, "endFrame": 714}, {"word": "into", "shot_id": "shot_08", "character_id": "narrator", "start": 23.8276, "end": 24.0086, "startFrame": 715, "endFrame": 720}, {"word": "Rex's", "shot_id": "shot_08", "character_id": "narrator", "start": 24.0686, "end": 24.4106, "startFrame": 722, "endFrame": 732}, {"word": "giant", "shot_id": "shot_08", "character_id": "narrator", "start": 24.5106, "end": 24.8326, "startFrame": 735, "endFrame": 745}, {"word": "warehouse.", "shot_id": "shot_08", "character_id": "narrator", "start": 24.8526, "end": 25.2946, "startFrame": 746, "endFrame": 759}, {"word": "Rex", "shot_id": "shot_09", "character_id": "narrator", "start": 25.5552, "end": 25.7762, "startFrame": 767, "endFrame": 773}, {"word": "grinned", "shot_id": "shot_09", "character_id": "narrator", "start": 25.8372, "end": 26.1182, "startFrame": 775, "endFrame": 784}, {"word": "behind", "shot_id": "shot_09", "character_id": "narrator", "start": 26.1782, "end": 26.4192, "startFrame": 785, "endFrame": 793}, {"word": "his", "shot_id": "shot_09", "character_id": "narrator", "start": 26.4592, "end": 26.5592, "startFrame": 794, "endFrame": 797}, {"word": "register", "shot_id": "shot_09", "character_id": "narrator", "start": 26.6002, "end": 27.0622, "startFrame": 798, "endFrame": 812}, {"word": "while", "shot_id": "shot_09", "character_id": "narrator", "start": 27.2022, "end": 27.3832, "startFrame": 816, "endFrame": 821}, {"word": "Tim", "shot_id": "shot_09", "character_id": "narrator", "start": 27.4432, "end": 27.6842, "startFrame": 823, "endFrame": 831}, {"word": "sipped", "shot_id": "shot_09", "character_id": "narrator", "start": 27.7442, "end": 27.9652, "startFrame": 832, "endFrame": 839}, {"word": "coffee.", "shot_id": "shot_09", "character_id": "narrator", "start": 28.0052, "end": 28.3272, "startFrame": 840, "endFrame": 850}, {"word": "Hour", "shot_id": "shot_10", "character_id": "narrator", "start": 28.447, "end": 28.668, "startFrame": 853, "endFrame": 860}, {"word": "one,", "shot_id": "shot_10", "character_id": "narrator", "start": 28.849, "end": 28.989, "startFrame": 865, "endFrame": 870}, {"word": "forty", "shot_id": "shot_10", "character_id": "narrator", "start": 29.17, "end": 29.411, "startFrame": 875, "endFrame": 882}, {"word": "drivers", "shot_id": "shot_10", "character_id": "narrator", "start": 29.451, "end": 29.792, "startFrame": 884, "endFrame": 894}, {"word": "flashed", "shot_id": "shot_10", "character_id": "narrator", "start": 29.852, "end": 30.113, "startFrame": 896, "endFrame": 903}, {"word": "photos", "shot_id": "shot_10", "character_id": "narrator", "start": 30.173, "end": 30.514, "startFrame": 905, "endFrame": 915}, {"word": "of", "shot_id": "shot_10", "character_id": "narrator", "start": 30.555, "end": 30.615, "startFrame": 917, "endFrame": 918}, {"word": "Tim's", "shot_id": "shot_10", "character_id": "narrator", "start": 30.675, "end": 30.896, "startFrame": 920, "endFrame": 927}, {"word": "receipt", "shot_id": "shot_10", "character_id": "narrator", "start": 30.956, "end": 31.317, "startFrame": 929, "endFrame": 940}, {"word": "at", "shot_id": "shot_10", "character_id": "narrator", "start": 31.378, "end": 31.438, "startFrame": 941, "endFrame": 943}, {"word": "Rex's", "shot_id": "shot_10", "character_id": "narrator", "start": 31.498, "end": 31.779, "startFrame": 945, "endFrame": 953}, {"word": "counter.", "shot_id": "shot_10", "character_id": "narrator", "start": 31.799, "end": 32.08, "startFrame": 954, "endFrame": 962}, {"word": "Hour", "shot_id": "shot_11", "character_id": "narrator", "start": 32.1801, "end": 32.4011, "startFrame": 965, "endFrame": 972}, {"word": "two,", "shot_id": "shot_11", "character_id": "narrator", "start": 32.4411, "end": 32.6621, "startFrame": 973, "endFrame": 980}, {"word": "honking", "shot_id": "shot_11", "character_id": "narrator", "start": 32.8431, "end": 33.1451, "startFrame": 985, "endFrame": 994}, {"word": "cars", "shot_id": "shot_11", "character_id": "narrator", "start": 33.1851, "end": 33.4661, "startFrame": 996, "endFrame": 1004}, {"word": "jammed", "shot_id": "shot_11", "character_id": "narrator", "start": 33.5261, "end": 33.7881, "startFrame": 1006, "endFrame": 1014}, {"word": "three", "shot_id": "shot_11", "character_id": "narrator", "start": 33.8681, "end": 34.1291, "startFrame": 1016, "endFrame": 1024}, {"word": "blocks", "shot_id": "shot_11", "character_id": "narrator", "start": 34.1691, "end": 34.5111, "startFrame": 1025, "endFrame": 1035}, {"word": "for", "shot_id": "shot_11", "character_id": "narrator", "start": 34.5511, "end": 34.6721, "startFrame": 1037, "endFrame": 1040}, {"word": "nine", "shot_id": "shot_11", "character_id": "narrator", "start": 34.7921, "end": 34.9931, "startFrame": 1044, "endFrame": 1050}, {"word": "dollar", "shot_id": "shot_11", "character_id": "narrator", "start": 35.0331, "end": 35.2941, "startFrame": 1051, "endFrame": 1059}, {"word": "tires.", "shot_id": "shot_11", "character_id": "narrator", "start": 35.3351, "end": 35.7161, "startFrame": 1060, "endFrame": 1071}, {"word": "Hour", "shot_id": "shot_12", "character_id": "narrator", "start": 35.8769, "end": 36.1179, "startFrame": 1076, "endFrame": 1084}, {"word": "three,", "shot_id": "shot_12", "character_id": "narrator", "start": 36.1779, "end": 36.4189, "startFrame": 1085, "endFrame": 1093}, {"word": "Rex", "shot_id": "shot_12", "character_id": "narrator", "start": 36.6389, "end": 36.7999, "startFrame": 1099, "endFrame": 1104}, {"word": "took", "shot_id": "shot_12", "character_id": "narrator", "start": 36.8199, "end": 36.9799, "startFrame": 1105, "endFrame": 1109}, {"word": "a", "shot_id": "shot_12", "character_id": "narrator", "start": 36.9999, "end": 37.0599, "startFrame": 1110, "endFrame": 1112}, {"word": "crowbar", "shot_id": "shot_12", "character_id": "narrator", "start": 37.1209, "end": 37.5619, "startFrame": 1114, "endFrame": 1127}, {"word": "to", "shot_id": "shot_12", "character_id": "narrator", "start": 37.6219, "end": 37.7019, "startFrame": 1129, "endFrame": 1131}, {"word": "his", "shot_id": "shot_12", "character_id": "narrator", "start": 37.7419, "end": 37.8229, "startFrame": 1132, "endFrame": 1135}, {"word": "price", "shot_id": "shot_12", "character_id": "narrator", "start": 37.8829, "end": 38.1429, "startFrame": 1136, "endFrame": 1144}, {"word": "match", "shot_id": "shot_12", "character_id": "narrator", "start": 38.1839, "end": 38.3439, "startFrame": 1146, "endFrame": 1150}, {"word": "billboard.", "shot_id": "shot_12", "character_id": "narrator", "start": 38.3839, "end": 38.7249, "startFrame": 1152, "endFrame": 1162}, {"word": "Stop", "shot_id": "shot_13", "character_id": "big_rex", "start": 38.936, "end": 39.239, "startFrame": 1168, "endFrame": 1177}, {"word": "selling", "shot_id": "shot_13", "character_id": "big_rex", "start": 39.279, "end": 39.561, "startFrame": 1178, "endFrame": 1187}, {"word": "tires!", "shot_id": "shot_13", "character_id": "big_rex", "start": 39.622, "end": 40.086, "startFrame": 1189, "endFrame": 1203}, {"word": "Rex", "shot_id": "shot_13", "character_id": "narrator", "start": 40.3981, "end": 40.6191, "startFrame": 1212, "endFrame": 1219}, {"word": "shrieked", "shot_id": "shot_13", "character_id": "narrator", "start": 40.7801, "end": 41.2021, "startFrame": 1223, "endFrame": 1236}, {"word": "as", "shot_id": "shot_13", "character_id": "narrator", "start": 41.3031, "end": 41.3831, "startFrame": 1239, "endFrame": 1241}, {"word": "fifty", "shot_id": "shot_13", "character_id": "narrator", "start": 41.4841, "end": 41.8061, "startFrame": 1245, "endFrame": 1254}, {"word": "phones", "shot_id": "shot_13", "character_id": "narrator", "start": 41.8661, "end": 42.2081, "startFrame": 1256, "endFrame": 1266}, {"word": "zoomed", "shot_id": "shot_13", "character_id": "narrator", "start": 42.3091, "end": 42.6311, "startFrame": 1269, "endFrame": 1279}, {"word": "in.", "shot_id": "shot_13", "character_id": "narrator", "start": 42.7111, "end": 42.8121, "startFrame": 1281, "endFrame": 1284}, {"word": "By", "shot_id": "shot_14", "character_id": "narrator", "start": 43.3427, "end": 43.4627, "startFrame": 1300, "endFrame": 1304}, {"word": "sunset,", "shot_id": "shot_14", "character_id": "narrator", "start": 43.5237, "end": 44.0047, "startFrame": 1306, "endFrame": 1320}, {"word": "his", "shot_id": "shot_14", "character_id": "narrator", "start": 44.0847, "end": 44.2047, "startFrame": 1323, "endFrame": 1326}, {"word": "register", "shot_id": "shot_14", "character_id": "narrator", "start": 44.2647, "end": 44.6257, "startFrame": 1328, "endFrame": 1339}, {"word": "bled", "shot_id": "shot_14", "character_id": "narrator", "start": 44.6657, "end": 44.8867, "startFrame": 1340, "endFrame": 1347}, {"word": "nearly", "shot_id": "shot_14", "character_id": "narrator", "start": 44.9267, "end": 45.1867, "startFrame": 1348, "endFrame": 1356}, {"word": "three", "shot_id": "shot_14", "character_id": "narrator", "start": 45.2677, "end": 45.5277, "startFrame": 1358, "endFrame": 1366}, {"word": "hundred", "shot_id": "shot_14", "character_id": "narrator", "start": 45.6687, "end": 45.9887, "startFrame": 1370, "endFrame": 1380}, {"word": "thousand", "shot_id": "shot_14", "character_id": "narrator", "start": 46.0687, "end": 46.4697, "startFrame": 1382, "endFrame": 1394}, {"word": "dollars.", "shot_id": "shot_14", "character_id": "narrator", "start": 46.5097, "end": 46.8907, "startFrame": 1395, "endFrame": 1407}, {"word": "Rex's", "shot_id": "shot_15", "character_id": "narrator", "start": 47.1312, "end": 47.4522, "startFrame": 1414, "endFrame": 1424}, {"word": "flagship", "shot_id": "shot_15", "character_id": "narrator", "start": 47.5122, "end": 47.9742, "startFrame": 1425, "endFrame": 1439}, {"word": "warehouse", "shot_id": "shot_15", "character_id": "narrator", "start": 48.0142, "end": 48.4352, "startFrame": 1440, "endFrame": 1453}, {"word": "slammed", "shot_id": "shot_15", "character_id": "narrator", "start": 48.5352, "end": 48.8962, "startFrame": 1456, "endFrame": 1467}, {"word": "its", "shot_id": "shot_15", "character_id": "narrator", "start": 48.9362, "end": 49.0162, "startFrame": 1468, "endFrame": 1470}, {"word": "steel", "shot_id": "shot_15", "character_id": "narrator", "start": 49.0772, "end": 49.3772, "startFrame": 1472, "endFrame": 1481}, {"word": "shutters", "shot_id": "shot_15", "character_id": "narrator", "start": 49.4182, "end": 49.7582, "startFrame": 1483, "endFrame": 1493}, {"word": "dead.", "shot_id": "shot_15", "character_id": "narrator", "start": 49.8792, "end": 50.1402, "startFrame": 1496, "endFrame": 1504}, {"word": "Tough", "shot_id": "shot_16", "character_id": "tim", "start": 50.2708, "end": 50.4918, "startFrame": 1508, "endFrame": 1515}, {"word": "day,", "shot_id": "shot_16", "character_id": "tim", "start": 50.5328, "end": 50.7548, "startFrame": 1516, "endFrame": 1523}, {"word": "Rex?", "shot_id": "shot_16", "character_id": "tim", "start": 50.8348, "end": 50.9968, "startFrame": 1525, "endFrame": 1530}, {"word": "Tim", "shot_id": "shot_16", "character_id": "narrator", "start": 51.3286, "end": 51.5716, "startFrame": 1540, "endFrame": 1547}, {"word": "smirked", "shot_id": "shot_16", "character_id": "narrator", "start": 51.6526, "end": 52.0166, "startFrame": 1550, "endFrame": 1560}, {"word": "from", "shot_id": "shot_16", "character_id": "narrator", "start": 52.0376, "end": 52.1586, "startFrame": 1561, "endFrame": 1565}, {"word": "across", "shot_id": "shot_16", "character_id": "narrator", "start": 52.1996, "end": 52.4826, "startFrame": 1566, "endFrame": 1574}, {"word": "the", "shot_id": "shot_16", "character_id": "narrator", "start": 52.5026, "end": 52.5836, "startFrame": 1575, "endFrame": 1578}, {"word": "street.", "shot_id": "shot_16", "character_id": "narrator", "start": 52.6246, "end": 52.8466, "startFrame": 1579, "endFrame": 1585}, {"word": "Never", "shot_id": "shot_17", "character_id": "narrator", "start": 53.0277, "end": 53.2287, "startFrame": 1591, "endFrame": 1597}, {"word": "wrestle", "shot_id": "shot_17", "character_id": "narrator", "start": 53.2897, "end": 53.5717, "startFrame": 1599, "endFrame": 1607}, {"word": "a", "shot_id": "shot_17", "character_id": "narrator", "start": 53.5917, "end": 53.6517, "startFrame": 1608, "endFrame": 1610}, {"word": "giant,", "shot_id": "shot_17", "character_id": "narrator", "start": 53.7127, "end": 54.0747, "startFrame": 1611, "endFrame": 1622}, {"word": "just", "shot_id": "shot_17", "character_id": "narrator", "start": 54.1557, "end": 54.3167, "startFrame": 1625, "endFrame": 1630}, {"word": "drop", "shot_id": "shot_17", "character_id": "narrator", "start": 54.4577, "end": 54.6787, "startFrame": 1634, "endFrame": 1640}, {"word": "a", "shot_id": "shot_17", "character_id": "narrator", "start": 54.7187, "end": 54.7787, "startFrame": 1642, "endFrame": 1643}, {"word": "marble", "shot_id": "shot_17", "character_id": "narrator", "start": 54.7997, "end": 55.1017, "startFrame": 1644, "endFrame": 1653}, {"word": "under", "shot_id": "shot_17", "character_id": "narrator", "start": 55.1417, "end": 55.2827, "startFrame": 1654, "endFrame": 1658}, {"word": "his", "shot_id": "shot_17", "character_id": "narrator", "start": 55.3227, "end": 55.4237, "startFrame": 1660, "endFrame": 1663}, {"word": "boots.", "shot_id": "shot_17", "character_id": "narrator", "start": 55.4637, "end": 55.7057, "startFrame": 1664, "endFrame": 1671}, {"word": "In", "shot_id": "shot_18", "character_id": "narrator", "start": 55.9063, "end": 55.9873, "startFrame": 1677, "endFrame": 1680}, {"word": "business,", "shot_id": "shot_18", "character_id": "narrator", "start": 56.0273, "end": 56.4493, "startFrame": 1681, "endFrame": 1693}, {"word": "that", "shot_id": "shot_18", "character_id": "narrator", "start": 56.6703, "end": 56.8913, "startFrame": 1700, "endFrame": 1707}, {"word": "is", "shot_id": "shot_18", "character_id": "narrator", "start": 56.9923, "end": 57.0723, "startFrame": 1710, "endFrame": 1712}, {"word": "Judo", "shot_id": "shot_18", "character_id": "narrator", "start": 57.1923, "end": 57.5343, "startFrame": 1716, "endFrame": 1726}, {"word": "Economics.", "shot_id": "shot_18", "character_id": "narrator", "start": 57.5943, "end": 58.0773, "startFrame": 1728, "endFrame": 1742}, {"word": "Tim", "shot_id": "shot_19", "character_id": "narrator", "start": 58.2775, "end": 58.4785, "startFrame": 1748, "endFrame": 1754}, {"word": "capped", "shot_id": "shot_19", "character_id": "narrator", "start": 58.5385, "end": 58.7595, "startFrame": 1756, "endFrame": 1763}, {"word": "his", "shot_id": "shot_19", "character_id": "narrator", "start": 58.7995, "end": 58.8995, "startFrame": 1764, "endFrame": 1767}, {"word": "hit", "shot_id": "shot_19", "character_id": "narrator", "start": 58.9595, "end": 59.1405, "startFrame": 1769, "endFrame": 1774}, {"word": "at", "shot_id": "shot_19", "character_id": "narrator", "start": 59.1805, "end": 59.2405, "startFrame": 1775, "endFrame": 1777}, {"word": "five", "shot_id": "shot_19", "character_id": "narrator", "start": 59.3615, "end": 59.6015, "startFrame": 1781, "endFrame": 1788}, {"word": "tires,", "shot_id": "shot_19", "character_id": "narrator", "start": 59.6625, "end": 60.0235, "startFrame": 1790, "endFrame": 1801}, {"word": "while", "shot_id": "shot_19", "character_id": "narrator", "start": 60.1635, "end": 60.3445, "startFrame": 1805, "endFrame": 1810}, {"word": "Rex", "shot_id": "shot_19", "character_id": "narrator", "start": 60.4645, "end": 60.7455, "startFrame": 1814, "endFrame": 1822}, {"word": "bled", "shot_id": "shot_19", "character_id": "narrator", "start": 60.8255, "end": 61.0265, "startFrame": 1825, "endFrame": 1831}, {"word": "on", "shot_id": "shot_19", "character_id": "narrator", "start": 61.0665, "end": 61.1465, "startFrame": 1832, "endFrame": 1834}, {"word": "fifteen", "shot_id": "shot_19", "character_id": "narrator", "start": 61.2475, "end": 61.6085, "startFrame": 1837, "endFrame": 1848}, {"word": "hundred.", "shot_id": "shot_19", "character_id": "narrator", "start": 61.7085, "end": 62.0495, "startFrame": 1851, "endFrame": 1861}, {"word": "Turns", "shot_id": "shot_20", "character_id": "narrator", "start": 62.1298, "end": 62.3728, "startFrame": 1864, "endFrame": 1871}, {"word": "out,", "shot_id": "shot_20", "character_id": "narrator", "start": 62.4938, "end": 62.6348, "startFrame": 1875, "endFrame": 1879}, {"word": "Five-Tire", "shot_id": "shot_20", "character_id": "narrator", "start": 62.8168, "end": 63.2808, "startFrame": 1885, "endFrame": 1898}, {"word": "Timmy", "shot_id": "shot_20", "character_id": "narrator", "start": 63.3218, "end": 63.6038, "startFrame": 1900, "endFrame": 1908}, {"word": "only", "shot_id": "shot_20", "character_id": "narrator", "start": 63.7248, "end": 63.9068, "startFrame": 1912, "endFrame": 1917}, {"word": "ever", "shot_id": "shot_20", "character_id": "narrator", "start": 63.9468, "end": 64.0888, "startFrame": 1918, "endFrame": 1923}, {"word": "needed", "shot_id": "shot_20", "character_id": "narrator", "start": 64.1288, "end": 64.3308, "startFrame": 1924, "endFrame": 1930}, {"word": "five.", "shot_id": "shot_20", "character_id": "narrator", "start": 64.3918, "end": 64.6538, "startFrame": 1932, "endFrame": 1940}]}</script>
+
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+
+        function loadJson(id, fallbackUrl) {
+          const el = document.getElementById(id);
+          if (el && el.textContent && !el.textContent.trim().startsWith("__")) {
+            return JSON.parse(el.textContent);
+          }
+          const xhr = new XMLHttpRequest();
+          xhr.open("GET", fallbackUrl, false);
+          xhr.send(null);
+          if (xhr.status >= 200 && xhr.status < 300) {
+            return JSON.parse(xhr.responseText);
+          }
+          return {};
+        }
+
+        const manifest = loadJson("episode-manifest", "episode_manifest.json");
+        const captionsData = loadJson("captions-data", "audio/captions.json");
+        const shots = manifest.shots || [];
+        const cuts = manifest.cuts || [];
+        const storyDur = Number(manifest.story_dur || manifest.total_dur || 8.0);
+        const totalDur = Number(manifest.total_dur || storyDur);
+        const sharedMath = manifest.shared_math || {};
+        const updaters = [];
+
+        const rootEl = document.getElementById("root");
+        if (rootEl && rootEl.getAttribute("data-duration").startsWith("__")) {
+          rootEl.setAttribute("data-duration", totalDur.toFixed(4));
+        }
+
+        shots.forEach((sh, idx) => {
+          const camSel = `#cam-${String(idx + 1).padStart(2, "0")}`;
+          const innerSel = `#cam-inner-${String(idx + 1).padStart(2, "0")}`;
+          const innerEl = document.querySelector(innerSel);
+          const camEl = document.querySelector(camSel);
+          const st = Number(sh.start || 0);
+          const dur = Number(sh.duration || 2.5);
+          const tier = Number(sh.tier || 2);
+
+          if (idx === 0) {
+            tl.set(camSel, { visibility: "visible", zIndex: 2 }, 0);
+          }
+
+          if (tier === 1) {
+            tl.fromTo(
+              innerSel,
+              { scale: 1.04, y: 10, rotation: -0.35 },
+              { scale: 1.15, y: -16, rotation: 0.45, duration: dur, ease: "none" },
+              st
+            );
+          } else if (tier === 2) {
+            window.V3Parallax25D.applyParallaxMotion(tl, innerSel, st, dur, sh.parallax || "spring_push_in");
+          } else if (tier === 3) {
+            window.V3DataCards.mountTier3Shot(tl, innerEl, sh, sharedMath, updaters);
+          }
+
+          if (Array.isArray(sh.micro_vfx) && sh.micro_vfx.length > 0) {
+            window.V3Parallax25D.mountMicroVfx(tl, camEl, st, dur, sh.micro_vfx);
+          }
+
+          if (idx > 0) {
+            const prevCam = `#cam-${String(idx).padStart(2, "0")}`;
+            const kind = sh.transitionIn || "whip_right_blur";
+            const cutAt = Number(sh.cutAt != null ? sh.cutAt : st);
+            window.V3WhipTransitions.addWhipTransition(tl, prevCam, camSel, cutAt, kind);
+          }
+        });
+
+        if (manifest.has_thumbnail) {
+          const thumbAt = Math.max(0, storyDur - 0.001);
+          tl.set("#video-stage", { visibility: "hidden" }, thumbAt);
+          tl.set("#hud-overlay-stage", { visibility: "hidden" }, thumbAt);
+          tl.set("#captions-stage", { visibility: "hidden" }, thumbAt);
+          tl.set("#cover-thumbnail", { visibility: "visible", zIndex: 99 }, thumbAt);
+        }
+
+        window.V3DataCards.mountHuds(
+          tl,
+          document.getElementById("hud-overlay-stage"),
+          manifest.huds || [],
+          shots,
+          storyDur
+        );
+
+        window.V3Captions.mountCaptions(
+          tl,
+          document.getElementById("captions-stage"),
+          captionsData,
+          cuts,
+          storyDur
+        );
+
+        tl.set({}, {}, totalDur);
+        tl.eventCallback("onUpdate", function () {
+          const curT = tl.time();
+          for (let i = 0; i < updaters.length; i++) {
+            updaters[i](curT);
+          }
+        });
+
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>

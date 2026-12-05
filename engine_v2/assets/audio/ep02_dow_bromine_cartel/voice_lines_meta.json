@@ -1,0 +1,204 @@
+{
+  "sample_rate": 24000,
+  "duration_s": 56.2583,
+  "lines": [
+    {
+      "line": 1,
+      "role": "narrator_hook",
+      "voice": "am_adam",
+      "speed": 1.08,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.0,
+      "start_s": 0.0,
+      "end_s": 3.4859,
+      "text": "This millionaire begged his worst enemy to slash prices even lower."
+    },
+    {
+      "line": 2,
+      "role": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 3.5559,
+      "end_s": 6.6099,
+      "text": "A German cartel locked bromine at forty-nine cents a pound."
+    },
+    {
+      "line": 3,
+      "role": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 6.6799,
+      "end_s": 10.9781,
+      "text": "When Herbert Dow charged thirty-six cents overseas, an envoy stormed his lab."
+    },
+    {
+      "line": 4,
+      "role": "german_envoy",
+      "voice": "am_onyx",
+      "speed": 0.98,
+      "pitch_semitones": -1.4,
+      "pre_pause_s": 0.13,
+      "start_s": 11.1081,
+      "end_s": 13.1547,
+      "text": "\"Stop exporting, or we bury you.\""
+    },
+    {
+      "line": 5,
+      "role": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 13.2247,
+      "end_s": 17.459,
+      "text": "Dow refused, so the cartel bosses laughed and flooded America at fifteen cents."
+    },
+    {
+      "line": 6,
+      "role": "cartel_boss",
+      "voice": "bm_george",
+      "speed": 1.02,
+      "pitch_semitones": -0.6,
+      "pre_pause_s": 0.12,
+      "start_s": 17.579,
+      "end_s": 19.3778,
+      "text": "\"He will fold by winter.\""
+    },
+    {
+      "line": 7,
+      "role": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 19.4478,
+      "end_s": 23.2551,
+      "text": "Dow halted production and secretly bought every cheap barrel they shipped."
+    },
+    {
+      "line": 8,
+      "role": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 23.3251,
+      "end_s": 27.7117,
+      "text": "Baffled by surging orders, they slashed prices to twelve cents, then ten and a half."
+    },
+    {
+      "line": 9,
+      "role": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 27.7817,
+      "end_s": 30.5878,
+      "text": "Months later, the cartel surrendered, bleeding millions."
+    },
+    {
+      "line": 10,
+      "role": "panicked_chairman",
+      "voice": "am_fenrir",
+      "speed": 1.11,
+      "pitch_semitones": 1.6,
+      "pre_pause_s": 0.14,
+      "start_s": 30.7278,
+      "end_s": 31.8923,
+      "text": "\"How is he still standing?\""
+    },
+    {
+      "line": 11,
+      "role": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 31.9623,
+      "end_s": 35.0932,
+      "text": "Dow banked record profits while mystery stock flooded Europe."
+    },
+    {
+      "line": 12,
+      "role": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 35.1632,
+      "end_s": 37.2063,
+      "text": "You see, Dow never hoarded those barrels."
+    },
+    {
+      "line": 13,
+      "role": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 37.2763,
+      "end_s": 42.2797,
+      "text": "Secret agents stripped off the German labels and shipped that fifteen-cent stock back overseas."
+    },
+    {
+      "line": 14,
+      "role": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 42.3498,
+      "end_s": 45.869,
+      "text": "He sold their own bromine right back to Europe for twenty-seven cents."
+    },
+    {
+      "line": 15,
+      "role": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 45.939,
+      "end_s": 48.326,
+      "text": "Each price cut just widened his profit margin."
+    },
+    {
+      "line": 16,
+      "role": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 48.396,
+      "end_s": 51.6836,
+      "text": "He caught enemy arrows and sold them straight back to the archers."
+    },
+    {
+      "line": 17,
+      "role": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 51.7536,
+      "end_s": 54.5575,
+      "text": "Trying to crush him, the cartel funded their own defeat."
+    },
+    {
+      "line": 18,
+      "role": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 54.6275,
+      "end_s": 56.2583,
+      "text": "Which is the exact reason why"
+    }
+  ]
+}

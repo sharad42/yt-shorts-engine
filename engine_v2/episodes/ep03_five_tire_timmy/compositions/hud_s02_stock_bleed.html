@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; color: #f8fafc; overflow: hidden; }
+    .top-scrim { position: absolute; top: 0; left: 0; right: 0; height: 540px; background: linear-gradient(180deg, rgba(4, 11, 22, 0.72) 0%, rgba(4, 11, 22, 0.34) 60%, rgba(4, 11, 22, 0.0) 100%); }
+    .hud { position: absolute; top: 280px; left: 120px; right: 200px; }
+    .card { padding: 18px 24px; border-radius: 18px; background: rgba(6, 12, 26, 0.88); backdrop-filter: blur(12px); border: 3px solid #FACC15; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 14px 36px rgba(0,0,0,0.65); }
+    .k { font-size: 28px; font-weight: 800; color: #FEF08A; letter-spacing: 0.04em; }
+    .v { font-family: 'JetBrains Mono', monospace; font-size: 40px; font-weight: 900; color: #FFFFFF; }
+    .bleed { font-family: 'JetBrains Mono', monospace; font-size: 42px; font-weight: 900; color: #F87171; }
+  </style>
+  <div id="root" data-composition-id="hud_s02_stock_bleed" data-width="1080" data-height="1920">
+    <div class="top-scrim" data-layout-ignore></div>
+    <div id="hud_s02_stock_bleed-clip" class="clip" data-start="0" data-duration="3.2334" data-track-index="0" style="position: absolute; inset: 0;">
+      <div class="hud"><div id="s02-card" class="card"><div><div class="k">STOCK: 5 TIRES</div><div id="s02-cnt" class="v">5 LEFT</div></div><div id="s02-bleed" class="bleed">-$0</div></div></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    const cEl = document.getElementById("s02-cnt"); const bEl = document.getElementById("s02-bleed");
+    const st = { remaining: 5, loss: 0 };
+    tl.fromTo("#s02-card", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.20, ease: "power3.out" }, 0.02);
+    tl.to(st, { remaining: 0, loss: 955, duration: 2.328, ease: "power1.inOut", onUpdate: () => { cEl.textContent = Math.max(0, Math.round(st.remaining)) + " LEFT"; bEl.textContent = "-$" + Math.round(st.loss); } }, 0.22);
+    tl.to("#s02-card", { opacity: 0, duration: 0.09 }, 3.133);
+    window.__timelines["hud_s02_stock_bleed"] = tl;
+  </script>
+</template>
+</html>

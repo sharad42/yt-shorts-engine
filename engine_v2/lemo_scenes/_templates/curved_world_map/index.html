@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Balsa 3D Curved Cubic-Bezier Editorial World Map</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #d6c39c; }
+    canvas { display: block; width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <script type="module">
+    import { drawBezierWorldMap } from './bezier_world_map.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const W = innerWidth || 1080;
+    const H = innerHeight || 1920;
+    const durParam = parseFloat(params.get('dur') || '3.0');
+    window.DUR = Number.isFinite(durParam) && durParam > 0 ? durParam : 3.0;
+
+    let routes = [
+      { from: [258, 628], to: [755, 648], ctrl: [495, 505], color: '#DC2626', glow: 'rgba(220,38,38,0.28)', dashed: true, startP: 0.0, endP: 0.65 },
+      { from: [755, 648], to: [284, 960], ctrl: [420, 915], color: '#FACC15', glow: 'rgba(250,204,21,0.34)', startP: 0.18, endP: 0.95 },
+    ];
+    let pins = [
+      { pos: [258, 628], label: 'NEW YORK', fill: '#1E3A8A' },
+      { pos: [755, 648], label: 'EUROPE', fill: '#B91C1C' },
+      { pos: [284, 960], label: 'ATLANTIC TRADE', fill: '#047857' },
+    ];
+
+    try {
+      const cfgRaw = params.get('config');
+      if (cfgRaw) {
+        const cfg = JSON.parse(cfgRaw);
+        if (Array.isArray(cfg.routes)) routes = cfg.routes;
+        if (Array.isArray(cfg.pins)) pins = cfg.pins;
+        if (Number.isFinite(cfg.duration) && cfg.duration > 0) window.DUR = cfg.duration;
+      }
+    } catch (err) {
+      console.warn('Invalid map config query param:', err);
+    }
+
+    const region = params.get('region') || 'global';
+    const theme = params.get('theme') || 'teal';
+
+    const canvas = document.getElementById('c');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    window.render = function render(t) {
+      drawBezierWorldMap(ctx, {
+        width: W,
+        height: H,
+        t,
+        duration: window.DUR,
+        region,
+        theme,
+        routes,
+        pins,
+      });
+    };
+
+    window.render(0);
+    window.READY = true;
+  </script>
+</body>
+</html>

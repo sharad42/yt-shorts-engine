@@ -1,0 +1,8 @@
+{
+  "character_id": "narrator",
+  "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+  "model_id": "eleven_v4",
+  "text": "Hour one, forty drivers flashed photos of Tim's receipt at Rex's counter.",
+  "stability": 0.55,
+  "similarity_boost": 0.8
+}

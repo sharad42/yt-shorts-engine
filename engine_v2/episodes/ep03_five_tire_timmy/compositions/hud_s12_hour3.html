@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; color: #f8fafc; overflow: hidden; }
+    .top-scrim { position: absolute; top: 0; left: 0; right: 0; height: 540px; background: linear-gradient(180deg, rgba(4, 11, 22, 0.72) 0%, rgba(4, 11, 22, 0.34) 60%, rgba(4, 11, 22, 0.0) 100%); }
+    .hud { position: absolute; top: 282px; left: 120px; right: 200px; display: flex; align-items: center; gap: 16px; }
+    .pill { padding: 18px 24px; border-radius: 14px; background: #991B1B; border: 3px solid #FEF08A; font-size: 32px; font-weight: 900; color: #FFFFFF; box-shadow: 0 12px 26px rgba(0,0,0,0.6); }
+    .arr { font-size: 40px; font-weight: 900; color: #FACC15; text-shadow: 0 4px 0 #090D16; }
+  </style>
+  <div id="root" data-composition-id="hud_s12_hour3" data-width="1080" data-height="1920">
+    <div class="top-scrim" data-layout-ignore></div>
+    <div id="hud_s12_hour3-clip" class="clip" data-start="0" data-duration="3.0667" data-track-index="0" style="position: absolute; inset: 0;">
+      <div class="hud"><div id="s12-pill" class="pill">HOUR 3</div><div id="s12-arr" class="arr">⬇</div></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s12-pill", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.20 }, 0.02);
+    tl.to("#s12-pill", { backgroundColor: "#DC2626", duration: 0.28, yoyo: true, repeat: 5 }, 0.24);
+    tl.to("#s12-arr", { y: 12, duration: 0.28, yoyo: true, repeat: 5 }, 0.24);
+    tl.to(["#s12-pill","#s12-arr"], { opacity: 0, duration: 0.09 }, 2.967);
+    window.__timelines["hud_s12_hour3"] = tl;
+  </script>
+</template>
+</html>

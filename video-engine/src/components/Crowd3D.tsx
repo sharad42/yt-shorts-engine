@@ -53,6 +53,9 @@ export const Crowd3D: React.FC<Crowd3DProps> = ({ spec }) => {
     if (spec.type === "dockworkers") {
       return { body: "#B45309", head: "#FAD6A5", helm: "#92400E", prop: "#FACC15" };
     }
+    if (spec.type === "angry_drivers") {
+      return { body: "#334155", head: "#FAD6A5", helm: "#1E293B", prop: "#FEF08A" };
+    }
     return { body: "#1D4ED8", head: "#FDE68A", helm: "#94A3B8", prop: "#CBD5E1" };
   }, [spec.type]);
 
@@ -98,7 +101,9 @@ export const Crowd3D: React.FC<Crowd3DProps> = ({ spec }) => {
             ? Math.sin(frame * 0.09 + it.phase * 0.3) * 0.05
             : spec.type === "dockworkers"
               ? Math.abs(Math.sin(frame * 0.32 + it.phase)) * 0.24
-              : Math.abs(Math.sin(frame * 0.22 + it.phase)) * 0.12;
+              : spec.type === "angry_drivers"
+                ? Math.abs(Math.sin(frame * 0.36 + it.phase)) * 0.14
+                : Math.abs(Math.sin(frame * 0.22 + it.phase)) * 0.12;
 
       dummy.position.set(it.x, it.y + 0.56 * it.scale + animBob, it.z);
       dummy.rotation.set(0, it.yaw, 0);
@@ -123,7 +128,7 @@ export const Crowd3D: React.FC<Crowd3DProps> = ({ spec }) => {
       hlMesh.setMatrixAt(idx, dummy.matrix);
 
       if (pMesh) {
-        if (spec.type === "dutch_sailors" || spec.type === "dockworkers") {
+        if (spec.type === "dutch_sailors" || spec.type === "dockworkers" || spec.type === "angry_drivers") {
           dummy.position.set(0, -100, 0);
           dummy.scale.set(0.001, 0.001, 0.001);
         } else if (spec.impaledPerActor && spec.impaledPerActor > 0) {
@@ -176,13 +181,15 @@ export const Crowd3D: React.FC<Crowd3DProps> = ({ spec }) => {
           <cylinderGeometry args={[0.31, 0.26, 0.11, 12]} />
         ) : spec.type === "dockworkers" ? (
           <cylinderGeometry args={[0.4, 0.4, 0.05, 12]} />
+        ) : spec.type === "angry_drivers" ? (
+          <sphereGeometry args={[0.255, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.52]} />
         ) : (
           <coneGeometry args={[0.3, 0.22, 10]} />
         )}
         <meshStandardMaterial
           color={colors.helm}
-          roughness={spec.type === "dutch_sailors" || spec.type === "dockworkers" ? 0.7 : 0.45}
-          metalness={spec.type === "dutch_sailors" || spec.type === "dockworkers" ? 0.05 : 0.35}
+          roughness={spec.type === "dutch_sailors" || spec.type === "dockworkers" || spec.type === "angry_drivers" ? 0.78 : 0.45}
+          metalness={spec.type === "dutch_sailors" || spec.type === "dockworkers" || spec.type === "angry_drivers" ? 0.05 : 0.35}
         />
       </instancedMesh>
       <instancedMesh ref={propRef} args={[undefined, undefined, items.length]}>

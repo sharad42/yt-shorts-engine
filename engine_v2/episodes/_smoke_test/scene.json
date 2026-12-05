@@ -1,0 +1,132 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "bgmTrack": "upbeat_lofi.wav",
+  "bgmVolume": 0.0,
+  "appendThumbnailFrames": false,
+  "shots": [
+    {
+      "id": "smoke-s01-office",
+      "startFrame": 0,
+      "endFrame": 149,
+      "environment": "executive_office",
+      "lighting": {
+        "skyTop": "#0B1120",
+        "skyBottom": "#1E293B",
+        "fogColor": "#1C1917",
+        "fogDensity": 0.012,
+        "moonVisible": false,
+        "sunriseProgress": 0.35
+      },
+      "camera": {
+        "from": [
+          0.55,
+          1.92,
+          3.35
+        ],
+        "to": [
+          -0.18,
+          2.02,
+          2.95
+        ],
+        "lookAtFrom": [
+          0.0,
+          1.18,
+          -0.35
+        ],
+        "lookAtTo": [
+          0.0,
+          1.24,
+          -0.45
+        ],
+        "fov": 50,
+        "shakeIntensity": 0.03
+      },
+      "foregroundSlots": [
+        {
+          "kind": "desk_edge",
+          "side": "center",
+          "scale": 1.0
+        },
+        {
+          "kind": "coins",
+          "side": "right",
+          "scale": 1.0
+        },
+        {
+          "kind": "barrel",
+          "side": "left",
+          "label": "BROMINE",
+          "scale": 0.9
+        }
+      ],
+      "actors": [
+        {
+          "id": "smoke-dow",
+          "role": "herbert_dow",
+          "mood": "smug",
+          "action": "push_note",
+          "pose": "smirk",
+          "poseBeats": [
+            {
+              "u": 0.0,
+              "pose": "smirk"
+            },
+            {
+              "u": 0.55,
+              "pose": "furious_slam"
+            }
+          ],
+          "poseBlendFrames": 8,
+          "propInteraction": {
+            "type": "slide_across_desk",
+            "startU": 0.15,
+            "endU": 0.65,
+            "targetOffset": [
+              -0.35,
+              0.0,
+              0.18
+            ],
+            "propLabel": "CUT MORE!"
+          },
+          "floorY": 0.0,
+          "deskSurfaceY": 0.88,
+          "startPos": [
+            0.52,
+            0.0,
+            -0.52
+          ],
+          "endPos": [
+            0.52,
+            0.0,
+            -0.52
+          ],
+          "rotationY": -0.22,
+          "heldProp": "none"
+        },
+        {
+          "id": "smoke-boss",
+          "role": "cartel_boss",
+          "mood": "angry",
+          "action": "glare_desk",
+          "pose": "eyebrow_squash",
+          "floorY": 0.0,
+          "deskSurfaceY": 0.88,
+          "startPos": [
+            -0.56,
+            0.0,
+            -0.55
+          ],
+          "endPos": [
+            -0.56,
+            0.0,
+            -0.55
+          ],
+          "rotationY": 0.24,
+          "heldProp": "none"
+        }
+      ]
+    }
+  ]
+}

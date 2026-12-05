@@ -1,0 +1,32 @@
+[
+  {
+    "shot_id": "s02",
+    "scene_dir": "lemo_scenes/l02_stock_cutaway",
+    "mp4": "clips/lemo_s02_stock_cutaway.mp4",
+    "dur": 3.653
+  },
+  {
+    "shot_id": "s08",
+    "scene_dir": "lemo_scenes/l08_street_stampede",
+    "mp4": "clips/lemo_s08_street_stampede.mp4",
+    "dur": 3.453
+  },
+  {
+    "shot_id": "s11",
+    "scene_dir": "lemo_scenes/l11_city_gridlock",
+    "mp4": "clips/lemo_s11_city_gridlock.mp4",
+    "dur": 4.053
+  },
+  {
+    "shot_id": "s17",
+    "scene_dir": "lemo_scenes/l17_judo_marble",
+    "mp4": "clips/lemo_s17_judo_marble.mp4",
+    "dur": 3.387
+  },
+  {
+    "shot_id": "s18",
+    "scene_dir": "lemo_scenes/l18_judo_slowmo",
+    "mp4": "clips/lemo_s18_judo_slowmo.mp4",
+    "dur": 2.353
+  }
+]

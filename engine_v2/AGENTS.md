@@ -114,3 +114,15 @@ Then look at what you changed: `npx hyperframes snapshot --at <seconds>` (or `--
 4. A video with sound keeps it on the `<video>` (`data-has-audio="true"`, no `muted`). Use a separate `<audio>` for music, voiceover, replacement audio, J/L cuts, or audio detached in Studio. Silent footage and b-roll: `muted`.
 5. Sub-compositions use `data-composition-src="compositions/file.html"` to reference other HTML files
 6. Only deterministic logic — no `Date.now()`, no `Math.random()`, no network fetches
+
+
+---
+
+## Upgraded Path B Automation Modules (`path-b`)
+
+- **`scripts/export_v1_3d_clips.py`:** Now supports `--episode <slug>` and isolated Remotion `--props` rendering without mutating `video-engine/public/scene.json` (`--concurrency 2`).
+- **`lib/transitions.js` & `lib/hud_presets.css`:** Standard `0.18s` whip/zoom bridges with `4%` physical overshoot + `1.10` bleed, `bottom: 690px` captions with `28%` `.balsa-cap-scrim`, and `top: 292px` HUD glass cards.
+- **`lib/maps/bezier_world_map.js` & `lemo_scenes/_templates/curved_world_map/`:** Global curved cubic-Bezier SVG continents across all major regions (`--workers 1`).
+- **`scripts/prepare_thumbnail.py`:** Automatic `1080x1920` crop + bottom-right corner sparkle inpainting (`heal_corner_sparkle`).
+- **`scripts/generate_episode_audio.py`, `scripts/asr_check.py`, `audio_engine/score_and_sfx.py`:** Multi-voice quote parser + Kokoro presets, currency/homograph ASR validator, 4-act score with Act 3 dropout, `AntiRepeatSfxPicker`, and two-pass `-14 LUFS` mastering.
+- **`scripts/prepare_episode.py`, `scripts/validate_scene_v2.py`, `scripts/validate_v2_short.py`:** Per-episode workspace assembly (`episodes/<slug>/`), v2 scene schema validator, and full 5–90s Gate 1/3 validator (`--low-memory-mode`).

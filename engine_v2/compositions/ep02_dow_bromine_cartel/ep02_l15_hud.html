@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .hud-wrap {
+      position: absolute;
+      top: 294px;
+      left: 120px;
+      right: 200px;
+    }
+    .math-card {
+      padding: 18px 24px;
+      border-radius: 16px;
+      background: rgba(6, 20, 38, 0.92);
+      border: 2px solid #facc15;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+    .eq-top {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+    .eq-res {
+      font-size: 38px;
+      font-weight: 900;
+      color: #34d399;
+    }
+  </style>
+  <div id="root" data-composition-id="ep02_l15_hud" data-width="1080" data-height="1920">
+    <div id="l15-wrap" class="hud-wrap clip" data-start="0" data-duration="3.6000" data-track-index="0">
+      <div id="l15-card" class="math-card">
+        <div class="eq-top">BUY 15¢ • SELL 27¢</div>
+        <div id="l15-res" class="eq-res">= +12¢ / LB PROFIT</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#l15-card", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, 0);
+    tl.fromTo("#l15-res", { opacity: 0.85, scale: 0.96 }, { opacity: 1, scale: 1.06, duration: 0.24, ease: "back.out(2)" }, 1.45);
+    tl.to("#l15-res", { scale: 1.0, duration: 0.14 }, 1.70);
+    tl.to("#l15-card", { opacity: 0, duration: 0.09, ease: "power2.in" }, 3.49);
+    window.__timelines["ep02_l15_hud"] = tl;
+  </script>
+</template>
+</html>

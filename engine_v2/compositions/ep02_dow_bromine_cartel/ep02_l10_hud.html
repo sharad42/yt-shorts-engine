@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .hud-wrap {
+      position: absolute;
+      top: 294px;
+      left: 120px;
+      right: 200px;
+      display: flex;
+      justify-content: center;
+    }
+    .shatter-badge {
+      position: relative;
+      padding: 16px 28px;
+      border-radius: 14px;
+      background: rgba(45, 10, 10, 0.92);
+      border: 2px solid #ef4444;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+      font-size: 36px;
+      font-weight: 900;
+      color: #fecaca;
+      letter-spacing: 0.04em;
+      overflow: hidden;
+    }
+    .shatter-badge b {
+      color: #facc15;
+    }
+    .crack-line {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+  </style>
+  <div id="root" data-composition-id="ep02_l10_hud" data-width="1080" data-height="1920">
+    <div id="l10-wrap" class="hud-wrap clip" data-start="0" data-duration="2.9333" data-track-index="0">
+      <div id="l10-badge" class="shatter-badge">
+        <span>CARTEL LOSSES: <b>-$$$$</b></span>
+        <svg class="crack-line" viewBox="0 0 600 90" preserveAspectRatio="none">
+          <polyline points="90,0 130,36 108,62 152,90" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="3" />
+          <polyline points="470,0 438,44 468,66 445,90" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2.5" />
+        </svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#l10-badge", { opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, 0.05);
+    tl.to("#l10-badge", { opacity: 0, duration: 0.09, ease: "power2.in" }, 2.83);
+    window.__timelines["ep02_l10_hud"] = tl;
+  </script>
+</template>
+</html>

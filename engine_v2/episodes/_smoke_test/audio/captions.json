@@ -1,0 +1,154 @@
+{
+  "fps": 30,
+  "durationSeconds": 7.371,
+  "durationInFrames": 222,
+  "words": [
+    {
+      "word": "His",
+      "start": 0.02,
+      "end": 0.141,
+      "startFrame": 1,
+      "endFrame": 4
+    },
+    {
+      "word": "competitors",
+      "start": 0.181,
+      "end": 0.744,
+      "startFrame": 5,
+      "endFrame": 22
+    },
+    {
+      "word": "slashed",
+      "start": 0.804,
+      "end": 1.166,
+      "startFrame": 24,
+      "endFrame": 35
+    },
+    {
+      "word": "prices",
+      "start": 1.246,
+      "end": 1.628,
+      "startFrame": 37,
+      "endFrame": 49
+    },
+    {
+      "word": "to",
+      "start": 1.688,
+      "end": 1.768,
+      "startFrame": 51,
+      "endFrame": 53
+    },
+    {
+      "word": "bury",
+      "start": 1.829,
+      "end": 2.11,
+      "startFrame": 55,
+      "endFrame": 63
+    },
+    {
+      "word": "him,",
+      "start": 2.15,
+      "end": 2.271,
+      "startFrame": 64,
+      "endFrame": 68
+    },
+    {
+      "word": "unaware",
+      "start": 2.693,
+      "end": 2.994,
+      "startFrame": 81,
+      "endFrame": 90
+    },
+    {
+      "word": "every",
+      "start": 3.115,
+      "end": 3.336,
+      "startFrame": 93,
+      "endFrame": 100
+    },
+    {
+      "word": "barrel",
+      "start": 3.396,
+      "end": 3.698,
+      "startFrame": 102,
+      "endFrame": 111
+    },
+    {
+      "word": "funded",
+      "start": 3.738,
+      "end": 4.019,
+      "startFrame": 112,
+      "endFrame": 121
+    },
+    {
+      "word": "his",
+      "start": 4.059,
+      "end": 4.16,
+      "startFrame": 122,
+      "endFrame": 125
+    },
+    {
+      "word": "rise.",
+      "start": 4.22,
+      "end": 4.522,
+      "startFrame": 127,
+      "endFrame": 136
+    },
+    {
+      "word": "\"Crash",
+      "start": 4.812,
+      "end": 5.135,
+      "startFrame": 144,
+      "endFrame": 154
+    },
+    {
+      "word": "those",
+      "start": 5.175,
+      "end": 5.376,
+      "startFrame": 155,
+      "endFrame": 161
+    },
+    {
+      "word": "mills",
+      "start": 5.457,
+      "end": 5.759,
+      "startFrame": 164,
+      "endFrame": 173
+    },
+    {
+      "word": "by",
+      "start": 5.84,
+      "end": 5.981,
+      "startFrame": 175,
+      "endFrame": 179
+    },
+    {
+      "word": "winter,",
+      "start": 6.041,
+      "end": 6.384,
+      "startFrame": 181,
+      "endFrame": 192
+    },
+    {
+      "word": "whatever",
+      "start": 6.485,
+      "end": 6.807,
+      "startFrame": 195,
+      "endFrame": 204
+    },
+    {
+      "word": "the",
+      "start": 6.847,
+      "end": 6.928,
+      "startFrame": 205,
+      "endFrame": 208
+    },
+    {
+      "word": "cost!\"",
+      "start": 6.968,
+      "end": 7.371,
+      "startFrame": 209,
+      "endFrame": 221
+    }
+  ]
+}

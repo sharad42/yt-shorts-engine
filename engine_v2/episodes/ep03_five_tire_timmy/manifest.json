@@ -1,0 +1,791 @@
+{
+  "slug": "ep03_five_tire_timmy",
+  "total_dur": 62.5667,
+  "story_dur": 62.4667,
+  "has_thumbnail": true,
+  "cuts": [
+    2.6333,
+    5.9667,
+    8.5333,
+    11.8333,
+    16.8333,
+    19.5,
+    22.6333,
+    25.7,
+    29.8667,
+    33.6,
+    36.7667,
+    41.1,
+    44.9,
+    47.8333,
+    50.7333,
+    53.8,
+    55.8333,
+    59.7
+  ],
+  "dropout_start": 39.62,
+  "dropout_end": 41.08,
+  "shots": [
+    {
+      "id": "s01",
+      "src": "clips/v1_shot01_shot-01-l01-tag-slap.mp4",
+      "start": 0.0,
+      "duration": 2.7533,
+      "playbackRate": 1.0
+    },
+    {
+      "id": "s02",
+      "src": "clips/lemo_s02_stock_cutaway.mp4",
+      "start": 2.5533,
+      "duration": 3.5334,
+      "playbackRate": 1.0,
+      "transitionIn": "whip-right",
+      "cutAt": 2.6333
+    },
+    {
+      "id": "s03",
+      "src": "clips/v1_shot02_shot-03-l03-receipt-clue.mp4",
+      "start": 5.8867,
+      "duration": 2.7666,
+      "playbackRate": 1.0,
+      "transitionIn": "whip-left",
+      "cutAt": 5.9667
+    },
+    {
+      "id": "s04",
+      "src": "clips/v1_shot03_shot-04-l04-rex-spit.mp4",
+      "start": 8.4533,
+      "duration": 3.5,
+      "playbackRate": 1.0,
+      "transitionIn": "whip-right",
+      "cutAt": 8.5333
+    },
+    {
+      "id": "s05",
+      "src": "clips/v1_shot04_shot-05-l05-l06-rex-mockery.mp4",
+      "start": 11.7533,
+      "duration": 5.2,
+      "playbackRate": 1.0,
+      "transitionIn": "crash-zoom-in",
+      "cutAt": 11.8333
+    },
+    {
+      "id": "s07",
+      "src": "clips/v1_shot05_shot-07-l07-mob-gate.mp4",
+      "start": 16.7533,
+      "duration": 2.8667,
+      "playbackRate": 1.0,
+      "transitionIn": "whip-left",
+      "cutAt": 16.8333
+    },
+    {
+      "id": "s08",
+      "src": "clips/lemo_s08_street_stampede.mp4",
+      "start": 19.42,
+      "duration": 3.3333,
+      "playbackRate": 1.0,
+      "transitionIn": "whip-down",
+      "cutAt": 19.5
+    },
+    {
+      "id": "s09",
+      "src": "clips/v1_shot06_shot-09-l09-split-depth.mp4",
+      "start": 22.5533,
+      "duration": 3.2667,
+      "playbackRate": 1.0,
+      "transitionIn": "whip-right",
+      "cutAt": 22.6333
+    },
+    {
+      "id": "s10",
+      "src": "clips/v1_shot07_shot-10-l10-phones-counter.mp4",
+      "start": 25.62,
+      "duration": 4.3667,
+      "playbackRate": 1.0,
+      "transitionIn": "whip-left",
+      "cutAt": 25.7
+    },
+    {
+      "id": "s11",
+      "src": "clips/lemo_s11_city_gridlock.mp4",
+      "start": 29.7867,
+      "duration": 3.9333,
+      "playbackRate": 1.0,
+      "transitionIn": "whip-up",
+      "cutAt": 29.8667
+    },
+    {
+      "id": "s12",
+      "src": "clips/v1_shot08_shot-12-l12-rooftop-crowbar.mp4",
+      "start": 33.52,
+      "duration": 3.3667,
+      "playbackRate": 1.0,
+      "transitionIn": "whip-down",
+      "cutAt": 33.6
+    },
+    {
+      "id": "s13",
+      "src": "clips/v1_shot09_shot-13-l13-phones-trap.mp4",
+      "start": 36.6867,
+      "duration": 4.5333,
+      "playbackRate": 1.0,
+      "transitionIn": "crash-zoom-in",
+      "cutAt": 36.7667
+    },
+    {
+      "id": "s14",
+      "src": "clips/v1_shot10_shot-14-l14-register-explode.mp4",
+      "start": 41.02,
+      "duration": 4.0,
+      "playbackRate": 1.0,
+      "transitionIn": "crash-zoom-in",
+      "cutAt": 41.1
+    },
+    {
+      "id": "s15",
+      "src": "clips/v1_shot11_shot-15-l15-shutters-slam.mp4",
+      "start": 44.82,
+      "duration": 3.1333,
+      "playbackRate": 1.0,
+      "transitionIn": "whip-pull-back",
+      "cutAt": 44.9
+    },
+    {
+      "id": "s16",
+      "src": "clips/v1_shot12_shot-16-l16-tim-toast.mp4",
+      "start": 47.7533,
+      "duration": 3.1,
+      "playbackRate": 1.0,
+      "transitionIn": "whip-right",
+      "cutAt": 47.8333
+    },
+    {
+      "id": "s17",
+      "src": "clips/lemo_s17_judo_marble.mp4",
+      "start": 50.6533,
+      "duration": 3.2667,
+      "playbackRate": 1.0,
+      "transitionIn": "whip-right",
+      "cutAt": 50.7333
+    },
+    {
+      "id": "s18",
+      "src": "clips/lemo_s18_judo_slowmo.mp4",
+      "start": 53.72,
+      "duration": 2.2333,
+      "playbackRate": 1.0,
+      "transitionIn": "crash-zoom-in",
+      "cutAt": 53.8
+    },
+    {
+      "id": "s19",
+      "src": "clips/v1_shot13_shot-19-l19-silhouettes.mp4",
+      "start": 55.7533,
+      "duration": 4.0667,
+      "playbackRate": 1.0,
+      "transitionIn": "whip-left",
+      "cutAt": 55.8333
+    },
+    {
+      "id": "s20",
+      "src": "clips/v1_shot14_shot-20-l20-callback-wink.mp4",
+      "start": 59.62,
+      "duration": 2.9667,
+      "playbackRate": 1.0,
+      "transitionIn": "whip-right",
+      "cutAt": 59.7
+    }
+  ],
+  "huds": [
+    {
+      "id": "hud_s01_price_slash",
+      "src": "compositions/hud_s01_price_slash.html",
+      "start": 0.0,
+      "duration": 2.5333
+    },
+    {
+      "id": "hud_s02_stock_bleed",
+      "src": "compositions/hud_s02_stock_bleed.html",
+      "start": 2.6333,
+      "duration": 3.2334
+    },
+    {
+      "id": "hud_s04_big_rex",
+      "src": "compositions/hud_s04_big_rex.html",
+      "start": 8.5333,
+      "duration": 3.2
+    },
+    {
+      "id": "hud_s05_nickname",
+      "src": "compositions/hud_s05_nickname.html",
+      "start": 11.8333,
+      "duration": 4.9
+    },
+    {
+      "id": "hud_s07_timer",
+      "src": "compositions/hud_s07_timer.html",
+      "start": 16.8333,
+      "duration": 2.5667
+    },
+    {
+      "id": "hud_s08_crowd",
+      "src": "compositions/hud_s08_crowd.html",
+      "start": 19.5,
+      "duration": 3.0333
+    },
+    {
+      "id": "hud_s09_sparkles",
+      "src": "compositions/hud_s09_sparkles.html",
+      "start": 22.6333,
+      "duration": 2.9667
+    },
+    {
+      "id": "hud_s10_hour1",
+      "src": "compositions/hud_s10_hour1.html",
+      "start": 25.7,
+      "duration": 4.0667
+    },
+    {
+      "id": "hud_s11_hour2",
+      "src": "compositions/hud_s11_hour2.html",
+      "start": 29.8667,
+      "duration": 3.6333
+    },
+    {
+      "id": "hud_s12_hour3",
+      "src": "compositions/hud_s12_hour3.html",
+      "start": 33.6,
+      "duration": 3.0667
+    },
+    {
+      "id": "hud_s13_rec",
+      "src": "compositions/hud_s13_rec.html",
+      "start": 36.7667,
+      "duration": 4.2333
+    },
+    {
+      "id": "hud_s14_climax_bleed",
+      "src": "compositions/hud_s14_climax_bleed.html",
+      "start": 41.1,
+      "duration": 3.7
+    },
+    {
+      "id": "hud_s15_closed",
+      "src": "compositions/hud_s15_closed.html",
+      "start": 44.9,
+      "duration": 2.8333
+    },
+    {
+      "id": "hud_s17_own_weight",
+      "src": "compositions/hud_s17_own_weight.html",
+      "start": 50.7333,
+      "duration": 2.9667
+    },
+    {
+      "id": "hud_s18_judo_title",
+      "src": "compositions/hud_s18_judo_title.html",
+      "start": 53.8,
+      "duration": 1.9333
+    },
+    {
+      "id": "hud_s19_comparison_bars",
+      "src": "compositions/hud_s19_comparison_bars.html",
+      "start": 55.8333,
+      "duration": 3.7667
+    },
+    {
+      "id": "hud_s20_callback",
+      "src": "compositions/hud_s20_callback.html",
+      "start": 59.7,
+      "duration": 2.6667
+    }
+  ],
+  "audio": {
+    "voice_rel": "audio/voice.wav",
+    "voice_dur": 62.4667,
+    "bgm_rel": "audio/bed_bgm.wav",
+    "sfx": [
+      {
+        "id": "sfx-whip-01",
+        "category": "whip",
+        "variant": "whip_air",
+        "start": 2.5483,
+        "duration": 0.2,
+        "volume": 0.26,
+        "fade_in": 0.01,
+        "fade_out": 0.05,
+        "track_index": 6,
+        "rel": "audio/sfx_whip_01.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_whip_01.wav"
+      },
+      {
+        "id": "sfx-whip-02",
+        "category": "paper_slide",
+        "variant": "ledger_slide",
+        "start": 5.8817,
+        "duration": 0.28,
+        "volume": 0.26,
+        "fade_in": 0.01,
+        "fade_out": 0.07,
+        "track_index": 6,
+        "rel": "audio/sfx_whip_02.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_whip_02.wav"
+      },
+      {
+        "id": "sfx-whip-03",
+        "category": "bass_swipe",
+        "variant": "taut_bass_whip",
+        "start": 8.4483,
+        "duration": 0.26,
+        "volume": 0.26,
+        "fade_in": 0.01,
+        "fade_out": 0.065,
+        "track_index": 6,
+        "rel": "audio/sfx_whip_03.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_whip_03.wav"
+      },
+      {
+        "id": "sfx-whip-04",
+        "category": "wood_thump",
+        "variant": "gavel_slam",
+        "start": 11.7483,
+        "duration": 0.34,
+        "volume": 0.26,
+        "fade_in": 0.01,
+        "fade_out": 0.08,
+        "track_index": 6,
+        "rel": "audio/sfx_whip_04.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_whip_04.wav"
+      },
+      {
+        "id": "sfx-whip-05",
+        "category": "sign_flip",
+        "variant": "hinge_creak_snap",
+        "start": 16.7483,
+        "duration": 0.3,
+        "volume": 0.26,
+        "fade_in": 0.01,
+        "fade_out": 0.075,
+        "track_index": 6,
+        "rel": "audio/sfx_whip_05.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_whip_05.wav"
+      },
+      {
+        "id": "sfx-whip-06",
+        "category": "whip",
+        "variant": "whip_paper",
+        "start": 19.415,
+        "duration": 0.2,
+        "volume": 0.26,
+        "fade_in": 0.01,
+        "fade_out": 0.05,
+        "track_index": 6,
+        "rel": "audio/sfx_whip_06.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_whip_06.wav"
+      },
+      {
+        "id": "sfx-whip-07",
+        "category": "paper_slide",
+        "variant": "paper_flick",
+        "start": 22.5483,
+        "duration": 0.28,
+        "volume": 0.26,
+        "fade_in": 0.01,
+        "fade_out": 0.07,
+        "track_index": 6,
+        "rel": "audio/sfx_whip_07.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_whip_07.wav"
+      },
+      {
+        "id": "sfx-whip-08",
+        "category": "bass_swipe",
+        "variant": "low_impact_sweep",
+        "start": 25.615,
+        "duration": 0.26,
+        "volume": 0.26,
+        "fade_in": 0.01,
+        "fade_out": 0.065,
+        "track_index": 6,
+        "rel": "audio/sfx_whip_08.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_whip_08.wav"
+      },
+      {
+        "id": "sfx-whip-09",
+        "category": "wood_thump",
+        "variant": "crate_bump",
+        "start": 29.7817,
+        "duration": 0.34,
+        "volume": 0.26,
+        "fade_in": 0.01,
+        "fade_out": 0.08,
+        "track_index": 6,
+        "rel": "audio/sfx_whip_09.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_whip_09.wav"
+      },
+      {
+        "id": "sfx-whip-10",
+        "category": "sign_flip",
+        "variant": "wood_clack",
+        "start": 33.515,
+        "duration": 0.3,
+        "volume": 0.26,
+        "fade_in": 0.01,
+        "fade_out": 0.075,
+        "track_index": 6,
+        "rel": "audio/sfx_whip_10.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_whip_10.wav"
+      },
+      {
+        "id": "sfx-whip-11",
+        "category": "whip",
+        "variant": "whip_cloth",
+        "start": 36.6817,
+        "duration": 0.2,
+        "volume": 0.26,
+        "fade_in": 0.01,
+        "fade_out": 0.05,
+        "track_index": 6,
+        "rel": "audio/sfx_whip_11.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_whip_11.wav"
+      },
+      {
+        "id": "sfx-whip-13",
+        "category": "bass_swipe",
+        "variant": "taut_bass_whip",
+        "start": 44.815,
+        "duration": 0.26,
+        "volume": 0.26,
+        "fade_in": 0.01,
+        "fade_out": 0.065,
+        "track_index": 6,
+        "rel": "audio/sfx_whip_13.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_whip_13.wav"
+      },
+      {
+        "id": "sfx-whip-14",
+        "category": "wood_thump",
+        "variant": "gavel_slam",
+        "start": 47.7483,
+        "duration": 0.34,
+        "volume": 0.26,
+        "fade_in": 0.01,
+        "fade_out": 0.08,
+        "track_index": 6,
+        "rel": "audio/sfx_whip_14.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_whip_14.wav"
+      },
+      {
+        "id": "sfx-whip-15",
+        "category": "sign_flip",
+        "variant": "hinge_creak_snap",
+        "start": 50.6483,
+        "duration": 0.3,
+        "volume": 0.26,
+        "fade_in": 0.01,
+        "fade_out": 0.075,
+        "track_index": 6,
+        "rel": "audio/sfx_whip_15.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_whip_15.wav"
+      },
+      {
+        "id": "sfx-whip-16",
+        "category": "whip",
+        "variant": "whip_paper",
+        "start": 53.715,
+        "duration": 0.2,
+        "volume": 0.26,
+        "fade_in": 0.01,
+        "fade_out": 0.05,
+        "track_index": 6,
+        "rel": "audio/sfx_whip_16.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_whip_16.wav"
+      },
+      {
+        "id": "sfx-whip-17",
+        "category": "paper_slide",
+        "variant": "paper_flick",
+        "start": 55.7483,
+        "duration": 0.28,
+        "volume": 0.26,
+        "fade_in": 0.01,
+        "fade_out": 0.07,
+        "track_index": 6,
+        "rel": "audio/sfx_whip_17.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_whip_17.wav"
+      },
+      {
+        "id": "sfx-whip-18",
+        "category": "bass_swipe",
+        "variant": "low_impact_sweep",
+        "start": 59.615,
+        "duration": 0.26,
+        "volume": 0.26,
+        "fade_in": 0.01,
+        "fade_out": 0.065,
+        "track_index": 6,
+        "rel": "audio/sfx_whip_18.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_whip_18.wav"
+      },
+      {
+        "id": "sfx-l01-tire-slap",
+        "category": "custom",
+        "variant": "sfx_l01_tire_slap.wav",
+        "start": 0.05,
+        "duration": 0.65,
+        "volume": 0.4,
+        "fade_in": 0.008,
+        "fade_out": 0.12,
+        "track_index": 5,
+        "rel": "audio/sfx_l01_tire_slap.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_l01_tire_slap.wav"
+      },
+      {
+        "id": "sfx-l02-five-dings",
+        "category": "custom",
+        "variant": "sfx_l02_five_dings.wav",
+        "start": 2.6833,
+        "duration": 2.6,
+        "volume": 0.36,
+        "fade_in": 0.008,
+        "fade_out": 0.12,
+        "track_index": 5,
+        "rel": "audio/sfx_l02_five_dings.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_l02_five_dings.wav"
+      },
+      {
+        "id": "sfx-l03-deadbolt-tape",
+        "category": "custom",
+        "variant": "sfx_l03_deadbolt_tape.wav",
+        "start": 6.0867,
+        "duration": 1.4,
+        "volume": 0.38,
+        "fade_in": 0.008,
+        "fade_out": 0.12,
+        "track_index": 5,
+        "rel": "audio/sfx_l03_deadbolt_tape.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_l03_deadbolt_tape.wav"
+      },
+      {
+        "id": "sfx-l04-spit-take",
+        "category": "custom",
+        "variant": "sfx_l04_spit_take.wav",
+        "start": 10.0833,
+        "duration": 0.75,
+        "volume": 0.42,
+        "fade_in": 0.008,
+        "fade_out": 0.12,
+        "track_index": 5,
+        "rel": "audio/sfx_l04_spit_take.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_l04_spit_take.wav"
+      },
+      {
+        "id": "sfx-l06-snap",
+        "category": "custom",
+        "variant": "sfx_l06_snap.wav",
+        "start": 16.445,
+        "duration": 0.32,
+        "volume": 0.4,
+        "fade_in": 0.008,
+        "fade_out": 0.08,
+        "track_index": 5,
+        "rel": "audio/sfx_l06_snap.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_l06_snap.wav"
+      },
+      {
+        "id": "sfx-l07-gate-rattle",
+        "category": "custom",
+        "variant": "sfx_l07_gate_rattle.wav",
+        "start": 16.9833,
+        "duration": 1.3,
+        "volume": 0.35,
+        "fade_in": 0.008,
+        "fade_out": 0.12,
+        "track_index": 5,
+        "rel": "audio/sfx_l07_gate_rattle.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_l07_gate_rattle.wav"
+      },
+      {
+        "id": "sfx-l08-screech",
+        "category": "custom",
+        "variant": "sfx_l08_screech.wav",
+        "start": 19.72,
+        "duration": 1.1,
+        "volume": 0.34,
+        "fade_in": 0.008,
+        "fade_out": 0.12,
+        "track_index": 5,
+        "rel": "audio/sfx_l08_screech.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_l08_screech.wav"
+      },
+      {
+        "id": "sfx-l09-kaching",
+        "category": "custom",
+        "variant": "sfx_l09_kaching.wav",
+        "start": 22.8333,
+        "duration": 1.6,
+        "volume": 0.36,
+        "fade_in": 0.008,
+        "fade_out": 0.12,
+        "track_index": 5,
+        "rel": "audio/sfx_l09_kaching.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_l09_kaching.wav"
+      },
+      {
+        "id": "sfx-l10-phone-pops",
+        "category": "custom",
+        "variant": "sfx_l10_phone_pops.wav",
+        "start": 25.95,
+        "duration": 1.8,
+        "volume": 0.34,
+        "fade_in": 0.008,
+        "fade_out": 0.12,
+        "track_index": 5,
+        "rel": "audio/sfx_l10_phone_pops.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_l10_phone_pops.wav"
+      },
+      {
+        "id": "sfx-l11-car-horns",
+        "category": "custom",
+        "variant": "sfx_l11_car_horns.wav",
+        "start": 30.1667,
+        "duration": 2.2,
+        "volume": 0.34,
+        "fade_in": 0.008,
+        "fade_out": 0.12,
+        "track_index": 5,
+        "rel": "audio/sfx_l11_car_horns.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_l11_car_horns.wav"
+      },
+      {
+        "id": "sfx-l12-crowbar",
+        "category": "custom",
+        "variant": "sfx_l12_crowbar.wav",
+        "start": 34.0,
+        "duration": 1.5,
+        "volume": 0.36,
+        "fade_in": 0.008,
+        "fade_out": 0.12,
+        "track_index": 5,
+        "rel": "audio/sfx_l12_crowbar.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_l12_crowbar.wav"
+      },
+      {
+        "id": "sfx-l13-shutters",
+        "category": "custom",
+        "variant": "sfx_l13_shutters.wav",
+        "start": 37.8167,
+        "duration": 1.6,
+        "volume": 0.38,
+        "fade_in": 0.008,
+        "fade_out": 0.12,
+        "track_index": 5,
+        "rel": "audio/sfx_l13_shutters.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_l13_shutters.wav"
+      },
+      {
+        "id": "sfx-l13-heartbeat",
+        "category": "custom",
+        "variant": "sfx_l13_heartbeat.wav",
+        "start": 40.38,
+        "duration": 0.45,
+        "volume": 0.44,
+        "fade_in": 0.008,
+        "fade_out": 0.113,
+        "track_index": 5,
+        "rel": "audio/sfx_l13_heartbeat.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_l13_heartbeat.wav"
+      },
+      {
+        "id": "sfx-l14-register-boom",
+        "category": "custom",
+        "variant": "sfx_l14_register_boom.wav",
+        "start": 41.1,
+        "duration": 1.5,
+        "volume": 0.48,
+        "fade_in": 0.008,
+        "fade_out": 0.12,
+        "track_index": 5,
+        "rel": "audio/sfx_l14_register_boom.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_l14_register_boom.wav"
+      },
+      {
+        "id": "sfx-l15-shutter-slam",
+        "category": "custom",
+        "variant": "sfx_l15_shutter_slam.wav",
+        "start": 45.05,
+        "duration": 1.4,
+        "volume": 0.42,
+        "fade_in": 0.008,
+        "fade_out": 0.12,
+        "track_index": 5,
+        "rel": "audio/sfx_l15_shutter_slam.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_l15_shutter_slam.wav"
+      },
+      {
+        "id": "sfx-l16-mug-clink",
+        "category": "custom",
+        "variant": "sfx_l16_mug_clink.wav",
+        "start": 48.2833,
+        "duration": 0.6,
+        "volume": 0.34,
+        "fade_in": 0.008,
+        "fade_out": 0.12,
+        "track_index": 5,
+        "rel": "audio/sfx_l16_mug_clink.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_l16_mug_clink.wav"
+      },
+      {
+        "id": "sfx-l17-marble-thud",
+        "category": "custom",
+        "variant": "sfx_l17_marble_thud.wav",
+        "start": 50.8833,
+        "duration": 1.8,
+        "volume": 0.4,
+        "fade_in": 0.008,
+        "fade_out": 0.12,
+        "track_index": 5,
+        "rel": "audio/sfx_l17_marble_thud.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_l17_marble_thud.wav"
+      },
+      {
+        "id": "sfx-l18-ui-lock",
+        "category": "custom",
+        "variant": "sfx_l18_ui_lock.wav",
+        "start": 53.88,
+        "duration": 0.7,
+        "volume": 0.36,
+        "fade_in": 0.008,
+        "fade_out": 0.12,
+        "track_index": 5,
+        "rel": "audio/sfx_l18_ui_lock.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_l18_ui_lock.wav"
+      },
+      {
+        "id": "sfx-l19-bar-rise",
+        "category": "custom",
+        "variant": "sfx_l19_bar_rise.wav",
+        "start": 56.0833,
+        "duration": 1.6,
+        "volume": 0.32,
+        "fade_in": 0.008,
+        "fade_out": 0.12,
+        "track_index": 5,
+        "rel": "audio/sfx_l19_bar_rise.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_l19_bar_rise.wav"
+      },
+      {
+        "id": "sfx-l20-final-hit",
+        "category": "custom",
+        "variant": "sfx_l20_final_hit.wav",
+        "start": 59.74,
+        "duration": 1.1,
+        "volume": 0.38,
+        "fade_in": 0.008,
+        "fade_out": 0.12,
+        "track_index": 5,
+        "rel": "audio/sfx_l20_final_hit.wav",
+        "path": "C:\\Users\\shpa\\yt-shorts-engine\\engine_v2\\episodes\\ep03_five_tire_timmy\\audio\\sfx_l20_final_hit.wav"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .hud-wrap {
+      position: absolute;
+      top: 294px;
+      left: 120px;
+      right: 200px;
+      display: flex;
+      justify-content: center;
+    }
+    .tag-pill {
+      padding: 14px 28px;
+      border-radius: 14px;
+      background: rgba(6, 16, 32, 0.90);
+      border: 2px solid #facc15;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.58);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: #fef08a;
+    }
+  </style>
+  <div id="root" data-composition-id="ep02_l17_hud" data-width="1080" data-height="1920">
+    <div id="l17-wrap" class="hud-wrap clip" data-start="0" data-duration="3.3667" data-track-index="0">
+      <div id="l17-pill" class="tag-pill">FREE AMMO → RESELL</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#l17-pill", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(1.8)" }, 0);
+    tl.to("#l17-pill", { opacity: 0, duration: 0.09, ease: "power2.in" }, 3.26);
+    window.__timelines["ep02_l17_hud"] = tl;
+  </script>
+</template>
+</html>

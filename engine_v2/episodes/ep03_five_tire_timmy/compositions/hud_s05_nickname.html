@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; color: #f8fafc; overflow: hidden; }
+    .top-scrim { position: absolute; top: 0; left: 0; right: 0; height: 540px; background: linear-gradient(180deg, rgba(4, 11, 22, 0.72) 0%, rgba(4, 11, 22, 0.34) 60%, rgba(4, 11, 22, 0.0) 100%); }
+    .hud { position: absolute; top: 284px; left: 120px; right: 200px; display: flex; justify-content: center; }
+    .stamp { padding: 18px 28px; border-radius: 14px; background: rgba(127, 29, 29, 0.92); border: 4px solid #FACC15; font-size: 38px; font-weight: 900; color: #FEF08A; transform: rotate(-2.5deg); box-shadow: 0 14px 30px rgba(0,0,0,0.65); text-align: center; }
+  </style>
+  <div id="root" data-composition-id="hud_s05_nickname" data-width="1080" data-height="1920">
+    <div class="top-scrim" data-layout-ignore></div>
+    <div id="hud_s05_nickname-clip" class="clip" data-start="0" data-duration="4.9000" data-track-index="0" style="position: absolute; inset: 0;">
+      <div class="hud"><div id="s05-stamp" class="stamp">"FIVE-TIRE TIMMY"</div></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s05-stamp", { opacity: 0, scale: 1.35, rotation: -6 }, { opacity: 1, scale: 1.0, rotation: -2.5, duration: 0.26, ease: "back.out(2.0)" }, 0.04);
+    tl.to("#s05-stamp", { scale: 1.04, rotation: -1.5, duration: 0.45, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.36);
+    tl.to("#s05-stamp", { opacity: 0, duration: 0.09 }, 4.800);
+    window.__timelines["hud_s05_nickname"] = tl;
+  </script>
+</template>
+</html>

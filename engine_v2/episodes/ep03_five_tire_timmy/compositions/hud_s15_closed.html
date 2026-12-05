@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; color: #f8fafc; overflow: hidden; }
+    .top-scrim { position: absolute; top: 0; left: 0; right: 0; height: 540px; background: linear-gradient(180deg, rgba(4, 11, 22, 0.72) 0%, rgba(4, 11, 22, 0.34) 60%, rgba(4, 11, 22, 0.0) 100%); }
+    .hud { position: absolute; top: 285px; left: 120px; right: 200px; display: flex; justify-content: center; padding-top: 12px; }
+    .stamp { padding: 18px 28px; border-radius: 12px; background: rgba(15, 23, 42, 0.92); border: 5px solid #EF4444; font-size: 40px; font-weight: 900; color: #EF4444; transform: rotate(-2.5deg); letter-spacing: 0.04em; box-shadow: 0 14px 32px rgba(0,0,0,0.7); }
+  </style>
+  <div id="root" data-composition-id="hud_s15_closed" data-width="1080" data-height="1920">
+    <div class="top-scrim" data-layout-ignore></div>
+    <div id="hud_s15_closed-clip" class="clip" data-start="0" data-duration="2.8333" data-track-index="0" style="position: absolute; inset: 0;">
+      <div class="hud"><div id="s15-stamp" class="stamp">CLOSED FOR GOOD</div></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s15-stamp", { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1.0, duration: 0.24, ease: "back.out(1.9)" }, 0.06);
+    tl.to("#s15-stamp", { opacity: 0, duration: 0.09 }, 2.733);
+    window.__timelines["hud_s15_closed"] = tl;
+  </script>
+</template>
+</html>

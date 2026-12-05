@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>L18 — Blueprint Slate Scorecard (Self-Funded Defeat)</title>
+  <link rel="stylesheet" href="/core/fonts/fonts.css" />
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0b1e38; }
+    canvas { display: block; width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <script type="module">
+    import { clamp, lerp, seg, eo, spring, mulberry } from '/core/lib.js';
+
+    const W = innerWidth || 1080;
+    const H = innerHeight || 1920;
+    window.DUR = 3.1000;
+
+    const canvas = document.getElementById('c');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    const rand = mulberry(190918);
+    const specks = Array.from({ length: 240 }, () => ({
+      x: rand() * W,
+      y: rand() * H,
+      r: 1 + rand() * 2,
+      a: 0.06 + rand() * 0.12,
+    }));
+
+    window.render = function render(t) {
+      const p = clamp(t / window.DUR, 0, 1);
+
+      // Rich Architectural Blueprint Slate Background
+      const bg = ctx.createRadialGradient(W * 0.5, H * 0.45, 90, W * 0.5, H * 0.5, 1180);
+      bg.addColorStop(0, '#163A66');
+      bg.addColorStop(0.65, '#0B2240');
+      bg.addColorStop(1, '#061326');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Fine Blueprint Engineering Grid
+      ctx.strokeStyle = 'rgba(147, 197, 253, 0.13)';
+      ctx.lineWidth = 1.5;
+      for (let x = 48; x < W; x += 64) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      }
+      for (let y = 48; y < H; y += 64) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(186, 230, 253, 0.35)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(44, 56, W - 88, H - 112);
+
+      // Baseline Datum Rule at y=1015 (cleanly above bottom caption zone!)
+      const baseY = 1015;
+      ctx.strokeStyle = '#93C5FD';
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(110, baseY); ctx.lineTo(W - 110, baseY); ctx.stroke();
+
+      // Left Tower: CARTEL WAR CHEST cracking & crumbling
+      const crumbleP = eo(seg(p, 0.25, 0.78));
+      const cartelH = lerp(400, 95, crumbleP);
+      const cx = 240, cw = 230;
+      ctx.save();
+      ctx.fillStyle = 'rgba(220, 38, 38, 0.78)';
+      ctx.strokeStyle = '#FECACA';
+      ctx.lineWidth = 4;
+      ctx.fillRect(cx, baseY - cartelH, cw, cartelH);
+      ctx.strokeRect(cx, baseY - cartelH, cw, cartelH);
+
+      // Cracks & falling rubble shards
+      if (p > 0.22) {
+        ctx.strokeStyle = '#090D16';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(cx + 35, baseY - cartelH + 18);
+        ctx.lineTo(cx + 115, baseY - cartelH + 85);
+        ctx.lineTo(cx + 75, baseY - cartelH + 145);
+        ctx.lineTo(cx + 170, baseY - 24);
+        ctx.stroke();
+
+        for (let k = 0; k < 6; k++) {
+          const fy = baseY - cartelH + k * 45 + crumbleP * (120 + k * 25);
+          const fx = cx + 30 + k * 34 + Math.sin(k * 2.1) * crumbleP * 40;
+          ctx.fillStyle = '#EF4444';
+          ctx.fillRect(fx, Math.min(baseY - 14, fy), 22, 18);
+        }
+      }
+      ctx.fillStyle = '#FECACA';
+      ctx.font = '700 26px "Fredoka", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('CARTEL WAR CHEST', cx + cw * 0.5, baseY + 42);
+      ctx.restore();
+
+      // Right Column: HERBERT DOW rising & locking at the top in bright gold
+      const riseP = eo(seg(p, 0.15, 0.72));
+      const dowH = lerp(120, 440, riseP);
+      const dx = 610, dw = 230;
+      ctx.fillStyle = 'rgba(250, 204, 21, 0.92)';
+      ctx.strokeStyle = '#FEF08A';
+      ctx.lineWidth = 5;
+      ctx.fillRect(dx, baseY - dowH, dw, dowH);
+      ctx.strokeRect(dx, baseY - dowH, dw, dowH);
+
+      // Architectural hatch ticks inside gold column
+      ctx.strokeStyle = 'rgba(120, 53, 15, 0.35)';
+      ctx.lineWidth = 2.5;
+      for (let y = baseY - dowH + 28; y < baseY - 18; y += 36) {
+        ctx.beginPath(); ctx.moveTo(dx + 18, y); ctx.lineTo(dx + dw - 18, y); ctx.stroke();
+      }
+
+      if (p > 0.65) {
+        const lockS = spring((p - 0.65) * 4.2, 7.5, 0.4);
+        ctx.save();
+        ctx.translate(dx + dw * 0.5, baseY - dowH - 54);
+        ctx.scale(lockS, lockS);
+        ctx.fillStyle = '#047857';
+        ctx.strokeStyle = '#FACC15';
+        ctx.lineWidth = 4;
+        ctx.fillRect(-105, -28, 210, 56);
+        ctx.strokeRect(-105, -28, 210, 56);
+        ctx.fillStyle = '#FEF08A';
+        ctx.font = '700 32px "Lilita One", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('VICTORY ▲', 0, 11);
+        ctx.restore();
+      }
+
+      ctx.fillStyle = '#FACC15';
+      ctx.font = '700 28px "Fredoka", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('HERBERT DOW', dx + dw * 0.5, baseY + 42);
+
+      // Blueprint paper grain speckles
+      specks.forEach((s) => {
+        ctx.fillStyle = `rgba(224, 242, 254, ${s.a})`;
+        ctx.fillRect(s.x, s.y, s.r, s.r);
+      });
+    };
+
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      window.render(0);
+      window.READY = true;
+    });
+  </script>
+</body>
+</html>

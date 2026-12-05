@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; overflow: hidden; }
+    .scrim-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(16, 10, 8, 0.42) 0%, rgba(8, 5, 4, 0.72) 100%);
+    }
+    .news-stage {
+      position: absolute; left: 114px; right: 198px; top: 385px; bottom: 720px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .ledger-under {
+      position: relative; width: 92%; height: 440px; margin-bottom: -410px;
+      background: #e7d8be; border: 4px solid #78350f; transform: rotate(5deg);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65); overflow: hidden;
+    }
+    .ink-splat {
+      position: absolute; right: 75px; top: 36px; width: 120px; height: 55px; border-radius: 50%;
+      background: rgba(185, 28, 28, 0.90);
+    }
+    .ink-drip {
+      position: absolute; top: 75px; width: 14px; height: 320px; border-radius: 7px;
+      background: rgba(185, 28, 28, 0.88); transform-origin: top center;
+    }
+    .broadsheet {
+      position: relative; width: 100%; padding: 24px 26px 26px 26px;
+      background: linear-gradient(180deg, #f3ead7 0%, #e5d4b4 100%);
+      border: 6px solid #1e293b; box-shadow: 0 26px 56px rgba(0, 0, 0, 0.75);
+      color: #0f172a;
+    }
+    .masthead {
+      font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 800;
+      letter-spacing: 0.04em; text-align: center; padding-bottom: 10px;
+      border-bottom: 4px solid #111827; margin-bottom: 12px;
+    }
+    .head-1 { font-size: 70px; font-weight: 900; line-height: 0.95; text-align: center; color: #0f172a; }
+    .head-2 { font-size: 72px; font-weight: 900; line-height: 1.0; text-align: center; color: #991b1b; padding-bottom: 12px; border-bottom: 4px solid #111827; margin-bottom: 14px; }
+    .body-cols { display: flex; align-items: stretch; gap: 18px; }
+    .col-copy { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .sub-deck { font-size: 28px; font-weight: 900; line-height: 1.24; color: #1e293b; margin-bottom: 12px; }
+    .fake-col-line { height: 10px; border-radius: 4px; background: rgba(30, 41, 59, 0.34); margin-bottom: 12px; }
+    .photo-box {
+      position: relative; width: 320px; height: 215px; background: #fef3c7; border: 4px solid #1e293b;
+      overflow: hidden; flex-shrink: 0;
+    }
+    .bankrupt-stamp {
+      position: absolute; left: 32px; right: 32px; bottom: 22px; padding: 6px 0; text-align: center;
+      border: 6px solid #dc2626; background: rgba(254, 242, 242, 0.92); color: #dc2626;
+      font-size: 34px; font-weight: 900; letter-spacing: 0.05em; transform: rotate(-6deg);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+  <div id="root" data-composition-id="ep02_l09_surrender_news_kinetic" data-width="1080" data-height="1920">
+    <div class="scrim-bg" data-layout-ignore></div>
+    <div id="l09-cam" class="news-stage clip" data-start="0" data-duration="2.9333" data-track-index="0">
+      <div class="ledger-under" data-layout-ignore>
+        <div class="ink-splat"></div>
+        <div id="drip-1" class="ink-drip" style="right: 145px;"></div>
+        <div id="drip-2" class="ink-drip" style="right: 118px;"></div>
+        <div id="drip-3" class="ink-drip" style="right: 90px;"></div>
+      </div>
+      <div id="l09-sheet" class="broadsheet" data-layout-allow-on-face data-layout-allow-overflow>
+        <div class="masthead">BERLIN COMMERCIAL HERALD • EXTRA</div>
+        <div class="head-1">CARTEL</div>
+        <div class="head-2">SURRENDERS</div>
+        <div class="body-cols">
+          <div class="col-copy">
+            <div class="sub-deck">MILLIONS BLED IN U.S. PRICE WAR!</div>
+            <div>
+              <div class="fake-col-line" style="width: 96%;"></div>
+              <div class="fake-col-line" style="width: 88%;"></div>
+              <div class="fake-col-line" style="width: 94%;"></div>
+              <div class="fake-col-line" style="width: 78%;"></div>
+            </div>
+          </div>
+          <div class="photo-box">
+            <!-- Stylized Editorial Toon Illustration: Crashing Chart + Panicked Cartel Silhouette -->
+            <svg width="356" height="228" viewBox="0 0 356 228" aria-label="Cartel crash editorial illustration">
+              <defs>
+                <linearGradient id="skyWash" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e0e7ff"/>
+                  <stop offset="100%" stop-color="#fde68a"/>
+                </linearGradient>
+              </defs>
+              <rect width="356" height="228" fill="url(#skyWash)"/>
+              <g stroke="#94a3b8" stroke-width="1.5" opacity="0.55">
+                <line x1="0" y1="54" x2="356" y2="54"/><line x1="0" y1="108" x2="356" y2="108"/><line x1="0" y1="162" x2="356" y2="162"/>
+                <line x1="70" y1="0" x2="70" y2="228"/><line x1="140" y1="0" x2="140" y2="228"/><line x1="210" y1="0" x2="210" y2="228"/><line x1="280" y1="0" x2="280" y2="228"/>
+              </g>
+              <!-- Crashing Red Stock Line -->
+              <polyline points="20,42 84,56 128,44 176,102 224,96 276,162 328,196" fill="none" stroke="#991b1b" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+              <polyline points="20,42 84,56 128,44 176,102 224,96 276,162 328,196" fill="none" stroke="#ef4444" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+              <polygon points="338,205 310,198 330,174" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+              <!-- Stressed Top-Hatted Cartel Boss Cartoon Silhouette on Left -->
+              <g transform="translate(88, 128)">
+                <path d="M -38 96 C -38 56 38 56 38 96 Z" fill="#1e293b" stroke="#090d16" stroke-width="4"/>
+                <circle cx="0" cy="34" r="24" fill="#fde047" stroke="#090d16" stroke-width="4"/>
+                <rect x="-28" y="-2" width="56" height="8" rx="3" fill="#0f172a"/>
+                <rect x="-18" y="-32" width="36" height="32" fill="#0f172a" stroke="#090d16" stroke-width="3"/>
+                <rect x="-18" y="-8" width="36" height="6" fill="#facc15"/>
+                <ellipse cx="-9" cy="30" rx="5" ry="6" fill="#ffffff" stroke="#090d16" stroke-width="2"/>
+                <ellipse cx="9" cy="30" rx="5" ry="6" fill="#ffffff" stroke="#090d16" stroke-width="2"/>
+                <circle cx="-9" cy="31" r="2.2" fill="#090d16"/>
+                <circle cx="9" cy="31" r="2.2" fill="#090d16"/>
+                <ellipse cx="0" cy="45" rx="7" ry="5" fill="#090d16"/>
+                <path d="M 30 16 Q 36 22 30 28" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <div id="l09-stamp" class="bankrupt-stamp">BANKRUPT?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    // Continuous kinetic push & subtle orbital rotation across the broadsheet over 3D trading room
+    tl.fromTo("#l09-cam", { opacity: 0, scale: 1.0, x: -16, y: 12 }, { opacity: 1, scale: 1.04, x: 8, y: -6, duration: 0.95, ease: "power3.out" }, 0);
+    tl.to("#l09-cam", { scale: 1.08, x: -10, y: -14, rotation: -0.6, duration: 1.0, ease: "sine.inOut" }, 0.95);
+    tl.to("#l09-cam", { scale: 1.12, x: 6, y: -18, rotation: 0.5, duration: 0.90, ease: "power2.inOut" }, 1.95);
+    tl.fromTo("#l09-sheet", { scale: 1.48, rotation: -22 }, { scale: 1.0, rotation: -2.2, duration: 0.42, ease: "back.out(1.4)" }, 0.04);
+    tl.fromTo("#drip-1", { scaleY: 0.05 }, { scaleY: 1.0, duration: 1.8, ease: "power2.out" }, 0.35);
+    tl.fromTo("#drip-2", { scaleY: 0.08 }, { scaleY: 0.92, duration: 1.9, ease: "power2.out" }, 0.45);
+    tl.fromTo("#drip-3", { scaleY: 0.05 }, { scaleY: 0.85, duration: 2.0, ease: "power2.out" }, 0.55);
+    tl.fromTo("#l09-stamp", { scale: 1.9, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.24, ease: "back.out(2.2)" }, 0.52);
+    tl.to("#l09-cam", { opacity: 0, duration: 0.08 }, 2.84);
+    window.__timelines["ep02_l09_surrender_news_kinetic"] = tl;
+  </script>
+</template>
+</html>

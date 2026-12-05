@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>L02 — Global Monopoly Geographic SVG Vector Coastline Map (49c / lb)</title>
+  <link rel="stylesheet" href="/core/fonts/fonts.css" />
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #d6c39c; }
+    canvas { display: block; width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <script type="module">
+    import { clamp, lerp, seg, eo, spring, mulberry } from '/core/lib.js';
+
+    const W = innerWidth || 1080;
+    const H = innerHeight || 1920;
+    window.DUR = 3.1000;
+
+    const canvas = document.getElementById('c');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    const rand = mulberry(190403);
+    const fibers = Array.from({ length: 400 }, () => ({
+      x: rand() * W, y: rand() * H, len: 8 + rand() * 34,
+      ang: rand() * Math.PI * 2, a: 0.04 + rand() * 0.08, dark: rand() > 0.45,
+    }));
+    const stains = Array.from({ length: 16 }, () => ({
+      x: rand() * W, y: rand() * H, r: 70 + rand() * 210, a: 0.04 + rand() * 0.06,
+    }));
+
+    // Smooth Cubic-Bezier Editorial SVG Vector Coastlines (Atlantic Basin, 1080x1920 projection)
+    // North America: Labrador, St Lawrence estuary, Nova Scotia, Cape Cod, Chesapeake, Outer Banks, Florida Peninsula, Gulf Bend
+    const NA_SVG = new Path2D(
+      "M -30 430 C 42 428, 108 426, 148 442 C 176 454, 184 470, 212 464 C 242 456, 268 486, 294 500 " +
+      "C 314 510, 300 532, 272 536 C 248 540, 254 558, 282 558 C 314 558, 344 552, 358 566 " +
+      "C 368 578, 342 594, 320 584 C 296 576, 290 598, 298 610 C 306 622, 282 622, 266 634 " +
+      "C 250 646, 250 660, 256 676 C 262 692, 240 714, 226 742 C 218 760, 232 794, 216 814 " +
+      "C 202 820, 198 784, 192 758 C 184 736, 148 742, 118 750 C 86 760, 82 794, 92 824 " +
+      "C 100 848, 66 878, 22 890 C -8 894, -22 884, -30 875 Z"
+    );
+    const NEWFOUNDLAND_SVG = new Path2D(
+      "M 326 518 C 344 504, 368 514, 372 532 C 374 548, 346 554, 328 542 C 320 534, 318 524, 326 518 Z"
+    );
+    const CUBA_SVG = new Path2D("M 206 838 C 234 830, 266 838, 290 852 C 272 864, 238 860, 212 852 C 204 848, 200 840, 206 838 Z");
+    const LAKES_SVG = new Path2D(
+      "M 102 588 C 126 570, 152 574, 168 584 C 154 600, 126 606, 102 588 Z " +
+      "M 152 608 C 166 610, 168 638, 164 654 C 152 658, 146 632, 152 608 Z " +
+      "M 172 606 C 190 606, 200 622, 196 638 C 184 648, 170 630, 172 606 Z " +
+      "M 188 648 C 208 644, 222 636, 228 632 C 224 648, 204 658, 188 648 Z " +
+      "M 224 622 C 238 612, 248 614, 254 622 C 242 630, 230 628, 224 622 Z"
+    );
+    const GB_SVG = new Path2D(
+      "M 546 504 C 562 512, 578 528, 576 544 C 574 556, 566 560, 582 574 C 594 584, 586 594, 598 606 " +
+      "C 604 614, 590 626, 566 632 C 542 638, 524 646, 520 638 C 524 628, 540 620, 534 608 " +
+      "C 526 596, 548 592, 542 574 C 534 552, 522 536, 524 514 C 526 504, 538 500, 546 504 Z"
+    );
+    const IE_SVG = new Path2D(
+      "M 484 576 C 502 568, 518 576, 518 594 C 518 612, 508 626, 488 628 C 474 626, 470 590, 484 576 Z"
+    );
+    // Continental Europe: Norway/Sweden Baltic arc, Jutland, Brittany, Bay of Biscay, Iberian Peninsula, Riviera, Italian Boot, Balkans
+    const EU_SVG = new Path2D(
+      "M 702 430 C 684 460, 666 492, 656 530 C 652 552, 664 568, 692 568 C 712 568, 720 584, 708 602 " +
+      "C 700 612, 722 618, 738 612 C 748 606, 730 590, 730 578 C 730 564, 756 548, 766 516 " +
+      "C 776 488, 804 486, 822 518 C 836 544, 824 578, 796 592 C 770 604, 736 608, 708 614 " +
+      "C 684 618, 658 624, 634 640 C 612 652, 598 656, 610 670 C 624 684, 628 706, 608 712 " +
+      "C 586 716, 558 712, 548 724 C 538 742, 542 778, 556 792 C 572 802, 602 790, 620 770 " +
+      "C 638 748, 656 732, 686 724 C 708 718, 722 746, 742 778 C 756 802, 764 824, 778 810 " +
+      "C 790 798, 774 764, 756 736 C 746 720, 764 726, 778 750 C 792 776, 796 814, 814 812 " +
+      "C 832 810, 838 784, 864 776 C 908 766, 998 762, 1110 752 L 1110 430 Z"
+    );
+    const ITALY_ISL_SVG = new Path2D(
+      "M 738 824 C 752 818, 766 822, 762 834 C 756 842, 736 838, 738 824 Z " +
+      "M 692 752 C 702 748, 706 766, 702 782 C 696 790, 688 776, 692 752 Z"
+    );
+    const AFRICA_EDGE_SVG = new Path2D(
+      "M 544 828 C 586 820, 648 822, 696 830 C 736 838, 752 856, 804 866 C 878 878, 992 882, 1110 886 " +
+      "L 1110 1085 L 520 1085 C 524 980, 526 878, 544 828 Z"
+    );
+    const GERMANY_HIGHLIGHT = new Path2D(
+      "M 718 620 C 746 608, 782 612, 798 624 C 810 644, 802 678, 784 688 C 760 698, 730 688, 718 668 C 710 652, 710 630, 718 620 Z"
+    );
+
+    function drawCompass(cx, cy, r, angle) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = 'rgba(101, 67, 33, 0.58)';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.8, 0, Math.PI * 2); ctx.stroke();
+      for (let i = 0; i < 8; i++) {
+        ctx.save();
+        ctx.rotate((i * Math.PI) / 4 + angle * 0.14);
+        ctx.fillStyle = i % 2 === 0 ? '#78350F' : '#B45309';
+        ctx.beginPath();
+        ctx.moveTo(0, -r * (i % 2 === 0 ? 0.92 : 0.65));
+        ctx.lineTo(12, 0);
+        ctx.lineTo(-12, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    window.render = function render(t) {
+      const p = clamp(t / window.DUR, 0, 1);
+
+      // Continuous kinetic camera: Berlin seal slam -> sweeping trans-Atlantic pan -> Midland MI zoom
+      let camScale = 1.12, camFx = 540, camFy = 685, camRot = 0.0;
+      if (p < 0.30) {
+        const u = eo(p / 0.30);
+        camScale = lerp(1.12, 1.54, u);
+        camFx = lerp(550, 755, u);
+        camFy = lerp(690, 650, u);
+        camRot = lerp(-0.02, 0.015, u);
+      } else if (p < 0.68) {
+        const u = (p - 0.30) / 0.38;
+        const e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+        camScale = lerp(1.54, 1.26, Math.sin(u * Math.PI) * 0.78);
+        camFx = lerp(755, 375, e);
+        camFy = lerp(650, 675, e);
+        camRot = lerp(0.015, -0.02, e);
+      } else {
+        const u = eo((p - 0.68) / 0.32);
+        camScale = lerp(1.30, 1.58, u);
+        camFx = lerp(375, 225, u);
+        camFy = lerp(675, 665, u);
+        camRot = lerp(-0.02, 0.0, u);
+      }
+
+      const impactT = seg(t, 0.45, 0.90);
+      const shakeAmp = t >= 0.45 && t < 0.90 ? (1 - impactT) * 16 : 0;
+      const sx = Math.sin(t * 72) * shakeAmp;
+      const sy = Math.cos(t * 64) * shakeAmp * 0.7;
+
+      const bg = ctx.createRadialGradient(W * 0.5, H * 0.45, 90, W * 0.5, H * 0.5, 1180);
+      bg.addColorStop(0, '#F3E5C8');
+      bg.addColorStop(0.65, '#DEC69B');
+      bg.addColorStop(1, '#B3915F');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.save();
+      ctx.translate(W * 0.5 + sx, H * 0.43 + sy);
+      ctx.rotate(camRot);
+      ctx.scale(camScale, camScale);
+      ctx.translate(-camFx, -camFy);
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(-350, -350, W + 700, H + 700);
+
+      stains.forEach((s) => {
+        const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r);
+        g.addColorStop(0, `rgba(120, 72, 24, ${s.a})`);
+        g.addColorStop(1, 'rgba(120, 72, 24, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+      });
+      fibers.forEach((f) => {
+        ctx.strokeStyle = f.dark ? `rgba(92, 52, 18, ${f.a})` : `rgba(255, 248, 232, ${f.a})`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(f.x, f.y);
+        ctx.lineTo(f.x + Math.cos(f.ang) * f.len, f.y + Math.sin(f.ang) * f.len);
+        ctx.stroke();
+      });
+
+      // Nautical Latitude / Longitude Grid
+      ctx.strokeStyle = 'rgba(30, 64, 105, 0.22)';
+      ctx.lineWidth = 1.5;
+      for (let x = -120; x < W + 240; x += 95) {
+        ctx.beginPath(); ctx.moveTo(x, -100); ctx.lineTo(x, H + 100); ctx.stroke();
+      }
+      for (let y = 120; y < H + 120; y += 95) {
+        ctx.beginPath(); ctx.moveTo(-120, y); ctx.lineTo(W + 120, y); ctx.stroke();
+      }
+
+      const drawGeo = (path2d, fill, stroke, lw = 3.2) => {
+        ctx.fillStyle = fill;
+        ctx.fill(path2d);
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = lw;
+        ctx.lineJoin = 'round';
+        ctx.stroke(path2d);
+      };
+      drawGeo(NA_SVG, '#CBB384', '#4A2E14', 3.4);
+      drawGeo(NEWFOUNDLAND_SVG, '#CBB384', '#4A2E14', 2.8);
+      drawGeo(CUBA_SVG, '#CBB384', '#4A2E14', 2.6);
+      drawGeo(LAKES_SVG, '#9CC0CA', '#4A2E14', 2.2);
+      drawGeo(AFRICA_EDGE_SVG, '#BFA678', '#4A2E14', 3.0);
+      drawGeo(EU_SVG, '#C69E6F', '#4A2E14', 3.4);
+      drawGeo(ITALY_ISL_SVG, '#C69E6F', '#4A2E14', 2.6);
+      drawGeo(GERMANY_HIGHLIGHT, '#B9834F', '#7F1D1D', 3.0);
+      drawGeo(GB_SVG, '#C69E6F', '#4A2E14', 3.0);
+      drawGeo(IE_SVG, '#C69E6F', '#4A2E14', 2.8);
+
+      ctx.fillStyle = 'rgba(74, 46, 20, 0.56)';
+      ctx.font = 'italic 26px "IM Fell English", serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('NORTH ATLANTIC', 415, 765);
+      ctx.fillText('GREAT LAKES', 165, 560);
+      ctx.fillText('EUROPE', 855, 575);
+
+      drawCompass(405, 865, 54, t);
+
+      // Animated dashed blockade choke route across Atlantic (Berlin 765,642 -> Midland 182,632)
+      const berlin = [765, 642];
+      const midland = [182, 632];
+      const routeP = eo(seg(t, 0.12, 2.2));
+      ctx.save();
+      ctx.setLineDash([14, 10]);
+      ctx.lineDashOffset = -t * 110;
+      ctx.strokeStyle = '#991B1B';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(berlin[0], berlin[1]);
+      ctx.quadraticCurveTo(475, 560, lerp(berlin[0], midland[0], routeP), lerp(berlin[1], midland[1], routeP));
+      ctx.stroke();
+      ctx.restore();
+
+      // Midland, Michigan pin
+      const miPulse = 1 + Math.sin(t * 9) * 0.14;
+      ctx.strokeStyle = 'rgba(30, 58, 138, 0.45)';
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(midland[0], midland[1], 20 * miPulse, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#1E3A8A';
+      ctx.strokeStyle = '#F8FAFC';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(midland[0], midland[1], 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1E293B';
+      ctx.font = '700 24px "Fredoka", sans-serif';
+      ctx.fillText('MIDLAND, MI', midland[0] - 8, midland[1] + 52);
+
+      // Crimson & Gold Wax Seal slamming onto Berlin
+      const sealS = t < 0.28 ? 2.4 : t < 0.56 ? lerp(2.4, 0.92, spring((t - 0.28) * 4.5, 8, 0.38)) : 0.92;
+      const sealOp = clamp(seg(t, 0.22, 0.35), 0, 1);
+
+      if (t >= 0.45) {
+        const ringP = seg(t, 0.45, 1.45);
+        ctx.strokeStyle = `rgba(153, 27, 27, ${(1 - ringP) * 0.78})`;
+        ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.arc(berlin[0], berlin[1], 66 + ringP * 220, 0, Math.PI * 2); ctx.stroke();
+      }
+
+      ctx.save();
+      ctx.translate(berlin[0], berlin[1]);
+      ctx.scale(sealS, sealS);
+      ctx.globalAlpha = sealOp;
+      ctx.fillStyle = '#7F1D1D';
+      ctx.strokeStyle = '#450A0A';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2;
+        const rr = i % 2 === 0 ? 74 : 64;
+        i === 0 ? ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr) : ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.strokeStyle = '#FACC15';
+      ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.arc(0, 0, 50, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#FEF08A';
+      ctx.font = '700 22px "Fredoka", sans-serif';
+      ctx.fillText('BERLIN', 0, -6);
+      ctx.font = '700 28px "Lilita One", sans-serif';
+      ctx.fillText('49c/LB', 0, 24);
+      ctx.restore();
+
+      ctx.restore();
+
+      ctx.strokeStyle = '#78350F';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(28, 36, W - 56, H - 72);
+      const vig = ctx.createRadialGradient(W * 0.5, H * 0.45, 360, W * 0.5, H * 0.5, 1140);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(28, 16, 6, 0.56)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, W, H);
+    };
+
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      window.render(0);
+      window.READY = true;
+    });
+  </script>
+</body>
+</html>

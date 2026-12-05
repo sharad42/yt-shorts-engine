@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>L18 — Judo Economics Dimmed Slow-Mo Zoom (Flipped Giant & Glowing Marble)</title>
+  <link rel="stylesheet" href="/core/fonts/fonts.css" />
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #1e150e; }
+    canvas { display: block; width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <script type="module">
+    import { clamp, lerp, eo, mulberry } from '/core/lib.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const W = innerWidth || 1080;
+    const H = innerHeight || 1920;
+    const durParam = parseFloat(params.get('dur') || '2.1');
+    window.DUR = Number.isFinite(durParam) && durParam > 0 ? durParam : 2.1;
+
+    const canvas = document.getElementById('c');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    const rand = mulberry(31801);
+    const sparks = Array.from({ length: 36 }, () => ({
+      x: 240 + rand() * 540,
+      y: 620 + rand() * 380,
+      r: 3 + rand() * 5,
+      sp: 20 + rand() * 40,
+    }));
+
+    function drawFlippedGiant(cx, cy, bounce) {
+      ctx.save();
+      // Torso center-of-mass pivot so head top rests cleanly ON floorY instead of dipping below floor!
+      ctx.translate(cx, cy + bounce);
+      ctx.rotate(Math.PI + 0.06);
+      ctx.translate(0, 172);
+      ctx.fillStyle = '#991B1B';
+      ctx.strokeStyle = '#090D16';
+      ctx.lineWidth = 8;
+      ctx.fillRect(-52, -80, 38, 84); ctx.strokeRect(-52, -80, 38, 84);
+      ctx.fillRect(14, -80, 38, 84); ctx.strokeRect(14, -80, 38, 84);
+      ctx.fillStyle = '#DC2626';
+      ctx.beginPath(); ctx.roundRect(-84, -245, 168, 175, 28); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#EF4444';
+      ctx.beginPath(); ctx.arc(10, -290, 48, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+
+    window.render = function render(t) {
+      const p = clamp(t / window.DUR, 0, 1);
+
+      // Dimmed warm studio backdrop (brighter warm amber contrast + dynamic spotlight rotation!)
+      const bg = ctx.createRadialGradient(W * 0.5, H * 0.45, 100, W * 0.5, H * 0.5, 1140);
+      bg.addColorStop(0, '#734F2E');
+      bg.addColorStop(0.6, '#47301C');
+      bg.addColorStop(1, '#1E140B');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Rotating radial warm studio sunbeams behind Judo Economics hero frame
+      ctx.save();
+      ctx.translate(W * 0.5, H * 0.46);
+      ctx.rotate(p * 0.42);
+      for (let w = 0; w < 8; w++) {
+        ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = w % 2 === 0 ? 'rgba(250, 204, 21, 0.14)' : 'rgba(251, 146, 60, 0.05)';
+        ctx.beginPath();
+        ctx.moveTo(0, 0); ctx.lineTo(-140, -1400); ctx.lineTo(140, -1400); ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Continuous slow-motion dramatic zoom + spotlight sweep + rising kinetic sparkles
+      const camScale = lerp(0.92, 1.32, eo(p));
+      const camX = lerp(605, 435, eo(p));
+      const camRot = lerp(-0.06, 0.05, p);
+
+      ctx.save();
+      ctx.translate(W * 0.5, H * 0.46);
+      ctx.rotate(camRot);
+      ctx.scale(camScale, camScale);
+      ctx.translate(-camX, -H * 0.46);
+
+      // Sweeping warm studio floor spotlight beams so slow-mo background breathes dynamically
+      for (let b = 0; b < 4; b++) {
+        const bx = lerp(120, 960, (p * 1.1 + b * 0.25) % 1.0);
+        const bgRay = ctx.createLinearGradient(bx - 90, 200, bx + 90, 1100);
+        bgRay.addColorStop(0, 'rgba(250, 204, 21, 0.22)');
+        bgRay.addColorStop(1, 'rgba(250, 204, 21, 0)');
+        ctx.fillStyle = bgRay;
+        ctx.fillRect(bx - 120, 160, 240, 1020);
+      }
+
+      const floorY = 985;
+      ctx.fillStyle = '#5C2D16';
+      ctx.fillRect(80, floorY, 860, 24);
+      ctx.strokeStyle = '#090D16';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(80, floorY, 860, 24);
+
+      // Shimmering glowing yellow marble
+      const mx = 420, my = floorY - 18;
+      const pulse = 1 + Math.sin(t * 7) * 0.16;
+      const mg = ctx.createRadialGradient(mx, my, 6, mx, my, 92 * pulse);
+      mg.addColorStop(0, 'rgba(250, 204, 21, 0.95)');
+      mg.addColorStop(0.45, 'rgba(250, 204, 21, 0.35)');
+      mg.addColorStop(1, 'rgba(250, 204, 21, 0)');
+      ctx.fillStyle = mg;
+      ctx.beginPath(); ctx.arc(mx, my, 92 * pulse, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#FACC15';
+      ctx.strokeStyle = '#090D16';
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(mx, my, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Flipped red giant upside-down cleanly resting ABOVE the studio floor
+      const bounce = Math.sin(p * Math.PI * 2) * 8;
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.beginPath(); ctx.ellipse(665, floorY + 4, 88, 13, 0, 0, Math.PI * 2); ctx.fill();
+      drawFlippedGiant(665, floorY - 196, bounce);
+
+      // Floating brighter gold kinetic particles rising cleanly
+      sparks.forEach((s, si) => {
+        const y = s.y - p * s.sp * 4.5;
+        ctx.fillStyle = `rgba(250, 204, 21, ${0.55 + 0.35 * Math.sin(t * 9 + si)})`;
+        ctx.beginPath(); ctx.arc(s.x + Math.sin(t * 4 + si) * 18, y, s.r * 1.45, 0, Math.PI * 2); ctx.fill();
+      });
+
+      ctx.restore();
+
+      // Soft upper scrim so HyperFrames frosted JUDO ECONOMICS banner pops cleanly
+      const scrim = ctx.createLinearGradient(0, 0, 0, 720);
+      scrim.addColorStop(0, 'rgba(4, 11, 22, 0.84)');
+      scrim.addColorStop(0.65, 'rgba(4, 11, 22, 0.48)');
+      scrim.addColorStop(1, 'rgba(4, 11, 22, 0)');
+      ctx.fillStyle = scrim;
+      ctx.fillRect(0, 0, W, 720);
+    };
+
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      window.render(0);
+      window.READY = true;
+    });
+  </script>
+</body>
+</html>

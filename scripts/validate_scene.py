@@ -35,6 +35,18 @@ ENVIRONMENTS = [
     "cockpit_pov_islands",
     "night_island_steaming",
     "australian_harbor_arrival",
+    "brick_warehouse",
+    "michigan_chem_lab",
+    "us_port_dock",
+    "berlin_boardroom",
+    "dow_storefront_alley",
+    "dow_profit_office",
+    "warehouse_repack_dock",
+    "cartel_lever_scale",
+    "castle_courtyard_analogy",
+    "hook_plunger_scale",
+    "hook_cut_more_office",
+    "cartel_trading_office",
 ]
 
 ACTOR_ROLES = [
@@ -48,9 +60,13 @@ ACTOR_ROLES = [
     "dutch_sailor",
     "japanese_pilot",
     "dockworker",
+    "herbert_dow",
+    "german_envoy",
+    "cartel_boss",
+    "secret_agent",
 ]
 
-MOODS = ["neutral", "shocked", "angry", "smug", "thinking", "celebrating"]
+MOODS = ["neutral", "shocked", "angry", "smug", "thinking", "celebrating", "wink"]
 
 ACTIONS = [
     "idle_breathe",
@@ -73,6 +89,23 @@ ACTIONS = [
     "crouch_freeze",
     "pilot_steer",
     "salute_cheer",
+    "slide_cash",
+    "tag_crate",
+    "slam_ledger",
+    "stamp_sheet",
+    "laugh_back",
+    "flip_sign",
+    "roll_barrel",
+    "slam_fists_table",
+    "lean_back_smug",
+    "pry_barrel",
+    "scrape_label",
+    "pull_lever",
+    "catch_arrows",
+    "toss_coin",
+    "slam_plunger",
+    "push_note",
+    "glare_desk",
 ]
 
 HELD_PROPS = [
@@ -93,6 +126,14 @@ HELD_PROPS = [
     "binoculars",
     "wrench",
     "lantern",
+    "cash_stack",
+    "leather_ledger",
+    "shipping_stamp",
+    "cigar",
+    "crowbar",
+    "putty_knife",
+    "gold_coin",
+    "gold_arrow",
 ]
 
 CROWD_TYPES = [
@@ -187,6 +228,25 @@ SCENE_JSON_SCHEMA = {
                             "lookAtTo": VEC3_SCHEMA,
                             "fov": {"type": "number", "minimum": 22, "maximum": 85},
                             "shakeIntensity": {"type": "number", "minimum": 0, "maximum": 1.5},
+                            "whipOut": {"type": "number", "minimum": -1.5, "maximum": 1.5},
+                            "keyframes": {
+                                "type": "array",
+                                "minItems": 2,
+                                "maxItems": 12,
+                                "items": {
+                                    "type": "object",
+                                    "additionalProperties": False,
+                                    "required": ["u", "pos", "lookAt"],
+                                    "properties": {
+                                        "u": {"type": "number", "minimum": 0, "maximum": 1},
+                                        "pos": VEC3_SCHEMA,
+                                        "lookAt": VEC3_SCHEMA,
+                                        "fov": {"type": "number", "minimum": 22, "maximum": 85},
+                                        "roll": {"type": "number", "minimum": -0.45, "maximum": 0.45},
+                                        "spring": {"type": "boolean"},
+                                    },
+                                },
+                            },
                         },
                     },
                     "actors": {

@@ -1,686 +1,832 @@
 {
   "fps": 30,
-  "bgmTrack": "naval_suspense_bgm.wav",
+  "bgmTrack": "upbeat_lofi.wav",
   "bgmVolume": 0.14,
-  "ambientBedTrack": "ocean_tension_bed.wav",
-  "ambientBedVolume": 0.22,
-  "appendThumbnailFrames": true,
-  "thumbnailFile": "thumbnail.png",
+  "appendThumbnailFrames": false,
   "shots": [
     {
-      "id": "shot-01-java-sea-trapped",
+      "id": "shot-01-l01-hook-cut-more",
       "startFrame": 0,
-      "endFrame": 130,
-      "environment": "java_sea_trapped",
+      "endFrame": 106,
+      "environment": "hook_cut_more_office",
       "lighting": {
-        "skyTop": "#091534",
-        "skyBottom": "#1E3A8A",
-        "fogColor": "#1E3A5F",
-        "fogDensity": 0.011,
-        "moonVisible": true,
-        "sunriseProgress": 0
+        "skyTop": "#0B1120",
+        "skyBottom": "#1E293B",
+        "fogColor": "#1C1917",
+        "fogDensity": 0.012,
+        "moonVisible": false,
+        "sunriseProgress": 0.35
       },
       "camera": {
-        "from": [-4.4, 5.1, 8.4],
-        "to": [3.0, 4.3, 8.8],
-        "lookAtFrom": [0, 1.3, -1.4],
-        "lookAtTo": [0, 1.25, -1.8],
-        "fov": 54
+        "from": [0.65, 1.88, 3.12],
+        "to": [0.32, 2.40, 3.45],
+        "lookAtFrom": [0.46, 0.66, 0.96],
+        "lookAtTo": [0.22, 1.52, -0.45],
+        "fov": 52,
+        "shakeIntensity": 0.04,
+        "whipOut": 1.35,
+        "keyframes": [
+          { "u": 0.0, "pos": [0.65, 1.88, 3.12], "lookAt": [0.46, 0.66, 0.96], "fov": 52, "roll": 0.02 },
+          { "u": 0.30, "pos": [0.02, 1.86, 2.98], "lookAt": [-0.04, 0.64, 0.92], "fov": 51, "roll": -0.02, "spring": true },
+          { "u": 0.44, "pos": [-0.22, 2.38, 3.68], "lookAt": [0.06, 1.44, -0.45], "fov": 55, "roll": 0.01, "spring": true },
+          { "u": 0.80, "pos": [0.18, 2.40, 3.48], "lookAt": [0.16, 1.48, -0.45], "fov": 53, "roll": 0.02, "spring": true },
+          { "u": 1.0, "pos": [0.32, 2.40, 3.45], "lookAt": [0.22, 1.52, -0.45], "fov": 52, "roll": 0.0 }
+        ]
       },
       "actors": [
         {
-          "id": "captain-s1",
-          "role": "dutch_captain",
-          "mood": "thinking",
-          "action": "idle_breathe",
-          "startPos": [0.05, 2.2, -0.75],
-          "endPos": [0.05, 2.2, -0.75],
-          "rotationY": 0.25,
-          "heldProp": "binoculars",
-          "scale": 0.72
+          "id": "boss-l01",
+          "role": "cartel_boss",
+          "mood": "angry",
+          "action": "glare_desk",
+          "startPos": [-0.68, 0, -0.58],
+          "endPos": [-0.68, 0, -0.58],
+          "rotationY": 0.22,
+          "heldProp": "none"
         },
         {
-          "id": "sailor-bow-s1",
-          "role": "dutch_sailor",
-          "mood": "shocked",
-          "action": "grip_railing",
-          "startPos": [0.45, 1.26, 0.9],
-          "endPos": [0.45, 1.26, 0.9],
-          "rotationY": 0.4,
-          "scale": 0.72
+          "id": "dow-l01",
+          "role": "herbert_dow",
+          "mood": "wink",
+          "action": "push_note",
+          "startPos": [0.68, 0, -0.55],
+          "endPos": [0.68, 0, -0.55],
+          "rotationY": -0.24,
+          "heldProp": "none"
         }
-      ],
-      "fx": [
-        { "type": "signal_flares", "count": 9 },
-        { "type": "floating_fog", "intensity": 0.4 }
-      ],
-      "sfx": [
-        { "frameOffset": 0, "file": "teaser_snap_riser.wav", "volume": 0.62, "durationFrames": 14 },
-        { "frameOffset": 4, "file": "foghorn_drone.wav", "volume": 0.68, "durationFrames": 88 },
-        { "frameOffset": 14, "file": "river_fog_ambience.wav", "volume": 0.3, "durationFrames": 110 }
       ]
     },
     {
-      "id": "shot-02-enemy-patrol-strait",
-      "startFrame": 130,
-      "endFrame": 239,
-      "environment": "enemy_patrol_strait",
+      "id": "shot-02-l02-monopoly-map",
+      "startFrame": 106,
+      "endFrame": 199,
+      "environment": "berlin_boardroom",
       "lighting": {
-        "skyTop": "#050712",
-        "skyBottom": "#1E293B",
-        "fogColor": "#334155",
-        "fogDensity": 0.011,
-        "moonVisible": true,
-        "sunriseProgress": 0
-      },
-      "camera": {
-        "from": [-1.8, 1.4, 5.2],
-        "to": [1.5, 1.55, 3.8],
-        "lookAtFrom": [0.0, 2.25, -9.5],
-        "lookAtTo": [0.0, 2.35, -10.5],
-        "fov": 56,
-        "shakeIntensity": 0.08
-      },
-      "actors": [],
-      "fx": [
-        { "type": "searchlights", "intensity": 0.5 },
-        { "type": "floating_fog", "intensity": 0.4 }
-      ],
-      "sfx": [
-        { "frameOffset": 0, "file": "propeller_hum.wav", "volume": 0.65, "durationFrames": 82 },
-        { "frameOffset": 20, "file": "sonar_ping.wav", "volume": 0.68, "durationFrames": 94 }
-      ]
-    },
-    {
-      "id": "shot-03-aft-deck-sailors",
-      "startFrame": 239,
-      "endFrame": 331,
-      "environment": "minesweeper_aft_deck",
-      "lighting": {
-        "skyTop": "#1E293B",
-        "skyBottom": "#64748B",
-        "fogColor": "#475569",
-        "fogDensity": 0.014,
+        "skyTop": "#1C1917",
+        "skyBottom": "#451A03",
+        "fogColor": "#292524",
+        "fogDensity": 0.015,
         "moonVisible": false,
         "sunriseProgress": 0.1
       },
       "camera": {
-        "from": [1.2, 2.5, 6.8],
-        "to": [-0.95, 2.35, 6.1],
-        "lookAtFrom": [0, 1.25, -0.5],
-        "lookAtTo": [0, 1.2, -0.8],
-        "fov": 54,
-        "shakeIntensity": 0.06
+        "from": [0.0, 1.8, 4.0],
+        "to": [0.0, 1.8, 3.6],
+        "lookAtFrom": [0.0, 1.4, 0.0],
+        "lookAtTo": [0.0, 1.4, 0.0],
+        "fov": 48
+      },
+      "actors": []
+    },
+    {
+      "id": "shot-03-l03-inciting-lab",
+      "startFrame": 199,
+      "endFrame": 331,
+      "environment": "michigan_chem_lab",
+      "lighting": {
+        "skyTop": "#7DD3FC",
+        "skyBottom": "#FEF3C7",
+        "fogColor": "#E2E8F0",
+        "fogDensity": 0.008,
+        "moonVisible": false,
+        "sunriseProgress": 0.45
+      },
+      "camera": {
+        "from": [1.35, 1.85, 3.55],
+        "to": [-1.15, 1.78, 2.55],
+        "lookAtFrom": [0.65, 1.25, 0.3],
+        "lookAtTo": [-0.35, 1.4, -0.35],
+        "fov": 50,
+        "whipOut": 1.05,
+        "keyframes": [
+          { "u": 0.0, "pos": [1.35, 1.85, 3.55], "lookAt": [0.65, 1.25, 0.3], "fov": 50, "roll": 0.0 },
+          { "u": 0.25, "pos": [1.12, 1.66, 2.65], "lookAt": [0.95, 1.25, 0.45], "fov": 44, "roll": -0.03, "spring": true },
+          { "u": 0.54, "pos": [-0.28, 1.92, 4.18], "lookAt": [-0.85, 1.38, -1.2], "fov": 52, "roll": 0.03 },
+          { "u": 0.80, "pos": [-0.95, 1.75, 2.95], "lookAt": [-0.95, 1.42, -0.65], "fov": 43, "roll": -0.04, "spring": true },
+          { "u": 1.0, "pos": [-1.15, 1.78, 2.55], "lookAt": [-0.35, 1.4, -0.35], "fov": 41, "roll": -0.05 }
+        ]
       },
       "actors": [
         {
-          "id": "sailor-rail-l-s3",
-          "role": "dutch_sailor",
-          "mood": "shocked",
-          "action": "grip_railing",
-          "startPos": [-1.15, 0.02, 1.55],
-          "endPos": [-1.15, 0.02, 1.55],
-          "rotationY": 0.45
-        },
-        {
-          "id": "sailor-rail-r-s3",
-          "role": "dutch_sailor",
-          "mood": "shocked",
-          "action": "grip_railing",
-          "startPos": [1.15, 0.02, 1.5],
-          "endPos": [1.15, 0.02, 1.5],
-          "rotationY": -0.45
-        },
-        {
-          "id": "sailor-gun-l-s3",
-          "role": "dutch_sailor",
+          "id": "dow-l03",
+          "role": "herbert_dow",
           "mood": "thinking",
-          "action": "grip_railing",
-          "startPos": [-0.72, 0.02, 0.35],
-          "endPos": [-0.72, 0.02, 0.35],
-          "rotationY": 0.15
+          "action": "tag_crate",
+          "startPos": [0.95, 0, 0.88],
+          "endPos": [0.95, 0, 0.88],
+          "rotationY": -0.65,
+          "heldProp": "shipping_stamp"
         },
         {
-          "id": "sailor-gun-r-s3",
-          "role": "dutch_sailor",
-          "mood": "shocked",
-          "action": "grip_railing",
-          "startPos": [0.72, 0.02, 0.3],
-          "endPos": [0.72, 0.02, 0.3],
-          "rotationY": -0.15
-        },
-        {
-          "id": "sailor-spot-s3",
-          "role": "dutch_sailor",
+          "id": "envoy-l03",
+          "role": "german_envoy",
           "mood": "angry",
-          "action": "idle_breathe",
-          "startPos": [-0.28, 0.02, -0.6],
-          "endPos": [-0.28, 0.02, -0.6],
-          "rotationY": 0.05,
-          "heldProp": "binoculars"
+          "action": "walk",
+          "startPos": [-1.55, 0, -2.75],
+          "endPos": [-0.95, 0, -0.75],
+          "rotationY": 0.32,
+          "heldProp": "leather_ledger"
         }
-      ],
-      "crowds": [
-        {
-          "id": "crew-40-s3",
-          "type": "dutch_sailors",
-          "count": 40,
-          "origin": [0, 0.02, -3.3],
-          "spread": [3.5, 4.2],
-          "facingY": 0
-        }
-      ],
-      "fx": [
-        { "type": "floating_fog", "intensity": 0.35 }
-      ],
-      "sfx": [
-        { "frameOffset": 0, "file": "hull_creak_wind.wav", "volume": 0.7, "durationFrames": 96 }
       ]
     },
     {
-      "id": "shot-04-bridge-map-plan",
+      "id": "shot-04-l04-envoy-threat",
       "startFrame": 331,
-      "endFrame": 419,
-      "environment": "ship_bridge_interior",
+      "endFrame": 396,
+      "environment": "michigan_chem_lab",
       "lighting": {
-        "skyTop": "#09152B",
-        "skyBottom": "#1E3A5F",
-        "fogColor": "#0F172A",
-        "fogDensity": 0.008,
-        "moonVisible": true,
-        "sunriseProgress": 0
+        "skyTop": "#7DD3FC",
+        "skyBottom": "#FDE68A",
+        "fogColor": "#CBD5E1",
+        "fogDensity": 0.01,
+        "moonVisible": false,
+        "sunriseProgress": 0.35
       },
       "camera": {
-        "from": [1.15, 2.3, 4.2],
-        "to": [-0.35, 2.15, 3.75],
-        "lookAtFrom": [-0.15, 1.15, -0.4],
-        "lookAtTo": [-0.1, 1.15, -0.6],
-        "fov": 52
+        "from": [-1.35, 1.82, 3.25],
+        "to": [-0.55, 1.85, 2.15],
+        "lookAtFrom": [0.0, 1.42, -0.35],
+        "lookAtTo": [0.15, 1.46, -0.45],
+        "fov": 46,
+        "shakeIntensity": 0.1,
+        "whipOut": 1.2,
+        "keyframes": [
+          { "u": 0.0, "pos": [-1.35, 1.82, 3.25], "lookAt": [0.0, 1.42, -0.35], "fov": 47, "roll": -0.07 },
+          { "u": 0.35, "pos": [-0.92, 1.74, 2.32], "lookAt": [0.05, 1.44, -0.4], "fov": 41, "roll": 0.06, "spring": true },
+          { "u": 1.0, "pos": [-0.52, 1.85, 2.12], "lookAt": [0.15, 1.46, -0.45], "fov": 39, "roll": 0.02 }
+        ]
       },
       "actors": [
         {
-          "id": "captain-s4",
-          "role": "dutch_captain",
-          "mood": "smug",
-          "action": "captain_map_plan",
-          "startPos": [-0.08, 0, -0.15],
-          "endPos": [-0.08, 0, -0.15],
-          "rotationY": 0.1,
-          "scale": 1.05,
+          "id": "envoy-l04",
+          "role": "german_envoy",
+          "mood": "angry",
+          "action": "slam_ledger",
+          "startPos": [-0.52, 0, -0.68],
+          "endPos": [-0.46, 0, -0.62],
+          "rotationY": 1.18,
+          "heldProp": "none",
           "talking": true
         },
         {
-          "id": "helmsman-s4",
-          "role": "dutch_sailor",
-          "mood": "shocked",
+          "id": "dow-l04",
+          "role": "herbert_dow",
+          "mood": "smug",
           "action": "idle_breathe",
-          "startPos": [-0.86, 0, -0.75],
-          "endPos": [-0.86, 0, -0.75],
-          "rotationY": 0.55
+          "startPos": [0.68, 0, -0.78],
+          "endPos": [0.68, 0, -0.78],
+          "rotationY": -0.98,
+          "heldProp": "none"
         }
-      ],
-      "sfx": [
-        { "frameOffset": 14, "file": "map_slap.wav", "volume": 0.78, "durationFrames": 24 },
-        { "frameOffset": 24, "file": "riser.wav", "volume": 0.55, "durationFrames": 68 }
       ]
     },
     {
-      "id": "shot-05-midnight-cove-axes",
-      "startFrame": 419,
-      "endFrame": 514,
-      "environment": "jungle_cove_midnight",
+      "id": "shot-05a-l05a-bosses-laugh",
+      "startFrame": 396,
+      "endFrame": 469,
+      "environment": "berlin_boardroom",
       "lighting": {
-        "skyTop": "#040816",
-        "skyBottom": "#172554",
-        "fogColor": "#0F172A",
-        "fogDensity": 0.013,
-        "moonVisible": true,
-        "sunriseProgress": 0
+        "skyTop": "#1C1917",
+        "skyBottom": "#451A03",
+        "fogColor": "#292524",
+        "fogDensity": 0.015,
+        "moonVisible": false,
+        "sunriseProgress": 0.1
       },
       "camera": {
-        "from": [-0.7, 2.25, 5.75],
-        "to": [0.85, 1.95, 4.7],
-        "lookAtFrom": [-0.15, 1.25, -1.1],
-        "lookAtTo": [0.3, 1.25, -1.1],
-        "fov": 54
+        "from": [0.85, 1.75, 2.85],
+        "to": [-0.15, 2.15, 2.75],
+        "lookAtFrom": [0.15, 1.45, -1.0],
+        "lookAtTo": [0.25, 1.55, -1.0],
+        "fov": 48,
+        "whipOut": -1.15,
+        "keyframes": [
+          { "u": 0.0, "pos": [0.85, 1.75, 2.85], "lookAt": [0.15, 1.45, -1.0], "fov": 48, "roll": 0.04 },
+          { "u": 0.45, "pos": [-0.55, 1.82, 3.45], "lookAt": [0.05, 1.6, -1.25], "fov": 52, "roll": -0.05, "spring": true },
+          { "u": 1.0, "pos": [-0.15, 2.15, 2.75], "lookAt": [0.25, 1.55, -1.0], "fov": 44, "roll": 0.02 }
+        ]
       },
       "actors": [
         {
-          "id": "sailor-chop-s5",
-          "role": "dutch_sailor",
-          "mood": "angry",
-          "action": "chop_axe",
-          "startPos": [0.55, 0.05, -0.25],
-          "endPos": [0.55, 0.05, -0.25],
-          "rotationY": 0.95,
-          "heldProp": "axe"
+          "id": "boss-l05-main",
+          "role": "cartel_boss",
+          "mood": "celebrating",
+          "action": "laugh_back",
+          "startPos": [0.42, 0, -1.08],
+          "endPos": [0.42, 0, -1.08],
+          "rotationY": -0.18,
+          "heldProp": "cigar",
+          "talking": true
         },
         {
-          "id": "sailor-surf-s5",
-          "role": "dutch_sailor",
-          "mood": "neutral",
-          "action": "walk",
-          "startPos": [-0.85, 0.05, 0.65],
-          "endPos": [-0.25, 0.05, 0.35],
-          "rotationY": 0.8,
-          "heldProp": "axe"
-        },
-        {
-          "id": "sailor-rope-s5",
-          "role": "dutch_sailor",
-          "mood": "thinking",
-          "action": "walk",
-          "startPos": [-0.18, 0.05, -0.85],
-          "endPos": [0.15, 0.05, -0.45],
+          "id": "boss-l05-crony",
+          "role": "german_envoy",
+          "mood": "celebrating",
+          "action": "laugh_back",
+          "startPos": [-0.58, 0, -1.18],
+          "endPos": [-0.58, 0, -1.18],
           "rotationY": 0.25,
-          "heldProp": "rope_coil"
-        },
+          "heldProp": "none",
+          "talking": true
+        }
+      ]
+    },
+    {
+      "id": "shot-05b-l05b-port-flood",
+      "startFrame": 469,
+      "endFrame": 526,
+      "environment": "us_port_dock",
+      "lighting": {
+        "skyTop": "#0B1120",
+        "skyBottom": "#1D4ED8",
+        "fogColor": "#1E293B",
+        "fogDensity": 0.012,
+        "moonVisible": false,
+        "sunriseProgress": 0.15
+      },
+      "camera": {
+        "from": [-1.55, 3.25, 4.65],
+        "to": [0.35, 1.85, 2.35],
+        "lookAtFrom": [0.1, 2.05, -0.75],
+        "lookAtTo": [0.15, 1.45, -0.85],
+        "fov": 52,
+        "whipOut": 1.1,
+        "keyframes": [
+          { "u": 0.0, "pos": [-1.55, 3.25, 4.65], "lookAt": [0.1, 2.05, -0.75], "fov": 52, "roll": -0.05 },
+          { "u": 0.48, "pos": [-0.45, 2.12, 3.25], "lookAt": [0.05, 1.55, -0.65], "fov": 47, "roll": 0.03, "spring": true },
+          { "u": 1.0, "pos": [0.35, 1.85, 2.35], "lookAt": [0.15, 1.45, -0.85], "fov": 43, "roll": 0.0 }
+        ]
+      },
+      "actors": []
+    },
+    {
+      "id": "shot-06-l06-winter-mockery",
+      "startFrame": 526,
+      "endFrame": 582,
+      "environment": "berlin_boardroom",
+      "lighting": {
+        "skyTop": "#1C1917",
+        "skyBottom": "#451A03",
+        "fogColor": "#292524",
+        "fogDensity": 0.015,
+        "moonVisible": false,
+        "sunriseProgress": 0.1
+      },
+      "camera": {
+        "from": [1.35, 1.72, 2.85],
+        "to": [-0.45, 1.92, 2.65],
+        "lookAtFrom": [-0.15, 1.58, -1.3],
+        "lookAtTo": [-0.55, 1.75, -1.6],
+        "fov": 47,
+        "whipOut": -1.15,
+        "keyframes": [
+          { "u": 0.0, "pos": [1.35, 1.72, 2.85], "lookAt": [-0.15, 1.58, -1.3], "fov": 47, "roll": 0.04 },
+          { "u": 0.48, "pos": [0.42, 1.76, 2.28], "lookAt": [-0.25, 1.62, -1.35], "fov": 42, "roll": -0.02, "spring": true },
+          { "u": 1.0, "pos": [-0.45, 1.92, 2.65], "lookAt": [-0.55, 1.75, -1.6], "fov": 45, "roll": -0.04 }
+        ]
+      },
+      "actors": [
         {
-          "id": "captain-cove-s5",
-          "role": "dutch_captain",
+          "id": "boss-l06",
+          "role": "cartel_boss",
           "mood": "smug",
-          "action": "command_point",
-          "startPos": [-0.95, 0.05, -1.35],
-          "endPos": [-0.95, 0.05, -1.35],
-          "rotationY": 0.45,
-          "heldProp": "lantern"
+          "action": "laugh_back",
+          "startPos": [0.32, 0, -1.08],
+          "endPos": [0.32, 0, -1.08],
+          "rotationY": -0.22,
+          "heldProp": "cigar",
+          "talking": true
         }
-      ],
-      "sfx": [
-        { "frameOffset": 2, "file": "anchor_splash.wav", "volume": 0.74, "durationFrames": 60 },
-        { "frameOffset": 36, "file": "axe_chop.wav", "volume": 0.72, "durationFrames": 65 }
       ]
     },
     {
-      "id": "shot-06-camouflage-deck-montage",
-      "startFrame": 514,
-      "endFrame": 609,
-      "environment": "camouflage_deck_montage",
+      "id": "shot-07-l07-storefront-bluff",
+      "startFrame": 582,
+      "endFrame": 699,
+      "environment": "dow_storefront_alley",
       "lighting": {
-        "skyTop": "#050918",
-        "skyBottom": "#1E293B",
-        "fogColor": "#0F172A",
-        "fogDensity": 0.014,
-        "moonVisible": true,
-        "sunriseProgress": 0
-      },
-      "camera": {
-        "from": [-2.3, 2.45, 5.4],
-        "to": [0.4, 2.25, 4.3],
-        "lookAtFrom": [-0.2, 1.35, 0.2],
-        "lookAtTo": [0.75, 1.5, -0.95],
-        "fov": 54,
-        "shakeIntensity": 0.06
-      },
-      "actors": [
-        {
-          "id": "sailor-haul-1-s6",
-          "role": "dutch_sailor",
-          "mood": "angry",
-          "action": "carry_branch",
-          "startPos": [-1.4, 0.42, 0.75],
-          "endPos": [-0.05, 0.84, 0.15],
-          "rotationY": 1.1,
-          "heldProp": "palm_branch"
-        },
-        {
-          "id": "sailor-haul-2-s6",
-          "role": "dutch_sailor",
-          "mood": "neutral",
-          "action": "carry_branch",
-          "startPos": [-2.05, 0.42, 1.5],
-          "endPos": [-0.95, 0.62, 0.88],
-          "rotationY": 1.0,
-          "heldProp": "palm_branch"
-        },
-        {
-          "id": "sailor-chop-3-s6",
-          "role": "dutch_sailor",
-          "mood": "angry",
-          "action": "chop_axe",
-          "startPos": [-2.2, 0.42, 0.15],
-          "endPos": [-2.2, 0.42, 0.15],
-          "rotationY": 2.2,
-          "heldProp": "axe"
-        },
-        {
-          "id": "sailor-deck-4-s6",
-          "role": "dutch_sailor",
-          "mood": "thinking",
-          "action": "talk_gesticulate",
-          "startPos": [0.85, 0.92, -0.5],
-          "endPos": [0.85, 0.92, -0.5],
-          "rotationY": -0.35,
-          "heldProp": "lantern"
-        }
-      ],
-      "fx": [
-        { "type": "falling_leaves", "count": 48 }
-      ],
-      "sfx": [
-        { "frameOffset": 0, "file": "axe_chop.wav", "volume": 0.65, "durationFrames": 65 },
-        { "frameOffset": 24, "file": "foliage_rustle_snap.wav", "volume": 0.74, "durationFrames": 76 }
-      ]
-    },
-    {
-      "id": "shot-07-paint-hull-cliffs",
-      "startFrame": 609,
-      "endFrame": 680,
-      "environment": "hull_painting_closeup",
-      "lighting": {
-        "skyTop": "#060B1D",
-        "skyBottom": "#1E293B",
-        "fogColor": "#0F172A",
-        "fogDensity": 0.011,
-        "moonVisible": true,
-        "sunriseProgress": 0
-      },
-      "camera": {
-        "from": [-0.35, 1.88, 5.1],
-        "to": [-0.05, 1.78, 4.35],
-        "lookAtFrom": [0.85, 1.5, -0.25],
-        "lookAtTo": [0.9, 1.48, -0.55],
-        "fov": 54
-      },
-      "actors": [
-        {
-          "id": "painter-1-s7",
-          "role": "dutch_sailor",
-          "mood": "thinking",
-          "action": "paint_hull",
-          "startPos": [0.68, 0.91, 0.65],
-          "endPos": [0.68, 0.91, 0.65],
-          "rotationY": 0.68,
-          "heldProp": "paint_brush"
-        },
-        {
-          "id": "painter-2-s7",
-          "role": "dutch_sailor",
-          "mood": "neutral",
-          "action": "paint_hull",
-          "startPos": [0.88, 0.91, -0.85],
-          "endPos": [0.88, 0.91, -0.85],
-          "rotationY": 0.68,
-          "heldProp": "paint_brush"
-        }
-      ],
-      "sfx": [
-        { "frameOffset": 0, "file": "wet_brush_slosh.wav", "volume": 0.78, "durationFrames": 77 }
-      ]
-    },
-    {
-      "id": "shot-08-sunrise-scout-flyby",
-      "startFrame": 680,
-      "endFrame": 795,
-      "environment": "sunrise_volcanic_shore",
-      "lighting": {
-        "skyTop": "#1E3A8A",
-        "skyBottom": "#FB923C",
-        "fogColor": "#FDBA74",
-        "fogDensity": 0.007,
+        "skyTop": "#1E293B",
+        "skyBottom": "#FDBA74",
+        "fogColor": "#334155",
+        "fogDensity": 0.012,
         "moonVisible": false,
-        "sunriseProgress": 0.82
+        "sunriseProgress": 0.35
       },
       "camera": {
-        "from": [-3.6, 7.2, 8.2],
-        "to": [2.2, 5.8, 7.2],
-        "lookAtFrom": [0.3, 1.6, -2.0],
-        "lookAtTo": [0.1, 1.5, -1.6],
-        "fov": 54,
-        "shakeIntensity": 0.1
+        "from": [-1.22, 1.62, 2.48],
+        "to": [0.75, 1.85, 3.35],
+        "lookAtFrom": [-1.42, 1.34, -0.22],
+        "lookAtTo": [1.05, 1.25, -1.25],
+        "fov": 48,
+        "whipOut": 1.15,
+        "keyframes": [
+          { "u": 0.0, "pos": [-1.22, 1.62, 2.48], "lookAt": [-1.42, 1.34, -0.22], "fov": 48, "roll": 0.0 },
+          { "u": 0.23, "pos": [-1.26, 1.58, 2.32], "lookAt": [-1.42, 1.34, -0.22], "fov": 46, "roll": -0.02, "spring": true },
+          { "u": 0.58, "pos": [0.45, 2.02, 4.95], "lookAt": [0.65, 1.38, -0.75], "fov": 54, "roll": 0.04, "spring": true },
+          { "u": 1.0, "pos": [0.75, 1.85, 3.35], "lookAt": [1.05, 1.25, -1.25], "fov": 47, "roll": 0.0 }
+        ]
       },
       "actors": [
         {
-          "id": "hidden-sailor-a-s8",
-          "role": "dutch_sailor",
-          "mood": "shocked",
-          "action": "crouch_freeze",
-          "startPos": [-0.95, 1.15, -0.4],
-          "endPos": [-0.95, 1.15, -0.4],
-          "rotationY": 0.2,
-          "scale": 0.65
+          "id": "dow-l07",
+          "role": "herbert_dow",
+          "mood": "smug",
+          "action": "flip_sign",
+          "startPos": [-2.22, 0, -0.05],
+          "endPos": [0.48, 0, -0.58],
+          "rotationY": 0.72,
+          "heldProp": "none"
         },
         {
-          "id": "hidden-sailor-b-s8",
-          "role": "dutch_sailor",
-          "mood": "thinking",
-          "action": "crouch_freeze",
-          "startPos": [-0.65, 1.15, -1.4],
-          "endPos": [-0.65, 1.15, -1.4],
-          "rotationY": -0.2,
-          "scale": 0.65
+          "id": "dock-l07",
+          "role": "dockworker",
+          "mood": "neutral",
+          "action": "roll_barrel",
+          "startPos": [1.35, 0, 2.05],
+          "endPos": [1.35, 0, -1.35],
+          "rotationY": 2.95,
+          "heldProp": "none"
         }
-      ],
-      "sfx": [
-        { "frameOffset": 0, "file": "plane_flyby_doppler.wav", "volume": 0.76, "durationFrames": 84 }
       ]
     },
     {
-      "id": "shot-09-kill-engines-freeze",
-      "startFrame": 795,
-      "endFrame": 881,
-      "environment": "engine_canopy_hideout",
+      "id": "shot-08-l08-demand-ledger-bg",
+      "startFrame": 699,
+      "endFrame": 832,
+      "environment": "brick_warehouse",
       "lighting": {
-        "skyTop": "#051910",
-        "skyBottom": "#0D3320",
-        "fogColor": "#062114",
-        "fogDensity": 0.024,
+        "skyTop": "#0B1120",
+        "skyBottom": "#1E293B",
+        "fogColor": "#1C1917",
+        "fogDensity": 0.016,
         "moonVisible": false,
-        "sunriseProgress": 0
+        "sunriseProgress": 0.18
       },
       "camera": {
-        "from": [0.65, 1.9, 5.0],
-        "to": [0.1, 1.72, 4.25],
-        "lookAtFrom": [-0.05, 1.18, 0.25],
-        "lookAtTo": [0.0, 1.12, 0.0],
-        "fov": 52
+        "from": [-1.35, 2.15, 4.55],
+        "to": [1.35, 1.85, 3.55],
+        "lookAtFrom": [0.0, 1.35, -0.25],
+        "lookAtTo": [0.0, 1.45, -0.45],
+        "fov": 52,
+        "whipOut": 1.05,
+        "keyframes": [
+          { "u": 0.0, "pos": [-1.35, 2.15, 4.55], "lookAt": [-0.35, 1.35, -0.25], "fov": 52, "roll": -0.02 },
+          { "u": 0.32, "pos": [-0.35, 1.98, 3.75], "lookAt": [0.0, 1.42, -0.3], "fov": 48, "roll": 0.02, "spring": true },
+          { "u": 0.66, "pos": [0.65, 2.12, 4.25], "lookAt": [0.15, 1.48, -0.38], "fov": 50, "roll": -0.02, "spring": true },
+          { "u": 1.0, "pos": [1.35, 1.85, 3.55], "lookAt": [0.35, 1.5, -0.45], "fov": 46, "roll": 0.0 }
+        ]
       },
       "actors": [
         {
-          "id": "engineer-s9",
-          "role": "dutch_sailor",
-          "mood": "shocked",
-          "action": "pull_throttle",
-          "startPos": [-0.45, 0, 1.38],
-          "endPos": [-0.45, 0, 1.38],
-          "rotationY": 0.55
-        },
-        {
-          "id": "freeze-1-s9",
-          "role": "dutch_sailor",
-          "mood": "shocked",
-          "action": "crouch_freeze",
-          "startPos": [0.85, 0, 0.05],
-          "endPos": [0.85, 0, 0.05],
-          "rotationY": -0.15
-        },
-        {
-          "id": "freeze-2-s9",
-          "role": "dutch_sailor",
-          "mood": "thinking",
-          "action": "crouch_freeze",
-          "startPos": [-0.95, 0, -0.15],
-          "endPos": [-0.95, 0, -0.15],
-          "rotationY": 0.25
-        },
-        {
-          "id": "captain-freeze-s9",
-          "role": "dutch_captain",
-          "mood": "thinking",
-          "action": "crouch_freeze",
-          "startPos": [0.05, 0, -0.65],
-          "endPos": [0.05, 0, -0.65],
-          "rotationY": 0.05
+          "id": "dock-l08-bg",
+          "role": "dockworker",
+          "mood": "neutral",
+          "action": "roll_barrel",
+          "startPos": [-1.1, 0, 0.85],
+          "endPos": [1.1, 0, -0.95],
+          "rotationY": 1.25,
+          "heldProp": "none"
         }
-      ],
-      "sfx": [
-        { "frameOffset": 0, "file": "engine_wind_down.wav", "volume": 0.74, "durationFrames": 58 },
-        { "frameOffset": 26, "file": "heartbeat.wav", "volume": 0.78, "durationFrames": 65 }
       ]
     },
     {
-      "id": "shot-10-pilot-cockpit-bank",
-      "startFrame": 881,
+      "id": "shot-09-l09-surrender-news",
+      "startFrame": 832,
+      "endFrame": 920,
+      "environment": "cartel_trading_office",
+      "lighting": {
+        "skyTop": "#1C1917",
+        "skyBottom": "#451A03",
+        "fogColor": "#1C1917",
+        "fogDensity": 0.018,
+        "moonVisible": false,
+        "sunriseProgress": 0.1
+      },
+      "camera": {
+        "from": [-1.15, 2.05, 4.25],
+        "to": [0.85, 1.85, 3.15],
+        "lookAtFrom": [0.0, 1.35, -0.25],
+        "lookAtTo": [0.15, 1.45, -0.55],
+        "fov": 50,
+        "whipOut": -1.1,
+        "keyframes": [
+          { "u": 0.0, "pos": [-1.15, 2.05, 4.25], "lookAt": [0.0, 1.35, -0.25], "fov": 51, "roll": 0.03 },
+          { "u": 0.45, "pos": [-0.15, 1.92, 3.45], "lookAt": [0.1, 1.42, -0.4], "fov": 47, "roll": -0.02, "spring": true },
+          { "u": 1.0, "pos": [0.85, 1.85, 3.15], "lookAt": [0.15, 1.45, -0.55], "fov": 44, "roll": 0.02 }
+        ]
+      },
+      "actors": [
+        {
+          "id": "boss-l09-bg",
+          "role": "cartel_boss",
+          "mood": "shocked",
+          "action": "panic_flail",
+          "startPos": [0.22, 0, -0.82],
+          "endPos": [0.22, 0, -0.82],
+          "rotationY": -0.15,
+          "heldProp": "none"
+        }
+      ]
+    },
+    {
+      "id": "shot-10-l10-standing-shock",
+      "startFrame": 920,
       "endFrame": 958,
-      "environment": "cockpit_pov_islands",
+      "environment": "berlin_boardroom",
       "lighting": {
-        "skyTop": "#1E3A8A",
-        "skyBottom": "#FB923C",
-        "fogColor": "#FDBA74",
-        "fogDensity": 0.007,
+        "skyTop": "#1C1917",
+        "skyBottom": "#451A03",
+        "fogColor": "#292524",
+        "fogDensity": 0.015,
         "moonVisible": false,
-        "sunriseProgress": 0.82
+        "sunriseProgress": 0.12
       },
       "camera": {
-        "from": [0.95, 1.72, 2.78],
-        "to": [0.78, 1.62, 2.48],
-        "lookAtFrom": [-0.08, 0.72, -1.8],
-        "lookAtTo": [-0.15, 0.65, -2.2],
-        "fov": 64
+        "from": [0.45, 1.92, 3.25],
+        "to": [-0.35, 1.72, 2.25],
+        "lookAtFrom": [0.05, 1.44, -0.85],
+        "lookAtTo": [0.05, 1.48, -0.95],
+        "fov": 46,
+        "shakeIntensity": 0.25,
+        "whipOut": 1.2,
+        "keyframes": [
+          { "u": 0.0, "pos": [0.45, 1.92, 3.25], "lookAt": [0.05, 1.44, -0.85], "fov": 48, "roll": -0.09 },
+          { "u": 0.45, "pos": [0.05, 1.66, 1.86], "lookAt": [0.05, 1.46, -0.95], "fov": 38, "roll": 0.07, "spring": true },
+          { "u": 1.0, "pos": [-0.35, 1.72, 2.25], "lookAt": [0.05, 1.48, -0.95], "fov": 42, "roll": 0.0 }
+        ]
       },
       "actors": [
         {
-          "id": "enemy-pilot-s10",
-          "role": "japanese_pilot",
-          "mood": "thinking",
-          "action": "pilot_steer",
-          "startPos": [-0.1, 0.18, 0.46],
-          "endPos": [-0.1, 0.18, 0.46],
-          "rotationY": 1.85
+          "id": "boss-l10",
+          "role": "cartel_boss",
+          "mood": "shocked",
+          "action": "slam_fists_table",
+          "startPos": [0.05, 0, -1.08],
+          "endPos": [0.05, 0, -1.08],
+          "rotationY": 0.0,
+          "heldProp": "none",
+          "talking": true
         }
-      ],
-      "sfx": [
-        { "frameOffset": 0, "file": "cockpit_hum_static.wav", "volume": 0.72, "durationFrames": 74 },
-        { "frameOffset": 36, "file": "whoosh.wav", "volume": 0.58, "durationFrames": 42 },
-        { "frameOffset": 58, "file": "cockpit_hum_static.wav", "volume": 0.62, "durationFrames": 30 }
       ]
     },
     {
-      "id": "shot-11-night-island-steaming",
+      "id": "shot-11-l11-profit-office",
       "startFrame": 958,
-      "endFrame": 1041,
-      "environment": "night_island_steaming",
+      "endFrame": 1054,
+      "environment": "dow_profit_office",
       "lighting": {
-        "skyTop": "#030712",
-        "skyBottom": "#0F172A",
-        "fogColor": "#090D16",
-        "fogDensity": 0.011,
-        "moonVisible": true,
-        "sunriseProgress": 0
+        "skyTop": "#1E293B",
+        "skyBottom": "#78350F",
+        "fogColor": "#1C1917",
+        "fogDensity": 0.014,
+        "moonVisible": false,
+        "sunriseProgress": 0.25
       },
       "camera": {
-        "from": [5.4, 3.6, 6.8],
-        "to": [4.6, 3.2, 9.5],
-        "lookAtFrom": [0, 1.4, -1.6],
-        "lookAtTo": [0, 1.3, 1.4],
-        "fov": 54
+        "from": [-0.85, 1.65, 3.35],
+        "to": [0.0, 1.92, 2.75],
+        "lookAtFrom": [-0.15, 1.45, -0.4],
+        "lookAtTo": [0.0, 1.65, -0.65],
+        "fov": 50,
+        "whipOut": -1.15,
+        "keyframes": [
+          { "u": 0.0, "pos": [-0.85, 1.65, 3.35], "lookAt": [-0.15, 1.45, -0.4], "fov": 50, "roll": 0.02 },
+          { "u": 0.36, "pos": [0.35, 1.92, 3.85], "lookAt": [0.0, 1.58, -0.45], "fov": 50, "roll": -0.02, "spring": true },
+          { "u": 0.70, "pos": [0.65, 2.28, 3.45], "lookAt": [0.1, 1.75, -0.55], "fov": 48, "roll": 0.02, "spring": true },
+          { "u": 1.0, "pos": [0.0, 1.92, 2.75], "lookAt": [0.0, 1.62, -0.65], "fov": 44, "roll": 0.0 }
+        ]
       },
       "actors": [
         {
-          "id": "captain-steam-s11",
-          "role": "dutch_captain",
+          "id": "dow-l11",
+          "role": "herbert_dow",
           "mood": "smug",
-          "action": "idle_breathe",
-          "startPos": [0.0, 2.25, -2.5],
-          "endPos": [0.0, 2.25, 1.3],
-          "rotationY": 0.28,
-          "scale": 0.75
+          "action": "lean_back_smug",
+          "startPos": [0.0, 0, -0.95],
+          "endPos": [0.0, 0, -0.95],
+          "rotationY": 0.0,
+          "heldProp": "cash_stack"
         }
-      ],
-      "sfx": [
-        { "frameOffset": 0, "file": "diesel_wake.wav", "volume": 0.74, "durationFrames": 88 }
       ]
     },
     {
-      "id": "shot-12-australia-harbor-victory",
-      "startFrame": 1041,
-      "endFrame": 1146,
-      "environment": "australian_harbor_arrival",
+      "id": "shot-12-l12-crowbar-reveal",
+      "startFrame": 1054,
+      "endFrame": 1117,
+      "environment": "brick_warehouse",
+      "lighting": {
+        "skyTop": "#0B1120",
+        "skyBottom": "#1E293B",
+        "fogColor": "#1C1917",
+        "fogDensity": 0.016,
+        "moonVisible": false,
+        "sunriseProgress": 0.2
+      },
+      "camera": {
+        "from": [-1.45, 1.75, 3.85],
+        "to": [-0.05, 1.52, 2.65],
+        "lookAtFrom": [-0.25, 1.38, 0.25],
+        "lookAtTo": [-0.15, 1.44, 0.25],
+        "fov": 50,
+        "whipOut": 1.2,
+        "keyframes": [
+          { "u": 0.0, "pos": [-1.45, 1.75, 3.85], "lookAt": [-0.25, 1.38, 0.25], "fov": 50, "roll": -0.04 },
+          { "u": 0.45, "pos": [-0.45, 1.62, 2.95], "lookAt": [-0.2, 1.42, 0.25], "fov": 43, "roll": 0.03, "spring": true },
+          { "u": 1.0, "pos": [-0.05, 1.52, 2.65], "lookAt": [-0.15, 1.44, 0.25], "fov": 41, "roll": 0.0 }
+        ]
+      },
+      "actors": [
+        {
+          "id": "dow-l12",
+          "role": "herbert_dow",
+          "mood": "wink",
+          "action": "pry_barrel",
+          "startPos": [-0.35, 0, 0.15],
+          "endPos": [-0.35, 0, 0.15],
+          "rotationY": 0.18,
+          "heldProp": "crowbar",
+          "talking": false
+        }
+      ]
+    },
+    {
+      "id": "shot-13-l13-agents-strip",
+      "startFrame": 1117,
+      "endFrame": 1269,
+      "environment": "warehouse_repack_dock",
+      "lighting": {
+        "skyTop": "#0F172A",
+        "skyBottom": "#38BDF8",
+        "fogColor": "#1E293B",
+        "fogDensity": 0.012,
+        "moonVisible": false,
+        "sunriseProgress": 0.12
+      },
+      "camera": {
+        "from": [-0.85, 2.15, 4.95],
+        "to": [0.35, 2.45, 5.25],
+        "lookAtFrom": [-0.35, 1.35, 0.2],
+        "lookAtTo": [0.25, 1.65, -0.4],
+        "fov": 52,
+        "whipOut": 1.15,
+        "keyframes": [
+          { "u": 0.0, "pos": [-0.85, 2.15, 4.95], "lookAt": [-0.35, 1.35, 0.2], "fov": 52, "roll": 0.0 },
+          { "u": 0.22, "pos": [-0.95, 1.85, 3.45], "lookAt": [-0.75, 1.35, 0.3], "fov": 45, "roll": -0.03, "spring": true },
+          { "u": 0.48, "pos": [0.15, 1.88, 3.75], "lookAt": [0.05, 1.32, 0.25], "fov": 49, "roll": 0.02, "spring": true },
+          { "u": 0.74, "pos": [0.85, 1.92, 3.35], "lookAt": [0.65, 1.35, 0.2], "fov": 44, "roll": -0.02, "spring": true },
+          { "u": 1.0, "pos": [0.35, 2.45, 5.25], "lookAt": [0.25, 1.65, -0.4], "fov": 53, "roll": 0.0 }
+        ]
+      },
+      "actors": [
+        {
+          "id": "agent-l13-a",
+          "role": "secret_agent",
+          "mood": "thinking",
+          "action": "scrape_label",
+          "startPos": [-1.05, 0.1, 0.25],
+          "endPos": [-1.05, 0.1, 0.25],
+          "rotationY": 1.15,
+          "heldProp": "putty_knife"
+        },
+        {
+          "id": "agent-l13-b",
+          "role": "secret_agent",
+          "mood": "smug",
+          "action": "stamp_sheet",
+          "startPos": [1.05, 0.1, 0.15],
+          "endPos": [1.05, 0.1, 0.15],
+          "rotationY": -1.15,
+          "heldProp": "shipping_stamp"
+        }
+      ]
+    },
+    {
+      "id": "shot-14-l14-boomerang-map",
+      "startFrame": 1269,
+      "endFrame": 1377,
+      "environment": "berlin_boardroom",
+      "lighting": {
+        "skyTop": "#1C1917",
+        "skyBottom": "#451A03",
+        "fogColor": "#292524",
+        "fogDensity": 0.015,
+        "moonVisible": false,
+        "sunriseProgress": 0.1
+      },
+      "camera": {
+        "from": [0.0, 1.8, 4.0],
+        "to": [0.0, 1.8, 3.7],
+        "lookAtFrom": [0.0, 1.4, 0.0],
+        "lookAtTo": [0.0, 1.4, 0.0],
+        "fov": 48
+      },
+      "actors": []
+    },
+    {
+      "id": "shot-15-l15-lever-scale-margin",
+      "startFrame": 1377,
+      "endFrame": 1451,
+      "environment": "cartel_lever_scale",
+      "lighting": {
+        "skyTop": "#0B1120",
+        "skyBottom": "#1E3A8A",
+        "fogColor": "#0F172A",
+        "fogDensity": 0.012,
+        "moonVisible": false,
+        "sunriseProgress": 0.25
+      },
+      "camera": {
+        "from": [-1.15, 2.05, 4.35],
+        "to": [0.85, 2.38, 4.15],
+        "lookAtFrom": [-0.85, 1.35, 0.35],
+        "lookAtTo": [0.82, 1.85, 0.15],
+        "fov": 50,
+        "whipOut": -1.15,
+        "keyframes": [
+          { "u": 0.0, "pos": [-1.15, 2.05, 4.35], "lookAt": [-0.85, 1.35, 0.35], "fov": 49, "roll": -0.04 },
+          { "u": 0.45, "pos": [0.05, 2.25, 5.15], "lookAt": [0.15, 1.65, 0.25], "fov": 52, "roll": 0.02, "spring": true },
+          { "u": 1.0, "pos": [0.85, 2.38, 4.15], "lookAt": [0.82, 1.85, 0.15], "fov": 45, "roll": 0.03 }
+        ]
+      },
+      "actors": [
+        {
+          "id": "boss-l15",
+          "role": "cartel_boss",
+          "mood": "angry",
+          "action": "pull_lever",
+          "startPos": [-0.95, 0, -0.45],
+          "endPos": [-0.95, 0, -0.45],
+          "rotationY": 0.15,
+          "heldProp": "none"
+        },
+        {
+          "id": "dow-l15",
+          "role": "herbert_dow",
+          "mood": "celebrating",
+          "action": "cheer_jump",
+          "startPos": [0.95, 0, -0.82],
+          "endPos": [0.95, 0, -0.82],
+          "rotationY": -0.25,
+          "heldProp": "gold_coin"
+        }
+      ]
+    },
+    {
+      "id": "shot-16-l16-archers-analogy",
+      "startFrame": 1451,
+      "endFrame": 1552,
+      "environment": "castle_courtyard_analogy",
       "lighting": {
         "skyTop": "#0284C7",
-        "skyBottom": "#FDE68A",
-        "fogColor": "#BAE6FD",
-        "fogDensity": 0.004,
+        "skyBottom": "#BAE6FD",
+        "fogColor": "#E0F2FE",
+        "fogDensity": 0.008,
         "moonVisible": false,
-        "sunriseProgress": 1.0
+        "sunriseProgress": 0.5
       },
       "camera": {
-        "from": [0.45, 3.35, 9.8],
-        "to": [-0.25, 3.65, 8.4],
-        "lookAtFrom": [0.15, 1.5, -0.5],
-        "lookAtTo": [0.05, 1.5, 0.2],
-        "fov": 54
+        "from": [-0.95, 1.95, 4.35],
+        "to": [0.15, 2.35, 5.65],
+        "lookAtFrom": [-0.35, 1.45, 0.4],
+        "lookAtTo": [0.05, 1.5, -0.6],
+        "fov": 50,
+        "whipOut": 1.15,
+        "keyframes": [
+          { "u": 0.0, "pos": [-0.95, 1.95, 4.35], "lookAt": [-0.35, 1.45, 0.4], "fov": 50, "roll": 0.03 },
+          { "u": 0.46, "pos": [0.45, 1.92, 4.65], "lookAt": [0.35, 1.45, -0.15], "fov": 49, "roll": -0.02, "spring": true },
+          { "u": 1.0, "pos": [0.15, 2.35, 5.65], "lookAt": [0.05, 1.5, -0.6], "fov": 54, "roll": 0.0 }
+        ]
       },
       "actors": [
         {
-          "id": "dockworker-1-s12",
-          "role": "dockworker",
-          "mood": "celebrating",
-          "action": "cheer_jump",
-          "startPos": [0.85, 0.77, 2.2],
-          "endPos": [0.85, 0.77, 2.2],
-          "rotationY": -0.65
+          "id": "soldier-l16",
+          "role": "soldier",
+          "mood": "smug",
+          "action": "catch_arrows",
+          "startPos": [-0.45, 0, 0.75],
+          "endPos": [-0.45, 0, 0.75],
+          "rotationY": -0.22,
+          "heldProp": "gold_arrow"
         },
         {
-          "id": "dockworker-2-s12",
-          "role": "dockworker",
+          "id": "archer-l16-a",
+          "role": "enemy_archer",
           "mood": "shocked",
-          "action": "talk_gesticulate",
-          "startPos": [1.35, 0.77, 1.0],
-          "endPos": [1.35, 0.77, 1.0],
-          "rotationY": -0.75
-        },
-        {
-          "id": "dockworker-3-s12",
-          "role": "dockworker",
-          "mood": "celebrating",
-          "action": "cheer_jump",
-          "startPos": [0.65, 0.77, -0.4],
-          "endPos": [0.65, 0.77, -0.4],
-          "rotationY": -0.5
-        },
-        {
-          "id": "captain-aus-s12",
-          "role": "dutch_captain",
-          "mood": "celebrating",
-          "action": "salute_cheer",
-          "startPos": [-1.15, 1.28, 0.4],
-          "endPos": [-1.15, 1.28, 2.3],
-          "rotationY": 0.35,
-          "scale": 0.95,
-          "talking": true
-        },
-        {
-          "id": "sailor-aus-s12",
-          "role": "dutch_sailor",
-          "mood": "celebrating",
-          "action": "cheer_jump",
-          "startPos": [-1.65, 1.26, -0.2],
-          "endPos": [-1.65, 1.26, 1.7],
+          "action": "panic_flail",
+          "startPos": [-1.25, 0, -3.5],
+          "endPos": [-1.25, 0, -3.5],
           "rotationY": 0.2,
-          "scale": 0.92
-        }
-      ],
-      "crowds": [
+          "heldProp": "bow"
+        },
         {
-          "id": "pier-crowd-s12",
-          "type": "dockworkers",
-          "count": 18,
-          "origin": [2.2, 0.77, -2.5],
-          "spread": [2.0, 5.5],
-          "facingY": -0.6
+          "id": "archer-l16-b",
+          "role": "enemy_archer",
+          "mood": "shocked",
+          "action": "idle_breathe",
+          "startPos": [0.85, 0, -3.8],
+          "endPos": [0.85, 0, -3.8],
+          "rotationY": -0.2,
+          "heldProp": "bow"
         }
-      ],
-      "sfx": [
-        { "frameOffset": 0, "file": "victory_horn.wav", "volume": 0.62, "durationFrames": 60 },
-        { "frameOffset": 14, "file": "harbor_bell_cheer.wav", "volume": 0.72, "durationFrames": 94 },
-        { "frameOffset": 28, "file": "harbor_bell_cheer.wav", "volume": 0.45, "durationFrames": 80 }
-      ],
-      "callout": {
-        "text": "8 DAYS AT SEA",
-        "subtext": "ZERO SCRATCHES",
-        "color": "gold"
-      }
+      ]
+    },
+    {
+      "id": "shot-17-l17-defeat-scorecard-bg",
+      "startFrame": 1552,
+      "endFrame": 1638,
+      "environment": "cartel_lever_scale",
+      "lighting": {
+        "skyTop": "#0B1120",
+        "skyBottom": "#1E3A8A",
+        "fogColor": "#0F172A",
+        "fogDensity": 0.012,
+        "moonVisible": false,
+        "sunriseProgress": 0.2
+      },
+      "camera": {
+        "from": [1.05, 2.45, 4.95],
+        "to": [-0.85, 2.15, 4.15],
+        "lookAtFrom": [0.0, 1.55, 0.2],
+        "lookAtTo": [0.15, 1.75, 0.0],
+        "fov": 52,
+        "whipOut": -1.05,
+        "keyframes": [
+          { "u": 0.0, "pos": [1.05, 2.45, 4.95], "lookAt": [0.0, 1.55, 0.2], "fov": 52, "roll": -0.02 },
+          { "u": 0.48, "pos": [0.05, 2.35, 4.45], "lookAt": [0.1, 1.65, 0.1], "fov": 49, "roll": 0.02, "spring": true },
+          { "u": 1.0, "pos": [-0.85, 2.15, 4.15], "lookAt": [0.15, 1.75, 0.0], "fov": 47, "roll": 0.0 }
+        ]
+      },
+      "actors": [
+        {
+          "id": "boss-l17-bg",
+          "role": "cartel_boss",
+          "mood": "shocked",
+          "action": "panic_flail",
+          "startPos": [-0.95, 0, -0.45],
+          "endPos": [-0.95, 0, -0.45],
+          "rotationY": 0.15,
+          "heldProp": "none"
+        },
+        {
+          "id": "dow-l17-bg",
+          "role": "herbert_dow",
+          "mood": "celebrating",
+          "action": "cheer_jump",
+          "startPos": [0.95, 0, -0.82],
+          "endPos": [0.95, 0, -0.82],
+          "rotationY": -0.25,
+          "heldProp": "gold_coin"
+        }
+      ]
+    },
+    {
+      "id": "shot-18-l18-loop-finale",
+      "startFrame": 1638,
+      "endFrame": 1678,
+      "environment": "hook_cut_more_office",
+      "lighting": {
+        "skyTop": "#0B1120",
+        "skyBottom": "#1E293B",
+        "fogColor": "#1C1917",
+        "fogDensity": 0.012,
+        "moonVisible": false,
+        "sunriseProgress": 0.35
+      },
+      "camera": {
+        "from": [0.30, 2.38, 3.45],
+        "to": [-0.36, 2.42, 3.82],
+        "lookAtFrom": [0.14, 1.48, -0.42],
+        "lookAtTo": [0.02, 1.42, -0.44],
+        "fov": 52,
+        "whipOut": 0.14,
+        "keyframes": [
+          { "u": 0.0, "pos": [0.30, 2.38, 3.45], "lookAt": [0.14, 1.48, -0.42], "fov": 52, "roll": 0.0 },
+          { "u": 0.45, "pos": [-0.08, 2.40, 3.68], "lookAt": [0.06, 1.44, -0.44], "fov": 55, "roll": -0.02, "spring": true },
+          { "u": 1.0, "pos": [-0.36, 2.42, 3.82], "lookAt": [0.02, 1.42, -0.44], "fov": 56, "roll": 0.03 }
+        ]
+      },
+      "actors": [
+        {
+          "id": "dow-l18",
+          "role": "herbert_dow",
+          "mood": "smug",
+          "action": "toss_coin",
+          "startPos": [0.68, 0, -0.55],
+          "endPos": [0.68, 0, -0.55],
+          "rotationY": -0.24,
+          "heldProp": "gold_coin"
+        },
+        {
+          "id": "boss-l18",
+          "role": "cartel_boss",
+          "mood": "shocked",
+          "action": "panic_flail",
+          "startPos": [-0.68, 0, -0.58],
+          "endPos": [-0.68, 0, -0.58],
+          "rotationY": 0.22,
+          "heldProp": "none"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,497 @@
+{
+  "slug": "ep03_five_tire_timmy",
+  "sample_rate": 24000,
+  "duration_s": 61.4688,
+  "lines": [
+    {
+      "line": 1,
+      "preset": "narrator_hook",
+      "voice": "am_adam",
+      "speed": 1.08,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.0,
+      "start_s": 0.0,
+      "end_s": 2.5987,
+      "text": "Tim sold two hundred dollar tires for nine bucks.",
+      "segments": [
+        {
+          "text": "Tim sold two hundred dollar tires for nine bucks.",
+          "preset": "narrator_hook",
+          "voice": "am_adam",
+          "speed": 1.08,
+          "pitch_semitones": 0.0,
+          "pre_pause_s": 0.0,
+          "start_s": 0.0,
+          "end_s": 2.5987
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "preset": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 2.6687,
+      "end_s": 5.919,
+      "text": "He stocked just five, burning nine hundred fifty-five dollars.",
+      "segments": [
+        {
+          "text": "He stocked just five, burning nine hundred fifty-five dollars.",
+          "preset": "narrator",
+          "voice": "am_adam",
+          "speed": 1.05,
+          "pitch_semitones": 0.0,
+          "pre_pause_s": 0.07,
+          "start_s": 2.6687,
+          "end_s": 5.919
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "preset": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 5.989,
+      "end_s": 8.5049,
+      "text": "Then he locked up and taped one yellow receipt outside.",
+      "segments": [
+        {
+          "text": "Then he locked up and taped one yellow receipt outside.",
+          "preset": "narrator",
+          "voice": "am_adam",
+          "speed": 1.05,
+          "pitch_semitones": 0.0,
+          "pre_pause_s": 0.07,
+          "start_s": 5.989,
+          "end_s": 8.5049
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "preset": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 8.5749,
+      "end_s": 11.7672,
+      "text": "Across the road, Mega-Tire boss Rex spat coffee laughing.",
+      "segments": [
+        {
+          "text": "Across the road, Mega-Tire boss Rex spat coffee laughing.",
+          "preset": "narrator",
+          "voice": "am_adam",
+          "speed": 1.05,
+          "pitch_semitones": 0.0,
+          "pre_pause_s": 0.07,
+          "start_s": 8.5749,
+          "end_s": 11.7672
+        }
+      ]
+    },
+    {
+      "line": 5,
+      "preset": "mocking_laugh",
+      "voice": "am_onyx",
+      "speed": 1.04,
+      "pitch_semitones": -0.7,
+      "pre_pause_s": 0.13,
+      "start_s": 11.8972,
+      "end_s": 14.5725,
+      "text": "\"Five-Tire Timmy just went broke!\" Rex roared.",
+      "segments": [
+        {
+          "text": "\"Five-Tire Timmy just went broke!\"",
+          "preset": "mocking_laugh",
+          "voice": "am_onyx",
+          "speed": 1.04,
+          "pitch_semitones": -0.7,
+          "pre_pause_s": 0.13,
+          "start_s": 11.8972,
+          "end_s": 13.7422
+        },
+        {
+          "text": "Rex roared.",
+          "preset": "narrator",
+          "voice": "am_adam",
+          "speed": 1.05,
+          "pitch_semitones": 0.0,
+          "pre_pause_s": 0.06,
+          "start_s": 13.8022,
+          "end_s": 14.5725
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "preset": "arrogant_boss",
+      "voice": "am_onyx",
+      "speed": 0.97,
+      "pitch_semitones": -1.2,
+      "pre_pause_s": 0.12,
+      "start_s": 14.6925,
+      "end_s": 16.795,
+      "text": "\"Send his leftovers straight to me!\"",
+      "segments": [
+        {
+          "text": "\"Send his leftovers straight to me!\"",
+          "preset": "arrogant_boss",
+          "voice": "am_onyx",
+          "speed": 0.97,
+          "pitch_semitones": -1.2,
+          "pre_pause_s": 0.12,
+          "start_s": 14.6925,
+          "end_s": 16.795
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "preset": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 16.865,
+      "end_s": 19.4778,
+      "text": "By eight ten, a mob jammed Tim's locked gate.",
+      "segments": [
+        {
+          "text": "By eight ten, a mob jammed Tim's locked gate.",
+          "preset": "narrator",
+          "voice": "am_adam",
+          "speed": 1.05,
+          "pitch_semitones": 0.0,
+          "pre_pause_s": 0.07,
+          "start_s": 16.865,
+          "end_s": 19.4778
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "preset": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 19.5478,
+      "end_s": 22.6138,
+      "text": "Angry drivers flooded straight into Rex's giant warehouse.",
+      "segments": [
+        {
+          "text": "Angry drivers flooded straight into Rex's giant warehouse.",
+          "preset": "narrator",
+          "voice": "am_adam",
+          "speed": 1.05,
+          "pitch_semitones": 0.0,
+          "pre_pause_s": 0.07,
+          "start_s": 19.5478,
+          "end_s": 22.6138
+        }
+      ]
+    },
+    {
+      "line": 9,
+      "preset": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 22.6838,
+      "end_s": 25.6777,
+      "text": "Rex grinned behind his register while Tim sipped coffee.",
+      "segments": [
+        {
+          "text": "Rex grinned behind his register while Tim sipped coffee.",
+          "preset": "narrator",
+          "voice": "am_adam",
+          "speed": 1.05,
+          "pitch_semitones": 0.0,
+          "pre_pause_s": 0.07,
+          "start_s": 22.6838,
+          "end_s": 25.6777
+        }
+      ]
+    },
+    {
+      "line": 10,
+      "preset": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 25.7477,
+      "end_s": 29.8185,
+      "text": "Hour one, forty drivers flashed photos of Tim's receipt at Rex's counter.",
+      "segments": [
+        {
+          "text": "Hour one, forty drivers flashed photos of Tim's receipt at Rex's counter.",
+          "preset": "narrator",
+          "voice": "am_adam",
+          "speed": 1.05,
+          "pitch_semitones": 0.0,
+          "pre_pause_s": 0.07,
+          "start_s": 25.7477,
+          "end_s": 29.8185
+        }
+      ]
+    },
+    {
+      "line": 11,
+      "preset": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 29.8885,
+      "end_s": 33.5543,
+      "text": "Hour two, honking cars jammed three blocks for nine dollar tires.",
+      "segments": [
+        {
+          "text": "Hour two, honking cars jammed three blocks for nine dollar tires.",
+          "preset": "narrator",
+          "voice": "am_adam",
+          "speed": 1.05,
+          "pitch_semitones": 0.0,
+          "pre_pause_s": 0.07,
+          "start_s": 29.8885,
+          "end_s": 33.5543
+        }
+      ]
+    },
+    {
+      "line": 12,
+      "preset": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 33.6243,
+      "end_s": 36.6878,
+      "text": "Hour three, Rex took a crowbar to his price match billboard.",
+      "segments": [
+        {
+          "text": "Hour three, Rex took a crowbar to his price match billboard.",
+          "preset": "narrator",
+          "voice": "am_adam",
+          "speed": 1.05,
+          "pitch_semitones": 0.0,
+          "pre_pause_s": 0.07,
+          "start_s": 33.6243,
+          "end_s": 36.6878
+        }
+      ]
+    },
+    {
+      "line": 13,
+      "preset": "panicked_foil",
+      "voice": "am_fenrir",
+      "speed": 1.12,
+      "pitch_semitones": 1.6,
+      "pre_pause_s": 0.14,
+      "start_s": 36.8278,
+      "end_s": 40.083,
+      "text": "\"Stop selling tires!\" Rex shrieked as fifty phones zoomed in.",
+      "segments": [
+        {
+          "text": "\"Stop selling tires!\"",
+          "preset": "panicked_foil",
+          "voice": "am_fenrir",
+          "speed": 1.12,
+          "pitch_semitones": 1.6,
+          "pre_pause_s": 0.14,
+          "start_s": 36.8278,
+          "end_s": 37.9888
+        },
+        {
+          "text": "Rex shrieked as fifty phones zoomed in.",
+          "preset": "narrator",
+          "voice": "am_adam",
+          "speed": 1.05,
+          "pitch_semitones": 0.0,
+          "pre_pause_s": 0.06,
+          "start_s": 38.0488,
+          "end_s": 40.083
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "preset": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 40.153,
+      "end_s": 43.8762,
+      "text": "By sunset, his register bled nearly three hundred thousand dollars.",
+      "segments": [
+        {
+          "text": "By sunset, his register bled nearly three hundred thousand dollars.",
+          "preset": "narrator",
+          "voice": "am_adam",
+          "speed": 1.05,
+          "pitch_semitones": 0.0,
+          "pre_pause_s": 0.07,
+          "start_s": 40.153,
+          "end_s": 43.8762
+        }
+      ]
+    },
+    {
+      "line": 15,
+      "preset": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 43.9462,
+      "end_s": 46.7791,
+      "text": "Rex's flagship warehouse slammed its steel shutters dead.",
+      "segments": [
+        {
+          "text": "Rex's flagship warehouse slammed its steel shutters dead.",
+          "preset": "narrator",
+          "voice": "am_adam",
+          "speed": 1.05,
+          "pitch_semitones": 0.0,
+          "pre_pause_s": 0.07,
+          "start_s": 43.9462,
+          "end_s": 46.7791
+        }
+      ]
+    },
+    {
+      "line": 16,
+      "preset": "calm_hero",
+      "voice": "am_adam",
+      "speed": 0.95,
+      "pitch_semitones": -1.1,
+      "pre_pause_s": 0.12,
+      "start_s": 46.8991,
+      "end_s": 49.7015,
+      "text": "\"Tough day, Rex?\" Tim smirked from across the street.",
+      "segments": [
+        {
+          "text": "\"Tough day, Rex?\"",
+          "preset": "calm_hero",
+          "voice": "am_adam",
+          "speed": 0.95,
+          "pitch_semitones": -1.1,
+          "pre_pause_s": 0.12,
+          "start_s": 46.8991,
+          "end_s": 48.0132
+        },
+        {
+          "text": "Tim smirked from across the street.",
+          "preset": "narrator",
+          "voice": "am_adam",
+          "speed": 1.05,
+          "pitch_semitones": 0.0,
+          "pre_pause_s": 0.06,
+          "start_s": 48.0732,
+          "end_s": 49.7015
+        }
+      ]
+    },
+    {
+      "line": 17,
+      "preset": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 49.7715,
+      "end_s": 52.7551,
+      "text": "Never wrestle a giant, just drop a marble under his boots.",
+      "segments": [
+        {
+          "text": "Never wrestle a giant, just drop a marble under his boots.",
+          "preset": "narrator",
+          "voice": "am_adam",
+          "speed": 1.05,
+          "pitch_semitones": 0.0,
+          "pre_pause_s": 0.07,
+          "start_s": 49.7715,
+          "end_s": 52.7551
+        }
+      ]
+    },
+    {
+      "line": 18,
+      "preset": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 52.8251,
+      "end_s": 54.813,
+      "text": "In business, that is Judo Economics.",
+      "segments": [
+        {
+          "text": "In business, that is Judo Economics.",
+          "preset": "narrator",
+          "voice": "am_adam",
+          "speed": 1.05,
+          "pitch_semitones": 0.0,
+          "pre_pause_s": 0.07,
+          "start_s": 52.8251,
+          "end_s": 54.813
+        }
+      ]
+    },
+    {
+      "line": 19,
+      "preset": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 54.883,
+      "end_s": 58.6773,
+      "text": "Tim capped his hit at five tires, while Rex bled on fifteen hundred.",
+      "segments": [
+        {
+          "text": "Tim capped his hit at five tires, while Rex bled on fifteen hundred.",
+          "preset": "narrator",
+          "voice": "am_adam",
+          "speed": 1.05,
+          "pitch_semitones": 0.0,
+          "pre_pause_s": 0.07,
+          "start_s": 54.883,
+          "end_s": 58.6773
+        }
+      ]
+    },
+    {
+      "line": 20,
+      "preset": "narrator",
+      "voice": "am_adam",
+      "speed": 1.05,
+      "pitch_semitones": 0.0,
+      "pre_pause_s": 0.07,
+      "start_s": 58.7473,
+      "end_s": 61.4688,
+      "text": "Turns out, Five-Tire Timmy only ever needed five.",
+      "segments": [
+        {
+          "text": "Turns out, Five-Tire Timmy only ever needed five.",
+          "preset": "narrator",
+          "voice": "am_adam",
+          "speed": 1.05,
+          "pitch_semitones": 0.0,
+          "pre_pause_s": 0.07,
+          "start_s": 58.7473,
+          "end_s": 61.4688
+        }
+      ]
+    }
+  ]
+}

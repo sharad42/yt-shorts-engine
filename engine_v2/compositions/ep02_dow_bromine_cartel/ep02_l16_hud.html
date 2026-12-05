@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: 'Montserrat', sans-serif;
+      color: #f8fafc;
+    }
+    .top-scrim {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 620px;
+      background: linear-gradient(180deg, rgba(4, 11, 22, 0.88) 0%, rgba(4, 11, 22, 0.56) 58%, rgba(4, 11, 22, 0.0) 100%);
+    }
+    .hud-wrap {
+      position: absolute;
+      top: 294px;
+      left: 120px;
+      right: 200px;
+    }
+    .spread-card {
+      padding: 18px 24px;
+      border-radius: 16px;
+      background: rgba(6, 16, 32, 0.90);
+      backdrop-filter: blur(10px);
+      border: 2px solid #facc15;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+    .spread-num {
+      font-size: 34px;
+      font-weight: 900;
+      color: #34d399;
+    }
+    .track {
+      width: 100%;
+      height: 22px;
+      border-radius: 11px;
+      background: rgba(15, 23, 42, 0.95);
+      overflow: hidden;
+    }
+    .fill {
+      width: 100%;
+      height: 100%;
+      transform-origin: left center;
+      background: linear-gradient(90deg, #059669, #facc15);
+    }
+  </style>
+  <div id="root" data-composition-id="ep02_l16_hud" data-width="1080" data-height="1920">
+    <div class="top-scrim" data-layout-ignore></div>
+    <div id="l16-wrap" class="hud-wrap clip" data-start="0" data-duration="2.4667" data-track-index="0">
+      <div id="l16-card" class="spread-card">
+        <div class="head">
+          <span>DOW MARGIN</span>
+          <span id="l16-val" class="spread-num">12.0¢</span>
+        </div>
+        <div class="track"><div id="l16-bar" class="fill"></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    const valEl = document.getElementById("l16-val");
+    const st = { v: 12.0 };
+    tl.fromTo("#l16-card", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.20, ease: "power3.out" }, 0);
+    tl.fromTo("#l16-bar", { scaleX: 0.45 }, { scaleX: 0.96, duration: 1.85, ease: "power2.out" }, 0.12);
+    tl.to(st, {
+      v: 16.5,
+      duration: 1.85,
+      ease: "power2.out",
+      onUpdate: () => { valEl.textContent = st.v.toFixed(1) + "¢ / LB"; }
+    }, 0.12);
+    tl.to("#l16-card", { opacity: 0, duration: 0.09, ease: "power2.in" }, 2.36);
+    window.__timelines["ep02_l16_hud"] = tl;
+  </script>
+</template>
+</html>
