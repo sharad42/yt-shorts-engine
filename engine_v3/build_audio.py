@@ -30,6 +30,10 @@ from engine_v3.config import (  # noqa: E402
     ACT3_DROPOUT_MAX_S,
     ACT3_DROPOUT_MIN_S,
     ACT3_DROPOUT_S,
+    ASR_BORDERLINE_MARGIN,
+    ASR_CANDIDATE_FLOOR_LONG,
+    ASR_CANDIDATE_FLOOR_MEDIUM,
+    ASR_CANDIDATE_FLOOR_SHORT,
     DEFAULT_CAST_VOICES,
     ELEVENLABS_DEFAULT_MODEL,
     ELEVENLABS_FALLBACK_MODEL,
@@ -58,8 +62,49 @@ HOMOGRAPH_WATCHLIST = {
     "project", "export", "import", "contract", "produce", "read", "refuse", "object",
 }
 
-CONTRACTIONS = {
-    "cant": ["cannot", "can", "not"],
+# Apostrophe-bearing contractions resolved BEFORE stripping apostrophes so words like
+# "its", "were", "ill", and "hell" are never collided with "it's", "we're", "I'll", "he'll".
+APOSTROPHE_CONTRACTIONS: dict[str, list[str]] = {
+    "can't": ["cannot"],
+    "won't": ["will", "not"],
+    "don't": ["do", "not"],
+    "didn't": ["did", "not"],
+    "doesn't": ["does", "not"],
+    "isn't": ["is", "not"],
+    "aren't": ["are", "not"],
+    "wasn't": ["was", "not"],
+    "weren't": ["were", "not"],
+    "haven't": ["have", "not"],
+    "hasn't": ["has", "not"],
+    "hadn't": ["had", "not"],
+    "wouldn't": ["would", "not"],
+    "couldn't": ["could", "not"],
+    "shouldn't": ["should", "not"],
+    "mustn't": ["must", "not"],
+    "he's": ["he", "is"],
+    "she's": ["she", "is"],
+    "it's": ["it", "is"],
+    "that's": ["that", "is"],
+    "they're": ["they", "are"],
+    "you're": ["you", "are"],
+    "we're": ["we", "are"],
+    "i'll": ["i", "will"],
+    "he'll": ["he", "will"],
+    "she'll": ["she", "will"],
+    "they'll": ["they", "will"],
+    "we'll": ["we", "will"],
+    "you'll": ["you", "will"],
+    "i'm": ["i", "am"],
+    "i've": ["i", "have"],
+    "we've": ["we", "have"],
+    "they've": ["they", "have"],
+    "you've": ["you", "have"],
+}
+
+# Fallback expansions ONLY for apostrophe-stripped tokens that do NOT collide with
+# legitimate English words (excludes "its", "were", "ill", "hell", "hes", "shes", etc.).
+UNAMBIGUOUS_CONTRACTIONS: dict[str, list[str]] = {
+    "cant": ["cannot"],
     "wont": ["will", "not"],
     "dont": ["do", "not"],
     "didnt": ["did", "not"],
@@ -68,16 +113,77 @@ CONTRACTIONS = {
     "arent": ["are", "not"],
     "wasnt": ["was", "not"],
     "werent": ["were", "not"],
-    "hes": ["he", "is"],
-    "shes": ["she", "is"],
-    "its": ["it", "is"],
+    "havent": ["have", "not"],
+    "hasnt": ["has", "not"],
+    "hadnt": ["had", "not"],
+    "wouldnt": ["would", "not"],
+    "couldnt": ["could", "not"],
+    "shouldnt": ["should", "not"],
+    "mustnt": ["must", "not"],
     "thats": ["that", "is"],
     "theyre": ["they", "are"],
     "youre": ["you", "are"],
-    "were": ["we", "are"],
-    "ill": ["i", "will"],
-    "hell": ["he", "will"],
     "theyll": ["they", "will"],
+}
+
+# Backward-compatible export alias.
+CONTRACTIONS = UNAMBIGUOUS_CONTRACTIONS
+
+BOUNDARY_NONLEXICAL_VOCALS: set[str] = {
+    "ha", "haha", "hahaha", "uh", "um", "oh", "ah", "heh", "hm", "hmm",
+}
+
+HOMOPHONE_PAIRS: set[frozenset[str]] = {
+    frozenset(("hour", "our")),
+    frozenset(("hours", "ours")),
+    frozenset(("write", "right")),
+    frozenset(("right", "rite")),
+    frozenset(("there", "their")),
+    frozenset(("there", "theyre")),
+    frozenset(("their", "theyre")),
+    frozenset(("your", "youre")),
+    frozenset(("hear", "here")),
+    frozenset(("wait", "weight")),
+    frozenset(("sale", "sail")),
+    frozenset(("steal", "steel")),
+    frozenset(("one", "won")),
+    frozenset(("two", "too")),
+    frozenset(("to", "too")),
+    frozenset(("no", "know")),
+    frozenset(("new", "knew")),
+    frozenset(("peace", "piece")),
+    frozenset(("break", "brake")),
+    frozenset(("buy", "by")),
+    frozenset(("bye", "buy")),
+    frozenset(("for", "four")),
+    frozenset(("ate", "eight")),
+    frozenset(("flower", "flour")),
+    frozenset(("wear", "where")),
+}
+
+HARMLESS_UNIT_INFLECTIONS: set[frozenset[str]] = {
+    frozenset(("dollar", "dollars")),
+    frozenset(("cent", "cents")),
+    frozenset(("percent", "percents")),
+    frozenset(("buck", "bucks")),
+    frozenset(("hundred", "hundreds")),
+    frozenset(("thousand", "thousands")),
+    frozenset(("million", "millions")),
+}
+
+_NUMBER_WORD_VALUES: dict[str, int] = {
+    **{word: idx for idx, word in enumerate(_ONES)},
+    "twenty": 20,
+    "thirty": 30,
+    "forty": 40,
+    "fifty": 50,
+    "sixty": 60,
+    "seventy": 70,
+    "eighty": 80,
+    "ninety": 90,
+    "hundred": 100,
+    "thousand": 1000,
+    "million": 1_000_000,
 }
 
 
@@ -134,7 +240,7 @@ def _num_words(n: int) -> list[str]:
 
 
 def normalize_en(text: str) -> list[str]:
-    """Normalize quotes, bracketed emotion tags, currency, clock times, and numbers for ASR checks."""
+    """Normalize quotes, bracketed emotion tags, contractions, currency, clock times, and numbers for ASR checks."""
     cleaned = (
         str(text or "")
         .replace("\u2018", "'")
@@ -155,12 +261,19 @@ def normalize_en(text: str) -> list[str]:
     cleaned = re.sub(r"(\d+(?:\.\d+)?)%", r"\1 percent", cleaned)
 
     out: list[str] = []
-    for raw in cleaned.lower().replace("'", "").split():
-        w = re.sub(r"[^a-z0-9.]", "", raw).strip(".")
+    for raw in cleaned.lower().split():
+        # Preserve internal apostrophes for contraction matching before stripping punctuation.
+        w_ap = re.sub(r"[^a-z0-9'.]", "", raw).strip("'.")
+        if not w_ap:
+            continue
+        if w_ap in APOSTROPHE_CONTRACTIONS:
+            out.extend(APOSTROPHE_CONTRACTIONS[w_ap])
+            continue
+        w = w_ap.replace("'", "").strip(".")
         if not w:
             continue
-        if w in CONTRACTIONS and w != "were":
-            out.extend(CONTRACTIONS[w])
+        if w in UNAMBIGUOUS_CONTRACTIONS:
+            out.extend(UNAMBIGUOUS_CONTRACTIONS[w])
             continue
         if re.fullmatch(r"\d+\.\d+", w):
             left, right = w.split(".", 1)
@@ -494,13 +607,350 @@ def _synthesize_line_cached(
 
 
 # --- Whisper ASR Check & WhisperX Forced Alignment ---
+def candidate_line_floor(expected_word_count: int) -> float:
+    """Return candidate length-tiered per-line ASR ratio floor (calibrated guardrail, not pronunciation proof)."""
+    if expected_word_count <= 3:
+        return ASR_CANDIDATE_FLOOR_SHORT
+    if expected_word_count <= 7:
+        return ASR_CANDIDATE_FLOOR_MEDIUM
+    return ASR_CANDIDATE_FLOOR_LONG
+
+
+def _has_emotion_tag_metadata(row: dict[str, Any]) -> bool:
+    """Return True if dialogue row carries explicit emotion_tag or bracketed tag in tts_text."""
+    if str(row.get("emotion_tag") or "").strip():
+        return True
+    return bool(_BRACKET_TAG_RE.search(str(row.get("tts_text") or "")))
+
+
+def _strip_boundary_nonlexical(
+    seg_exp: list[str],
+    seg_heard: list[str],
+    has_emotion_tag: bool,
+) -> tuple[list[str], list[str]]:
+    """Strip non-lexical vocalizations ONLY from start/end boundaries when emotion_tag metadata supports it."""
+    if not has_emotion_tag or not seg_heard:
+        return list(seg_heard), []
+    adj = list(seg_heard)
+    stripped: list[str] = []
+    while adj and adj[0] in BOUNDARY_NONLEXICAL_VOCALS:
+        if seg_exp and seg_exp[0] == adj[0]:
+            break
+        stripped.append(adj.pop(0))
+    while adj and adj[-1] in BOUNDARY_NONLEXICAL_VOCALS:
+        if seg_exp and seg_exp[-1] == adj[-1]:
+            break
+        stripped.append(adj.pop())
+    return adj, stripped
+
+
+def _parse_number_words(tokens: list[str]) -> int | None:
+    """Parse English cardinal number tokens (including '<teens> hundred') into an integer."""
+    if not tokens:
+        return None
+    if tokens == ["zero"]:
+        return 0
+    total = 0
+    current = 0
+    expect_unit_only = False
+    for tok in tokens:
+        val = _NUMBER_WORD_VALUES.get(tok)
+        if val is None or val == 0:
+            return None
+        if tok == "hundred":
+            if current == 0 or current >= 100:
+                return None
+            current *= 100
+            expect_unit_only = False
+        elif tok in ("thousand", "million"):
+            if current == 0:
+                return None
+            total += current * val
+            current = 0
+            expect_unit_only = False
+        elif val >= 20:
+            if (current % 100) != 0:
+                return None
+            current += val
+            expect_unit_only = True
+        else:
+            if expect_unit_only:
+                if val >= 10 or (current % 10) != 0:
+                    return None
+                current += val
+                expect_unit_only = False
+            else:
+                if (current % 100) != 0:
+                    return None
+                current += val
+                expect_unit_only = False
+    return total + current
+
+
+def _expand_number_span(tokens: list[str], start: int, end: int) -> list[str]:
+    """Expand a token slice to the enclosing contiguous number-word span if present."""
+    if start >= len(tokens):
+        return []
+    lo = start
+    hi = end
+    while lo > 0 and tokens[lo - 1] in _NUMBER_WORD_VALUES:
+        lo -= 1
+    while hi < len(tokens) and tokens[hi] in _NUMBER_WORD_VALUES:
+        hi += 1
+    span = tokens[lo:hi]
+    if not span or not all(t in _NUMBER_WORD_VALUES for t in span):
+        return []
+    return span
+
+
+def _is_harmless_token_diff(
+    es: list[str],
+    hs: list[str],
+    seg_exp: list[str],
+    seg_heard: list[str],
+    i1: int,
+    i2: int,
+    j1: int,
+    j2: int,
+) -> tuple[bool, str]:
+    """Return (is_harmless, reason) for harmless unit inflection, compound join/split, or numeric equivalence."""
+    if len(es) == 1 and len(hs) == 1 and frozenset((es[0], hs[0])) in HARMLESS_UNIT_INFLECTIONS:
+        return True, f"currency/unit inflection ({es[0]!r} -> {hs[0]!r})"
+    if es and hs and "".join(es) == "".join(hs):
+        return True, f"compound spacing ({' '.join(es)!r} -> {' '.join(hs)!r})"
+    if es and hs and any(t in _NUMBER_WORD_VALUES for t in es) and any(t in _NUMBER_WORD_VALUES for t in hs):
+        exp_span = _expand_number_span(seg_exp, i1, i2)
+        heard_span = _expand_number_span(seg_heard, j1, j2)
+        exp_val = _parse_number_words(exp_span)
+        heard_val = _parse_number_words(heard_span)
+        if exp_val is not None and heard_val is not None and exp_val == heard_val:
+            return True, f"equivalent number wording ({' '.join(exp_span)!r} == {' '.join(heard_span)!r} == {exp_val})"
+    return False, ""
+
+
+def _resolve_line_ids(rows: list[dict[str, Any]]) -> list[str]:
+    """Generate deterministic line IDs matching Episode 1 conventions (L01, L05_a, L05_b, ...)."""
+    counts: dict[int, int] = {}
+    for row in rows:
+        num = int(row.get("line", 0))
+        counts[num] = counts.get(num, 0) + 1
+    seen: dict[int, int] = {}
+    out: list[str] = []
+    for row in rows:
+        explicit = str(row.get("line_id") or "").strip()
+        if explicit:
+            out.append(explicit)
+            continue
+        num = int(row.get("line", 0))
+        if counts.get(num, 0) > 1:
+            sub = seen.get(num, 0)
+            seen[num] = sub + 1
+            out.append(f"L{num:02d}_{chr(ord('a') + sub)}")
+        else:
+            out.append(f"L{num:02d}")
+    return out
+
+
+def _classify_line_evaluation(
+    line_id: str,
+    seg_exp: list[str],
+    seg_raw_heard: list[str],
+    seg_adj_heard: list[str],
+    stripped_boundary_tokens: list[str],
+    raw_ratio: float,
+    adjusted_ratio: float,
+    candidate_floor: float,
+    borderline_margin: float,
+) -> tuple[list[str], list[str], list[str]]:
+    """Classify per-line diffs and emit explicit human-review warnings."""
+    categories: list[str] = []
+    diff_notes: list[str] = []
+    review_warnings: list[str] = []
+
+    if stripped_boundary_tokens and abs(adjusted_ratio - raw_ratio) > 1e-9:
+        categories.append("non_lexical_vocalization")
+        note = (
+            f"stripped emotion-tagged boundary tokens {stripped_boundary_tokens} "
+            f"(raw_ratio={raw_ratio:.3f} -> adjusted_ratio={adjusted_ratio:.3f})"
+        )
+        diff_notes.append(note)
+        review_warnings.append(f"[{line_id}] non_lexical_vocalization: {note}")
+
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, seg_exp, seg_adj_heard).get_opcodes():
+        if tag == "equal":
+            continue
+        es = seg_exp[i1:i2]
+        hs = seg_adj_heard[j1:j2]
+
+        homographs = [w for w in es + hs if w in HOMOGRAPH_WATCHLIST]
+        homophone_hits = [
+            (e, h) for e in es for h in hs if frozenset((e, h)) in HOMOPHONE_PAIRS
+        ]
+        if homographs or homophone_hits:
+            if "asr_uncertainty_homophone" not in categories:
+                categories.append("asr_uncertainty_homophone")
+            detail = (
+                f"homophone/homograph ambiguity ({' '.join(es)!r} -> {' '.join(hs)!r})"
+            )
+            diff_notes.append(detail)
+            review_warnings.append(f"[{line_id}] asr_uncertainty_homophone: {detail}")
+            continue
+
+        harmless, reason = _is_harmless_token_diff(es, hs, seg_exp, seg_adj_heard, i1, i2, j1, j2)
+        if harmless:
+            if "harmless_normalization" not in categories:
+                categories.append("harmless_normalization")
+            diff_notes.append(f"harmless normalization: {reason}")
+            continue
+
+        if "possible_genuine_mismatch" not in categories:
+            categories.append("possible_genuine_mismatch")
+        detail = f"{tag}: expected={' '.join(es)!r} heard={' '.join(hs)!r}"
+        diff_notes.append(detail)
+        review_warnings.append(f"[{line_id}] possible_genuine_mismatch: {detail}")
+
+    if not categories:
+        categories.append("exact_match")
+
+    if adjusted_ratio < candidate_floor:
+        review_warnings.append(
+            f"[{line_id}] below_candidate_floor: adjusted_ratio={adjusted_ratio:.3f} < floor={candidate_floor:.2f}"
+        )
+    elif adjusted_ratio < candidate_floor + borderline_margin and categories != ["exact_match"]:
+        review_warnings.append(
+            f"[{line_id}] borderline_score: adjusted_ratio={adjusted_ratio:.3f} < "
+            f"{candidate_floor + borderline_margin:.2f} (floor={candidate_floor:.2f} + margin={borderline_margin:.2f}; "
+            + "; ".join(diff_notes)
+            + ")"
+        )
+
+    return categories, diff_notes, review_warnings
+
+
+def evaluate_asr_lines(
+    line_records: list[tuple[dict[str, Any], str]],
+    min_aggregate_ratio: float = MIN_ASR_MATCH_RATIO,
+    borderline_margin: float = ASR_BORDERLINE_MARGIN,
+) -> dict[str, Any]:
+    """Pure, offline-testable ASR evaluation with apostrophe-aware normalization and candidate length-tiered floors."""
+    rows_only = [dict(row) for row, _ in line_records]
+    line_ids = _resolve_line_ids(rows_only)
+
+    exp_all: list[str] = []
+    raw_heard_all: list[str] = []
+    adj_heard_all: list[str] = []
+    line_results: list[dict[str, Any]] = []
+    warnings: list[str] = []
+    failing_lines: list[dict[str, Any]] = []
+    flagged_line_ids: list[str] = []
+
+    for idx, (row, heard_text) in enumerate(line_records):
+        line_id = line_ids[idx]
+        clean_expected = strip_emotion_tags(str(row.get("text", "")))
+        has_emotion_tag = _has_emotion_tag_metadata(row)
+        seg_exp = normalize_en(clean_expected)
+        seg_raw_heard = normalize_en(heard_text)
+        seg_adj_heard, stripped_boundary = _strip_boundary_nonlexical(seg_exp, seg_raw_heard, has_emotion_tag)
+
+        raw_ratio = (
+            1.0
+            if (not seg_exp and not seg_raw_heard)
+            else difflib.SequenceMatcher(None, seg_exp, seg_raw_heard).ratio()
+        )
+        adjusted_ratio = (
+            1.0
+            if (not seg_exp and not seg_adj_heard)
+            else (
+                0.0
+                if (seg_exp and not seg_adj_heard)
+                else difflib.SequenceMatcher(None, seg_exp, seg_adj_heard).ratio()
+            )
+        )
+        floor = candidate_line_floor(len(seg_exp))
+        passed_line = adjusted_ratio >= floor
+
+        categories, diff_notes, line_warnings = _classify_line_evaluation(
+            line_id=line_id,
+            seg_exp=seg_exp,
+            seg_raw_heard=seg_raw_heard,
+            seg_adj_heard=seg_adj_heard,
+            stripped_boundary_tokens=stripped_boundary,
+            raw_ratio=raw_ratio,
+            adjusted_ratio=adjusted_ratio,
+            candidate_floor=floor,
+            borderline_margin=borderline_margin,
+        )
+
+        entry = {
+            "line_id": line_id,
+            "line": int(row.get("line", idx + 1)),
+            "shot_id": row.get("shot_id"),
+            "character_id": row.get("character_id"),
+            "voice_id": row.get("voice_id"),
+            "emotion_tag": row.get("emotion_tag") or "",
+            "has_emotion_tag": has_emotion_tag,
+            "expected_text": clean_expected,
+            "heard_text": heard_text,
+            "expected_tokens": seg_exp,
+            "raw_heard_tokens": seg_raw_heard,
+            "adjusted_heard_tokens": seg_adj_heard,
+            "expected_word_count": len(seg_exp),
+            "raw_heard_word_count": len(seg_raw_heard),
+            "adjusted_heard_word_count": len(seg_adj_heard),
+            "stripped_boundary_tokens": stripped_boundary,
+            "raw_ratio": round(raw_ratio, 4),
+            "adjusted_ratio": round(adjusted_ratio, 4),
+            "candidate_floor": round(floor, 2),
+            "passed_line": passed_line,
+            "categories": categories,
+            "classification": categories[0],
+            "diff_notes": diff_notes,
+            "review_warnings": line_warnings,
+            "human_review_required": len(line_warnings) > 0,
+        }
+        line_results.append(entry)
+        if not passed_line:
+            failing_lines.append(entry)
+        if line_warnings:
+            flagged_line_ids.append(line_id)
+            warnings.extend(line_warnings)
+
+        exp_all.extend(seg_exp)
+        raw_heard_all.extend(seg_raw_heard)
+        adj_heard_all.extend(seg_adj_heard)
+
+    raw_agg = difflib.SequenceMatcher(None, exp_all, raw_heard_all).ratio() if (exp_all or raw_heard_all) else 1.0
+    adj_agg = difflib.SequenceMatcher(None, exp_all, adj_heard_all).ratio() if (exp_all or adj_heard_all) else 1.0
+    aggregate_passed = adj_agg >= min_aggregate_ratio
+    overall_passed = aggregate_passed and len(failing_lines) == 0
+
+    return {
+        "passed": overall_passed,
+        "aggregate_passed": aggregate_passed,
+        "raw_match_ratio": round(raw_agg, 4),
+        "match_ratio": round(adj_agg, 4),
+        "min_aggregate_ratio": min_aggregate_ratio,
+        "expected_words": len(exp_all),
+        "raw_heard_words": len(raw_heard_all),
+        "heard_words": len(adj_heard_all),
+        "warnings": warnings,
+        "flagged_line_ids": flagged_line_ids,
+        "failing_line_ids": [item["line_id"] for item in failing_lines],
+        "failing_lines": failing_lines,
+        "lines": line_results,
+    }
+
+
+score_asr_lines = evaluate_asr_lines
+
+
 def verify_asr_pronunciation(
     voice_wav: Path,
     line_rows: list[dict[str, Any]],
     min_ratio: float = MIN_ASR_MATCH_RATIO,
     model_name: str = "base.en",
 ) -> dict[str, Any]:
-    """Run Whisper ASR check against stitched voice.wav verifying >= 0.90 match_ratio."""
+    """Run Whisper ASR check against stitched voice.wav verifying aggregate and candidate length-tiered per-line floors."""
     import whisperx
 
     audio, sr = sf.read(str(voice_wav), dtype="float32")
@@ -515,9 +965,8 @@ def verify_asr_pronunciation(
         vad_options={"vad_onset": 0.25, "vad_offset": 0.20},
     )
 
-    exp_all: list[str] = []
-    heard_all: list[str] = []
     pad = np.zeros(int(sr * 0.45), dtype=np.float32)
+    line_records: list[tuple[dict[str, Any], str]] = []
 
     for row in line_rows:
         s0 = max(0, int(float(row["start_s"]) * sr))
@@ -528,35 +977,38 @@ def verify_asr_pronunciation(
             seg = np.interp(np.linspace(0, len(seg) - 1, n_target), np.arange(len(seg)), seg).astype(np.float32)
         res = model.transcribe(seg, batch_size=4)
         heard_text = " ".join(s.get("text", "").strip() for s in res.get("segments", []))
-        clean_expected = strip_emotion_tags(str(row["text"]))
-        seg_exp = normalize_en(clean_expected)
-        seg_heard = normalize_en(heard_text)
-        seg_ratio = difflib.SequenceMatcher(None, seg_exp, seg_heard).ratio()
-        print(f"  [ASR L{row['line']:02d} {row['character_id']}->{row['voice_id']}] ratio={seg_ratio:.3f} heard={heard_text!r}")
-        exp_all.extend(seg_exp)
-        heard_all.extend(seg_heard)
+        line_records.append((row, heard_text))
 
-    ratio = difflib.SequenceMatcher(None, exp_all, heard_all).ratio()
-    warnings: list[str] = []
-    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, exp_all, heard_all).get_opcodes():
-        if tag == "equal":
-            continue
-        es, hs = exp_all[i1:i2], heard_all[j1:j2]
-        homos = [w for w in es if w in HOMOGRAPH_WATCHLIST]
-        if homos:
-            warnings.append(f"HOMOGRAPH WARNING {homos}: expected={' '.join(es)!r} heard={' '.join(hs)!r}")
-        elif tag == "replace":
-            warnings.append(f"MISMATCH: expected={' '.join(es)!r} heard={' '.join(hs)!r}")
+    eval_res = evaluate_asr_lines(line_records, min_aggregate_ratio=min_ratio)
 
-    print(f"[V3 ASR_CHECK] match_ratio={ratio:.3f} (min={min_ratio:.2f}) expected={len(exp_all)}w heard={len(heard_all)}w")
-    for w in warnings[:10]:
-        print(f"  ! {w}")
-    if ratio < min_ratio:
-        raise RuntimeError(
-            f"ASR pronunciation check failed ({ratio:.3f} < {min_ratio:.2f}). "
-            f"Expected={exp_all} Heard={heard_all}"
+    for lr in eval_res["lines"]:
+        status = "PASS" if lr["passed_line"] else "FAIL"
+        warn_tag = f" WARN={lr['categories']}" if lr["human_review_required"] else ""
+        print(
+            f"  [ASR {lr['line_id']} {lr['character_id']}->{lr['voice_id']}] "
+            f"raw={lr['raw_ratio']:.3f} adj={lr['adjusted_ratio']:.3f} "
+            f"floor={lr['candidate_floor']:.2f} {status}{warn_tag} heard={lr['heard_text']!r}"
         )
-    return {"match_ratio": round(ratio, 4), "expected_words": len(exp_all), "heard_words": len(heard_all), "warnings": warnings}
+
+    print(
+        f"[V3 ASR_CHECK] raw_ratio={eval_res['raw_match_ratio']:.4f} "
+        f"adjusted_ratio={eval_res['match_ratio']:.4f} (min_agg={min_ratio:.2f}) "
+        f"expected={eval_res['expected_words']}w raw_heard={eval_res['raw_heard_words']}w "
+        f"adj_heard={eval_res['heard_words']}w flagged={eval_res['flagged_line_ids']}"
+    )
+    for w in eval_res["warnings"]:
+        print(f"  ! HUMAN_REVIEW: {w}")
+
+    if not eval_res["passed"]:
+        fail_summary = "; ".join(
+            f"{f['line_id']}(adj={f['adjusted_ratio']:.3f}<{f['candidate_floor']:.2f})"
+            for f in eval_res["failing_lines"]
+        )
+        raise RuntimeError(
+            f"ASR pronunciation check failed: agg_adj={eval_res['match_ratio']:.4f} (min={min_ratio:.2f}), "
+            f"failing_lines=[{fail_summary or 'none'}]"
+        )
+    return eval_res
 
 
 def align_lines_whisperx(
@@ -1251,6 +1703,7 @@ def build_audio(slug: str, skip_asr: bool = False) -> dict[str, Any]:
             "end_s": round(end_s, 4),
             "text": synth_meta["clean_text"],
             "tts_text": synth_meta["tts_text"],
+            "emotion_tag": str(row.get("emotion_tag") or "").strip(),
         }
         meta_rows.append(entry)
         line_segments.append((entry, arr))
