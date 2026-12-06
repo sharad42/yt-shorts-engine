@@ -5,7 +5,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import re
 import shutil
+import tempfile
 from pathlib import Path
 
 import cv2
@@ -139,32 +142,100 @@ def heal_corner_sparkle(rgb: np.ndarray, roi_size: int = 260) -> tuple[np.ndarra
     return healed, info
 
 
+_EP_NUM_RE = re.compile(r"^ep0*(\d+)(?:_|$)", re.IGNORECASE)
+
+
+def _extract_ep_number(name_or_slug: str) -> int | None:
+    m = _EP_NUM_RE.match(name_or_slug.strip())
+    return int(m.group(1)) if m else None
+
+
+def _validate_image_file(path: Path) -> None:
+    if not path.exists() or not path.is_file():
+        raise FileNotFoundError(f"Thumbnail source file not found: {path}")
+    try:
+        with Image.open(path) as im:
+            im.verify()
+    except Exception as exc:  # noqa: BLE001
+        raise ValueError(f"Thumbnail source is not a valid image ({path}): {exc}") from exc
+
+
+def _atomic_save_png(img: Image.Image, target: Path) -> None:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=str(target.parent), prefix=".thumb_", suffix=".png", delete=False) as tmp:
+        tmp_path = Path(tmp.name)
+    try:
+        img.save(tmp_path, format="PNG", optimize=True)
+        os.replace(str(tmp_path), str(target))
+    finally:
+        if tmp_path.exists():
+            tmp_path.unlink(missing_ok=True)
+
+
+def _assert_episode_source_ownership(slug: str, resolved: Path, raw_display: str) -> None:
+    """Reject thumbnail sources whose resolved path or episode directory belongs to a different episode."""
+    resolved_abs = resolved.resolve()
+    repo_abs = REPO_ROOT.resolve()
+    episodes_abs = get_episode_paths(slug, create=False)["root"].parent.resolve()
+
+    if resolved_abs.is_relative_to(episodes_abs):
+        ep_parts = resolved_abs.relative_to(episodes_abs).parts
+        if ep_parts and ep_parts[0] != slug:
+            raise ValueError(
+                f"Cross-episode thumbnail source rejected for {slug!r}: "
+                f"{raw_display!r} (resolved={resolved_abs}) belongs to episode directory {ep_parts[0]!r}"
+            )
+
+    # Catch external .../episodes/<other_slug>/... paths as well
+    for idx, part in enumerate(resolved_abs.parts[:-1]):
+        if part.lower() == "episodes":
+            dir_slug = resolved_abs.parts[idx + 1]
+            if dir_slug != slug:
+                raise ValueError(
+                    f"Cross-episode thumbnail source rejected for {slug!r}: "
+                    f"{raw_display!r} (resolved={resolved_abs}) belongs to episode directory {dir_slug!r}"
+                )
+
+    slug_ep = _extract_ep_number(slug)
+    if slug_ep is not None:
+        if resolved_abs.is_relative_to(repo_abs):
+            rel_parts = resolved_abs.relative_to(repo_abs).parts
+        else:
+            rel_parts = resolved_abs.parts[1:]
+        raw_parts = Path(raw_display.replace("\\", "/")).parts
+        for part in (*rel_parts, *raw_parts):
+            part_ep = _extract_ep_number(part)
+            if part_ep is not None and part_ep != slug_ep:
+                raise ValueError(
+                    f"Cross-episode thumbnail source rejected for {slug!r} (ep{slug_ep:02d}): "
+                    f"{raw_display!r} (resolved={resolved_abs}) belongs to ep{part_ep:02d}"
+                )
+
+
 def resolve_thumbnail_source(slug: str, src: Path | None = None) -> Path:
-    """Resolve thumbnail source from CLI arg, episode manifest, or root assets/."""
+    """Resolve and validate thumbnail source strictly from CLI --src or the episode's own manifest."""
     if src is not None:
-        return src if src.is_absolute() else (REPO_ROOT / src).resolve()
+        raw_display = str(src)
+        cand = (src if src.is_absolute() else (REPO_ROOT / src)).resolve()
+        _assert_episode_source_ownership(slug, cand, raw_display)
+        _validate_image_file(cand)
+        return cand
 
-    paths = get_episode_paths(slug)
+    paths = get_episode_paths(slug, create=False)
     manifest_path = paths["root"] / "episode_manifest.json"
-    candidates: list[Path] = []
-    if manifest_path.exists():
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        if manifest.get("thumbnail_src"):
-            p = Path(str(manifest["thumbnail_src"]))
-            candidates.append(p if p.is_absolute() else (REPO_ROOT / p).resolve())
+    if not manifest_path.exists():
+        raise FileNotFoundError(f"Missing episode_manifest.json for {slug!r}: {manifest_path}")
 
-    candidates.extend(
-        [
-            REPO_ROOT / "assets" / f"{slug}_thumbnail.png",
-            REPO_ROOT / "assets" / "ep01_five_tire_timmy_thumbnail.png",
-            REPO_ROOT / "assets" / "ep03_five_tire_timmy_thumbnail.png",
-            paths["assets"] / "thumbnail.png",
-        ]
-    )
-    for cand in candidates:
-        if cand.exists():
-            return cand
-    raise FileNotFoundError(f"No thumbnail source found for {slug}; checked {[str(c) for c in candidates]}")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    raw_src = str(manifest.get("thumbnail_src") or "").strip()
+    if not raw_src:
+        raise ValueError(f"Missing or empty 'thumbnail_src' in {manifest_path}")
+
+    p = Path(raw_src.replace("\\", "/"))
+    cand = (p if p.is_absolute() else (REPO_ROOT / p)).resolve()
+    _assert_episode_source_ownership(slug, cand, raw_src)
+    _validate_image_file(cand)
+    return cand
 
 
 def prepare_thumbnail(
@@ -172,14 +243,25 @@ def prepare_thumbnail(
     src: Path | None = None,
     heal_sparkle: bool = True,
 ) -> dict:
-    """Scale/crop cover thumbnail cleanly to 1080x1920, heal sparkle, and save to cast/ & assets/."""
+    """Scale/crop cover thumbnail cleanly to 1080x1920, heal sparkle, and save without overwriting source."""
     if not slug or slug == "thumbnail":
         raise ValueError(f"Unsafe generic slug {slug!r}; pass explicit episode slug.")
 
-    paths = get_episode_paths(slug)
     src_path = resolve_thumbnail_source(slug, src=src)
+    paths = get_episode_paths(slug, create=True)
     if src_path.name.lower() == "thumbnail.png" and src is None and src_path.parent != paths["assets"]:
         raise ValueError("Refusing to reuse un-slugged root assets/thumbnail.png")
+
+    cast_clean = paths["cast"] / "thumbnail_clean.png"
+    ep_thumb = paths["assets"] / "thumbnail.png"
+    repo_clean = REPO_ROOT / "assets" / f"{slug}_thumbnail_clean.png"
+
+    src_resolved = src_path.resolve()
+    for target in (cast_clean, ep_thumb, repo_clean):
+        if src_resolved == target.resolve():
+            raise ValueError(
+                f"Source/output collision: refusing to overwrite thumbnail source {src_path} at output path {target}"
+            )
 
     with Image.open(src_path) as raw_im:
         fitted = ImageOps.fit(
@@ -194,23 +276,16 @@ def prepare_thumbnail(
         arr, heal_info = heal_corner_sparkle(arr)
 
     cleaned = Image.fromarray(arr, mode="RGB")
-    cast_clean = paths["cast"] / "thumbnail_clean.png"
-    ep_thumb = paths["assets"] / "thumbnail.png"
-    repo_thumb = REPO_ROOT / "assets" / f"{slug}_thumbnail.png"
-
-    cast_clean.parent.mkdir(parents=True, exist_ok=True)
-    cleaned.save(cast_clean, format="PNG", optimize=True)
-    ep_thumb.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(cast_clean, ep_thumb)
-    repo_thumb.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(cast_clean, repo_thumb)
+    _atomic_save_png(cleaned, cast_clean)
+    _atomic_save_png(cleaned, ep_thumb)
+    _atomic_save_png(cleaned, repo_clean)
 
     return {
         "slug": slug,
         "source": str(src_path),
         "output_cast_clean": str(cast_clean),
         "output_episode": str(ep_thumb),
-        "output_assets": str(repo_thumb),
+        "output_assets": str(repo_clean),
         "dimensions": [WIDTH, HEIGHT],
         "heal": heal_info,
     }

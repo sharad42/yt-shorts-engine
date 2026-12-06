@@ -18,7 +18,14 @@ from typing import Any
 import numpy as np
 from PIL import Image, ImageDraw
 
-from engine_v3.build_audio import VoiceCastIntegrityError, assert_voice_cast_lock, resolve_cast_registry, verify_asr_pronunciation
+from engine_v3.build_audio import (
+    VoiceCastIntegrityError,
+    assert_voice_cast_lock,
+    evaluate_asr_lines,
+    normalize_en,
+    resolve_cast_registry,
+    verify_asr_pronunciation,
+)
 from engine_v3.config import (
     ACT3_DROPOUT_MIN_S,
     ALLOWED_TRANSITIONS,
@@ -264,10 +271,33 @@ def gate_captions(
     return (cov_ok, cov_detail), (ghost_ok, ghost_detail)
 
 
+def _enrich_asr_rows_from_manifest(
+    rows: list[dict[str, Any]],
+    manifest: dict[str, Any] | None,
+) -> list[dict[str, Any]]:
+    """Return read-only copies of meta rows enriched with manifest emotion_tag metadata when absent."""
+    dialogue = (manifest or {}).get("dialogue", [])
+    enriched: list[dict[str, Any]] = []
+    for idx, row in enumerate(rows):
+        copy_row = dict(row)
+        if not copy_row.get("emotion_tag") and idx < len(dialogue):
+            d_row = dialogue[idx]
+            if (
+                int(d_row.get("line", copy_row.get("line", -1))) == int(copy_row.get("line", -2))
+                and str(d_row.get("character_id", "")) == str(copy_row.get("character_id", ""))
+            ):
+                tag = str(d_row.get("emotion_tag") or "").strip()
+                if tag:
+                    copy_row["emotion_tag"] = tag
+        enriched.append(copy_row)
+    return enriched
+
+
 def gate_word_clipping_and_asr(
     voice_wav: Path | None,
     voice_meta_json: Path | None,
     run_asr: bool = False,
+    manifest: dict[str, Any] | None = None,
 ) -> tuple[bool, str]:
     if not voice_wav or not voice_wav.exists() or not voice_meta_json or not voice_meta_json.exists():
         return False, "Missing voice.wav or voice_lines_meta.json"
@@ -275,9 +305,17 @@ def gate_word_clipping_and_asr(
     asr_note = "asr_skipped"
     if run_asr:
         meta = json.loads(voice_meta_json.read_text(encoding="utf-8"))
+        rows = _enrich_asr_rows_from_manifest(meta.get("lines", []), manifest)
         try:
-            asr_res = verify_asr_pronunciation(voice_wav, meta.get("lines", []), min_ratio=MIN_ASR_MATCH_RATIO)
-            asr_note = f"asr_ratio={asr_res['match_ratio']}"
+            asr_res = verify_asr_pronunciation(voice_wav, rows, min_ratio=MIN_ASR_MATCH_RATIO)
+            flagged = asr_res.get("flagged_line_ids", [])
+            warns = asr_res.get("warnings", [])
+            flagged_str = f" flagged={','.join(flagged)}" if flagged else ""
+            asr_note = (
+                f"asr_raw={asr_res['raw_match_ratio']:.4f} "
+                f"asr_adj={asr_res['match_ratio']:.4f} "
+                f"review_warnings={len(warns)}{flagged_str}"
+            )
         except Exception as exc:  # noqa: BLE001
             issues.append(str(exc))
             asr_note = "asr_fail"
@@ -445,7 +483,7 @@ def validate_v3(
     results.append(("dropped_words", "PASS" if cov_ok else "FAIL", cov_det))
     results.append(("ghost_caption_frames", "PASS" if gh_ok else "FAIL", gh_det))
 
-    wc_ok, wc_det = gate_word_clipping_and_asr(voice_wav, voice_meta, run_asr=run_asr)
+    wc_ok, wc_det = gate_word_clipping_and_asr(voice_wav, voice_meta, run_asr=run_asr, manifest=manifest)
     results.append(("word_clipping", "PASS" if wc_ok else "FAIL", wc_det))
 
     math_ok, math_det = gate_math_state_parity(manifest, index_html)
@@ -586,6 +624,45 @@ def run_negative_tests() -> int:
         (cov_ok3, cov_det3), _ = gate_captions({"story_dur": 2.0, "cuts": []}, full_caps, fake_html)
         assert not cov_ok3, f"Expected FAIL on dropped word, got PASS: {cov_det3}"
         print(f"  [NEG PASS 3] Dropped word caught: {cov_det3}")
+
+        from unittest import mock
+        from engine_v3 import config as v3_cfg
+        from engine_v3 import prepare_thumbnail as v3_thumb
+
+        neg_ep_dir = tmp / "episodes"
+        (neg_ep_dir / "ep01_neg").mkdir(parents=True, exist_ok=True)
+        (neg_ep_dir / "ep01_neg" / "episode_manifest.json").write_text(
+            json.dumps({"slug": "ep01_neg", "thumbnail_src": "assets/ep03_wrong_thumbnail.png"}),
+            encoding="utf-8",
+        )
+        with mock.patch.object(v3_cfg, "EPISODES_DIR", neg_ep_dir), mock.patch.object(v3_thumb, "REPO_ROOT", tmp):
+            try:
+                v3_thumb.resolve_thumbnail_source("ep01_neg")
+                raise AssertionError("Expected ValueError on cross-episode thumbnail_src")
+            except ValueError as exc:
+                print(f"  [NEG PASS 4] Cross-episode manifest thumbnail blocked: {exc}")
+            try:
+                v3_thumb.resolve_thumbnail_source("ep01_neg", src=Path("assets/ep03_wrong_thumbnail.png"))
+                raise AssertionError("Expected ValueError on explicit cross-episode --src")
+            except ValueError as exc:
+                print(f"  [NEG PASS 5] Explicit cross-episode --src blocked: {exc}")
+
+        got_its = normalize_en("its steel")
+        assert got_its == ["its", "steel"], f"Broken 'its': {got_its}"
+        got_it_is = normalize_en("it's steel")
+        assert got_it_is == ["it", "is", "steel"], f"Broken contraction: {got_it_is}"
+        asr_records = [
+            ({"line": idx + 1, "shot_id": f"shot_{idx+1:02d}", "character_id": "narrator", "text": "Ten crisp words matched perfectly across every single trial line."},
+             "Ten crisp words matched perfectly across every single trial line.")
+            for idx in range(20)
+        ] + [
+            ({"line": 21, "shot_id": "shot_21", "character_id": "big_rex", "text": "Rex roared."},
+             "Completely garbled"),
+        ]
+        neg_asr = evaluate_asr_lines(asr_records)
+        assert neg_asr["aggregate_passed"] and not neg_asr["passed"], f"Expected short-line failure: {neg_asr}"
+        assert "L21" in neg_asr["failing_line_ids"], f"Expected L21 in failing_line_ids: {neg_asr}"
+        print(f"  [NEG PASS 6] Short-line ASR defect caught despite high aggregate ({neg_asr['match_ratio']:.4f}): failing={neg_asr['failing_line_ids']}")
     print("[V3 NEGATIVE TESTS PASSED]")
     return 0
 

@@ -97,6 +97,10 @@ VOICE_PAD_TAIL_S = 0.035  # >= 30ms safety tail pad prevents last-word clipping
 MAX_POST_SPEECH_TAIL_S = 0.040
 MAX_LOOP_GAP_S = 0.050
 MIN_ASR_MATCH_RATIO = 0.90
+ASR_CANDIDATE_FLOOR_SHORT = 0.50       # 1-3 words (candidate floor; not proof of pronunciation)
+ASR_CANDIDATE_FLOOR_MEDIUM = 0.70      # 4-7 words (candidate floor; not proof of pronunciation)
+ASR_CANDIDATE_FLOOR_LONG = 0.80        # >=8 words (candidate floor; not proof of pronunciation)
+ASR_BORDERLINE_MARGIN = 0.05           # Flag human-review warning when score < floor + margin
 
 TARGET_LUFS = -14.0
 LUFS_TOLERANCE = 1.0
@@ -141,8 +145,8 @@ def get_secret(name: str, required: bool = False) -> str | None:
     return val or None
 
 
-def get_episode_paths(slug: str) -> dict[str, Path]:
-    """Return and ensure isolated directory structure under engine_v3/episodes/<slug>/."""
+def get_episode_paths(slug: str, create: bool = True) -> dict[str, Path]:
+    """Return (and optionally create) isolated directory structure under engine_v3/episodes/<slug>/."""
     if not slug or not re.fullmatch(r"[a-zA-Z0-9_-]+", slug):
         raise ValueError(f"Invalid episode slug {slug!r}; use alphanumeric, underscore, or hyphen only.")
     ep_root = EPISODES_DIR / slug
@@ -160,6 +164,7 @@ def get_episode_paths(slug: str) -> dict[str, Path]:
         "lib": ep_root / "lib",
         "qa": ep_root / "qa",
     }
-    for p in paths.values():
-        p.mkdir(parents=True, exist_ok=True)
+    if create:
+        for p in paths.values():
+            p.mkdir(parents=True, exist_ok=True)
     return paths

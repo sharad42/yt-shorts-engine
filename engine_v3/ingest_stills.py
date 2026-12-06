@@ -10,6 +10,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 from typing import Any
 
@@ -515,10 +516,117 @@ def _assert_hyperframes_check(ep_root: Path) -> dict[str, Any]:
     return rep
 
 
+def preflight_check_episode(slug: str) -> dict[str, Any]:
+    """Perform a strictly read-only preflight check of compiled episode artifacts without modifying files."""
+    paths = get_episode_paths(slug, create=False)
+    ep_root = paths["root"]
+    if not ep_root.exists():
+        raise FileNotFoundError(f"Episode directory not found for {slug!r}: {ep_root}")
+
+    manifest_path = ep_root / "episode_manifest.json"
+    if not manifest_path.exists():
+        raise FileNotFoundError(f"Missing episode_manifest.json: {manifest_path}")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+    errors: list[str] = []
+    shots: list[dict[str, Any]] = manifest.get("shots", [])
+    for sh in shots:
+        sid = str(sh["id"])
+        tier = int(sh.get("tier", 2))
+        if tier in (1, 2):
+            kf_clean = paths["keyframes_clean"] / f"{sid}.png"
+            if not kf_clean.exists():
+                errors.append(f"Missing cleaned keyframe {kf_clean}; run --compile first.")
+        if tier == 1:
+            clip_abs = paths["i2v_clips"] / f"{sid}.mp4"
+            if not clip_abs.exists():
+                errors.append(f"Missing Tier 1 video clip {clip_abs}; run --compile first.")
+            else:
+                probe = probe_video_info(clip_abs)
+                if probe["audio_streams"] != 0:
+                    errors.append(f"Tier 1 clip {clip_abs} still has audio; run ingest_stills.py first.")
+
+    captions_path = paths["audio"] / "captions.json"
+    if not captions_path.exists():
+        errors.append(f"Missing WhisperX captions.json: {captions_path}; run build_audio.py first.")
+
+    if bool(manifest.get("has_thumbnail", True)) and not (paths["assets"] / "thumbnail.png").exists():
+        errors.append(f"Missing episode thumbnail {paths['assets'] / 'thumbnail.png'}; run prepare_thumbnail or --compile first.")
+
+    index_html = ep_root / "index.html"
+    if not index_html.exists():
+        errors.append(f"Missing compiled index.html: {index_html}; run --compile first.")
+
+    hf_cfg = ep_root / "hyperframes.json"
+    if not hf_cfg.exists():
+        errors.append(f"Missing hyperframes.json: {hf_cfg}; run --compile first.")
+
+    for fname in ("whip_transitions.js", "parallax_25d.js", "captions.js", "data_cards.js"):
+        src_js = COMPOSITOR_DIR / "lib" / fname
+        ep_js = paths["lib"] / fname
+        if not ep_js.exists():
+            errors.append(f"Missing episode compositor lib {ep_js}; run --compile first.")
+        elif src_js.exists() and ep_js.read_bytes() != src_js.read_bytes():
+            errors.append(f"Stale episode compositor lib {ep_js} differs from {src_js}; run --compile first.")
+
+    if errors:
+        raise RuntimeError("Read-only preflight check failed:\n  - " + "\n  - ".join(errors))
+
+    return {
+        "slug": slug,
+        "read_only": True,
+        "shots": len(shots),
+        "index_html": str(index_html),
+    }
+
+
+def _cleanup_temp_dir(td: Path, retries: int = 10, delay_s: float = 0.25) -> None:
+    """Remove temporary check directory, retrying briefly on Windows handle release and raising on persistent failure."""
+    last_err: OSError | None = None
+    for attempt in range(max(1, retries)):
+        if not td.exists():
+            return
+        try:
+            shutil.rmtree(td)
+            return
+        except OSError as exc:
+            last_err = exc
+            if attempt < retries - 1:
+                time.sleep(delay_s)
+    if td.exists():
+        raise RuntimeError(
+            f"Failed to clean up temporary HyperFrames check directory {td}: {last_err}"
+        ) from last_err
+
+
+def _run_hyperframes_check_isolated(ep_root: Path, npx_cmd: str) -> dict[str, Any]:
+    """Run hyperframes check inside a temporary copy so zero .hyperframes state/artifacts touch ep_root."""
+    td = Path(tempfile.mkdtemp(prefix="v3_hf_check_"))
+    try:
+        tmp_ep = td / ep_root.name
+        shutil.copytree(
+            ep_root,
+            tmp_ep,
+            ignore=shutil.ignore_patterns(".hyperframes", "qa", "cache", "__pycache__"),
+        )
+        subprocess.run(
+            [npx_cmd, "--yes", HYPERFRAMES_PKG, "check", "--no-cache", "--safe-zone", "shorts"],
+            cwd=str(tmp_ep),
+            check=True,
+        )
+        return _assert_hyperframes_check(tmp_ep)
+    finally:
+        _cleanup_temp_dir(td)
+
+
 def render_episode(slug: str, out_mp4: Path, check_only: bool = False) -> dict[str, Any]:
-    paths = get_episode_paths(slug)
+    paths = get_episode_paths(slug, create=not check_only)
     ep_root = paths["root"]
     npx_cmd = shutil.which("npx.cmd") or shutil.which("npx") or "npx"
+
+    if check_only:
+        _run_hyperframes_check_isolated(ep_root, npx_cmd)
+        return {"slug": slug, "checked": True, "rendered": False, "isolated": True}
 
     subprocess.run(
         [npx_cmd, "--yes", HYPERFRAMES_PKG, "check", "--no-cache", "--safe-zone", "shorts"],
@@ -526,8 +634,6 @@ def render_episode(slug: str, out_mp4: Path, check_only: bool = False) -> dict[s
         check=True,
     )
     _assert_hyperframes_check(ep_root)
-    if check_only:
-        return {"slug": slug, "checked": True, "rendered": False}
 
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     cmd = [npx_cmd, "--yes", HYPERFRAMES_PKG, "render"]
@@ -545,21 +651,34 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Ingest dropped Gemini keyframes, heal sparkles, build contact sheet, & optionally render.")
     parser.add_argument("--slug", required=True)
     parser.add_argument("--compile", action="store_true", help="Compile episode index.html after ingesting stills.")
-    parser.add_argument("--check-only", action="store_true", help="Compile & run strict HyperFrames check without rendering.")
+    parser.add_argument("--check-only", action="store_true", help="Run read-only preflight and HyperFrames check without ingesting, compiling, or rendering.")
     parser.add_argument("--render", action="store_true", help="Compile, check, render (--low-memory-mode), and master -14 LUFS.")
     parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()
 
-    res = ingest_stills(args.slug)
-    print("[V3_INGEST_STILLS]", json.dumps(res))
+    if args.check_only and (args.compile or args.render):
+        parser.error("--check-only is mutually exclusive with --compile and --render.")
 
-    if args.compile or args.check_only or args.render:
-        compile_episode_index(args.slug)
-    if args.check_only or args.render:
+    if args.check_only:
+        pre = preflight_check_episode(args.slug)
+        print("[V3_PREFLIGHT_CHECK]", json.dumps(pre))
         out_mp4 = args.out or (REPO_ROOT / "out" / f"{args.slug}.mp4")
         if not out_mp4.is_absolute():
             out_mp4 = (REPO_ROOT / out_mp4).resolve()
-        r_res = render_episode(args.slug, out_mp4=out_mp4, check_only=args.check_only)
+        r_res = render_episode(args.slug, out_mp4=out_mp4, check_only=True)
+        print("[V3_RENDER]", json.dumps(r_res))
+        return 0
+
+    res = ingest_stills(args.slug)
+    print("[V3_INGEST_STILLS]", json.dumps(res))
+
+    if args.compile or args.render:
+        compile_episode_index(args.slug)
+    if args.render:
+        out_mp4 = args.out or (REPO_ROOT / "out" / f"{args.slug}.mp4")
+        if not out_mp4.is_absolute():
+            out_mp4 = (REPO_ROOT / out_mp4).resolve()
+        r_res = render_episode(args.slug, out_mp4=out_mp4, check_only=False)
         print("[V3_RENDER]", json.dumps(r_res))
     return 0
 
